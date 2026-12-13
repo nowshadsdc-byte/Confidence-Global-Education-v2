@@ -1,0 +1,76 @@
+.gw {
+  position: relative;
+}
+
+.canvas {
+  width: 100%;
+  aspect-ratio: 1;
+  display: block;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.canvas:active {
+  cursor: grabbing;
+}
+
+.canvas:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+.zm {
+  border-radius: 36px;
+  background: #06133f;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.gc {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 2;
+}
+
+.gc button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font:
+    500 20px/1 'Inter Tight',
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.gc button:hover {
+  background: var(--red);
+  color: #fff;
+  border-color: var(--red);
+  transform: scale(1.08);
+}
+
+.gc .sp {
+  font-size: 11px;
+}
+
+@media (max-width: 960px) {
+  .gc {
+    right: 10px;
+    top: 10px;
+  }
+}
+
+@media (hover: none) {
+  .gc button:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,427 @@
+.header,
+.header * {
+  box-sizing: border-box;
+}
+
+.header {
+  --cge-bg: #fafaf8;
+  --cge-ink: #14163a;
+  --cge-muted: #5d6380;
+  --cge-red: #ee1c25;
+  --cge-soft: #f1efe9;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  padding: calc(env(safe-area-inset-top, 0px) + 14px) 0 0;
+  color: var(--cge-ink);
+  font:
+    400 17px/1.55 'Inter Tight',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+}
+
+:global(html[data-theme='dark']) .header {
+  --cge-bg: #0c0e24;
+  --cge-ink: #f3f2ee;
+  --cge-muted: #a4a9c6;
+  --cge-red: #ee1c25;
+  --cge-soft: #12153a;
+}
+
+.wrapper {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 48px);
+}
+
+.pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 10px 9px 22px;
+  border: 1px solid #14163a1c;
+  border-radius: 100px;
+  background: #fff;
+  color: #14163a;
+  transition: box-shadow 0.4s;
+}
+
+.scrolled .pill {
+  box-shadow: 0 14px 40px -18px #14163a66;
+}
+
+.logo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  color: #14163a;
+  text-decoration: none;
+}
+
+.logoImage {
+  display: block;
+  width: auto;
+  height: 38px;
+  object-fit: contain;
+}
+
+.brandName {
+  max-width: 150px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.links {
+  position: absolute;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transform: translateX(-50%);
+}
+
+.navLink {
+  min-height: 44px;
+  padding: 0.55em 1.1em;
+  border-radius: 100px;
+  color: #14163a;
+  font-size: 16px;
+  text-decoration: none;
+  transition: background 0.25s;
+}
+
+.navLink:hover {
+  background: #14163a12;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 44px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  padding: 0.85em 1.5em;
+  border: 1px solid #14163a;
+  border-radius: 100px;
+  background: #14163a;
+  color: #fff;
+  font:
+    500 16px/1.2 'Inter Tight',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  text-decoration: none;
+  transition:
+    background 0.3s,
+    border-color 0.3s,
+    color 0.3s,
+    transform 0.3s;
+  white-space: nowrap;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  border-color: var(--cge-red);
+  background: var(--cge-red);
+  color: #fff;
+}
+
+.loginButton {
+  padding: 0.8em 1.2em;
+  margin-right: 10px;
+  border: 1.5px solid #14163a;
+  background: transparent;
+  color: #14163a;
+}
+
+.loginButton:hover {
+  transform: none;
+  border-color: #14163a;
+  background: #14163a;
+  color: #fff;
+}
+
+.mobileAction {
+  display: none;
+}
+
+.studentIcon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  place-items: center;
+  margin: 0 6px 0 0;
+  border: 1px solid #14163a24;
+  border-radius: 50%;
+  background: #f1efe9;
+  color: #14163a;
+  text-decoration: none;
+}
+
+.menuButton {
+  display: none;
+  padding: 0.6em 1.2em;
+  border: 1px solid #14163a26;
+  border-radius: 100px;
+  background: none;
+  color: #14163a;
+  font: inherit;
+  cursor: pointer;
+}
+
+.themeCycle,
+.themeButtons {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #14163a24;
+  background: #f1efe9;
+  color: #14163a;
+}
+
+.themeCycle {
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  margin-left: auto;
+  margin-right: 6px;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.themeButtons {
+  gap: 2px;
+  padding: 3px;
+  border-radius: 100px;
+}
+
+.themeButtons button {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  min-height: 0;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #5d6380;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+
+.themeButtons button:hover {
+  color: #14163a;
+}
+
+.themeButtons button[aria-pressed='true'] {
+  background: #14163a;
+  color: #fff;
+}
+
+.themeButtons svg {
+  width: 16px;
+  height: 16px;
+}
+
+.themeCycle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.themeButtonsDesktop {
+  display: none;
+}
+
+.themeButtonsMobile {
+  display: none;
+}
+
+.spacer {
+  height: 82px;
+  flex: none;
+}
+
+@media (min-width: 961px) {
+  .links {
+    position: static;
+    margin: 0 auto;
+    padding: 0 8px;
+    transform: none;
+  }
+
+  .themeCycle {
+    display: grid;
+    margin: 0 10px 0 0;
+  }
+
+  .studentIcon,
+  .menuButton {
+    display: none;
+  }
+
+  .loginButton svg {
+    display: none;
+  }
+}
+
+@media (min-width: 1480px) {
+  .themeCycle {
+    display: none;
+  }
+
+  .themeButtonsDesktop {
+    display: inline-flex;
+    margin: 0 10px 0 0;
+  }
+
+  .loginButton svg {
+    display: block;
+  }
+}
+
+@media (max-width: 1280px) and (min-width: 961px) {
+  .brandName {
+    display: none;
+  }
+}
+
+@media (max-width: 1120px) and (min-width: 961px) {
+  .navLink {
+    padding: 0.55em 0.7em;
+    font-size: 15px;
+  }
+
+  .links {
+    gap: 2px;
+  }
+
+  .button:not(.loginButton) {
+    padding: 0.85em 1.1em;
+  }
+}
+
+@media (max-width: 960px) {
+  .pill {
+    padding: 8px 10px 8px 16px;
+  }
+
+  .logoImage {
+    height: 32px;
+  }
+
+  .brandName {
+    max-width: 88px;
+    font-size: 12px;
+  }
+
+  .links {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    left: 0;
+    display: none;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px;
+    transform: none;
+    border: 1px solid #14163a1c;
+    border-radius: 28px;
+    background: #fff;
+  }
+
+  .linksOpen {
+    display: flex;
+  }
+
+  .linksStatic {
+    position: static;
+    display: flex;
+    flex-flow: row wrap;
+    transform: none;
+  }
+
+  .navLink {
+    padding: 0.9em 1.1em;
+  }
+
+  .themeCycle {
+    display: grid;
+  }
+
+  .themeButtonsMobile {
+    display: inline-flex;
+    align-self: center;
+    margin: 6px 0;
+  }
+
+  .mobileAction {
+    display: inline-flex;
+    justify-content: center;
+    margin: 4px 14px 0;
+  }
+
+  .studentIcon,
+  .menuButton {
+    display: grid;
+  }
+
+  .menuButton {
+    place-items: center;
+    background: none;
+  }
+
+  .desktopAction,
+  .themeButtonsDesktop {
+    display: none;
+  }
+
+  .spacer {
+    height: 74px;
+  }
+}
+
+@media (max-width: 430px) {
+  .brandName {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .studentIcon,
+  .themeCycle,
+  .menuButton {
+    width: 40px;
+    height: 40px;
+    margin-right: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header *,
+  .header *::before,
+  .header *::after {
+    transition: none;
+  }
+}
+
+@media (min-width: 1600px) {
+  .wrapper {
+    max-width: 1440px;
+  }
+}

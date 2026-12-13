@@ -1,0 +1,140 @@
+.hero {
+  min-height: calc(100vh - var(--header-space));
+  padding: calc(env(safe-area-inset-top, 0px) + 110px - var(--header-space)) 0 60px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.35;
+  z-index: -1;
+  animation: float 14s ease-in-out infinite alternate;
+}
+
+.blobRed {
+  width: 420px;
+  height: 420px;
+  background: #ee1c25;
+  left: -120px;
+  top: 120px;
+}
+
+.blobBlue {
+  width: 380px;
+  height: 380px;
+  background: #5276af;
+  right: -80px;
+  bottom: 0;
+  animation-delay: -5s;
+}
+
+@keyframes float {
+  to {
+    transform: translate(40px, -50px) scale(1.15);
+  }
+}
+
+.title {
+  font-size: clamp(46px, 7.4vw, 108px);
+  margin: 18px 0 24px;
+}
+
+.title span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+.title em {
+  font-style: normal;
+  color: var(--red);
+}
+
+@keyframes up {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lead {
+  max-width: 540px;
+  color: var(--mut);
+  font-size: 19px;
+  margin-bottom: 32px;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 36px;
+}
+
+.pills span {
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  padding: 0.45em 1em;
+  font-size: 14px;
+  background: var(--card);
+}
+
+.hint {
+  text-align: center;
+  margin-top: 6px;
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 0;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 96px - var(--header-space));
+    padding-bottom: 36px;
+  }
+
+  .title {
+    font-size: clamp(40px, 12vw, 64px);
+  }
+
+  .lead {
+    font-size: 17px;
+    margin-bottom: 24px;
+  }
+
+  .row a {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .pills {
+    margin-top: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title span {
+    opacity: 1;
+    transform: none;
+  }
+}

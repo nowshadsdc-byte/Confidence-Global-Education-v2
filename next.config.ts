@@ -12,6 +12,8 @@ const NEXT_PUBLIC_SERVER_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
   : process.env.__NEXT_PRIVATE_ORIGIN || 'http://localhost:3000'
 
 const nextConfig: NextConfig = {
+  // Self-contained server bundle for the Docker image (.next/standalone).
+  output: 'standalone',
   // Temporarily required on Windows until Next.js fixes Turbopack Sass resolution.
   // See: https://github.com/vercel/next.js/issues/86431
   sassOptions: {
@@ -45,6 +47,12 @@ const nextConfig: NextConfig = {
     return webpackConfig
   },
   reactStrictMode: true,
+  experimental: {
+    serverActions: {
+      // Profile photo uploads (Dashboard → Account) are up to 5 MB.
+      bodySizeLimit: '6mb',
+    },
+  },
   redirects,
   turbopack: {
     root: path.resolve(dirname),

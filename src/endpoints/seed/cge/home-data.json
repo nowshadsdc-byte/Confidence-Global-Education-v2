@@ -1,0 +1,3404 @@
+{
+ "C": [
+  [
+   "United States",
+   "North America",
+   [
+    -125,
+    24,
+    -66,
+    50
+   ],
+   "Washington, D.C.",
+   "English",
+   -77.04,
+   38.9,
+   "United States",
+   "#3b5bdb",
+   "#7048e8",
+   "A melting pot where campus spirit, college sports and big ambition define student life — from Thanksgiving tables to cross-country road trips."
+  ],
+  [
+   "United Kingdom",
+   "Europe",
+   [
+    -8.5,
+    49.8,
+    2,
+    59
+   ],
+   "London",
+   "English",
+   -0.12,
+   51.5,
+   "United Kingdom",
+   "#1c3d8f",
+   "#c92a2a",
+   "Centuries-old universities, afternoon tea, pub quizzes and West End theatre — tradition and modern multicultural life side by side."
+  ],
+  [
+   "Canada",
+   "North America",
+   [
+    -141,
+    41,
+    -52,
+    70
+   ],
+   "Ottawa",
+   "English, French",
+   -75.7,
+   45.4,
+   "Canada",
+   "#e03131",
+   "#f76707",
+   "Famously polite and welcoming, Canada blends multicultural cities with wild nature, ice hockey and maple-everything."
+  ],
+  [
+   "Australia",
+   "Oceania",
+   [
+    112,
+    -44,
+    154,
+    -10
+   ],
+   "Canberra",
+   "English",
+   149.13,
+   -35.28,
+   "Australia",
+   "#f59f00",
+   "#e8590c",
+   "Relaxed beach and café culture, a love of sport and barbecues, and Aboriginal heritage stretching back tens of thousands of years."
+  ],
+  [
+   "New Zealand",
+   "Oceania",
+   [
+    166,
+    -47.5,
+    179,
+    -34
+   ],
+   "Wellington",
+   "English, Māori",
+   174.78,
+   -41.29,
+   "New Zealand",
+   "#0b7285",
+   "#2b8a3e",
+   "Māori traditions such as the haka and manaakitanga (hospitality) shape a friendly, adventure-loving, outdoors-first way of life."
+  ],
+  [
+   "Italy",
+   "Europe",
+   [
+    6.5,
+    36.5,
+    18.6,
+    47.2
+   ],
+   "Rome",
+   "Italian",
+   12.5,
+   41.9,
+   "Italy",
+   "#2f9e44",
+   "#c92a2a",
+   "Art, history and food as a way of life — slow espresso rituals, long family meals and Renaissance treasures on every corner."
+  ],
+  [
+   "Spain",
+   "Europe",
+   [
+    -9.5,
+    35.9,
+    4.5,
+    43.9
+   ],
+   "Madrid",
+   "Spanish",
+   -3.7,
+   40.4,
+   "Spain",
+   "#e03131",
+   "#f59f00",
+   "Late dinners, tapas, flamenco and lively festivals — Spain runs on warm, social, sun-filled rhythms."
+  ],
+  [
+   "Germany",
+   "Europe",
+   [
+    5.8,
+    47.2,
+    15.1,
+    55.1
+   ],
+   "Berlin",
+   "German",
+   13.4,
+   52.5,
+   "Germany",
+   "#343a40",
+   "#e8590c",
+   "Fairy-tale castles, Christmas markets and Oktoberfest, plus a deep culture of engineering, precision and a thriving arts scene."
+  ],
+  [
+   "China",
+   "Asia",
+   [
+    73,
+    18,
+    135,
+    54
+   ],
+   "Beijing",
+   "Mandarin",
+   116.4,
+   39.9,
+   "China",
+   "#c92a2a",
+   "#f08c00",
+   "Five millennia of history — tea culture, calligraphy, the Great Wall and the colourful Spring Festival — alongside cutting-edge cities."
+  ],
+  [
+   "Japan",
+   "Asia",
+   [
+    129,
+    31,
+    146,
+    46
+   ],
+   "Tokyo",
+   "Japanese",
+   139.7,
+   35.7,
+   "Japan",
+   "#d6336c",
+   "#7048e8",
+   "Tradition meets technology: cherry-blossom picnics, tea ceremonies, anime culture and omotenashi, the spirit of wholehearted hospitality."
+  ],
+  [
+   "South Korea",
+   "Asia",
+   [
+    125,
+    33,
+    130,
+    38.7
+   ],
+   "Seoul",
+   "Korean",
+   127,
+   37.57,
+   "Korea",
+   "#1971c2",
+   "#e64980",
+   "K-pop and K-drama, kimchi, hanbok and buzzing night-time café life, backed by a society that deeply values education."
+  ],
+  [
+   "Malaysia",
+   "Asia",
+   [
+    99.5,
+    0.8,
+    119.5,
+    7.5
+   ],
+   "Kuala Lumpur",
+   "Malay, English widely used",
+   101.7,
+   3.14,
+   "Malaysia",
+   "#1864ab",
+   "#f59f00",
+   "A multicultural mix of Malay, Chinese and Indian traditions — celebrated in Hari Raya, Chinese New Year and Deepavali, and in legendary street food."
+  ]
+ ],
+ "FL": {
+  "United States": "<rect width=\"60\" height=\"40\" fill=\"#b22234\"/><rect y=\"3.08\" width=\"60\" height=\"3.08\" fill=\"#fff\"/><rect y=\"9.23\" width=\"60\" height=\"3.08\" fill=\"#fff\"/><rect y=\"15.38\" width=\"60\" height=\"3.08\" fill=\"#fff\"/><rect y=\"21.54\" width=\"60\" height=\"3.08\" fill=\"#fff\"/><rect y=\"27.69\" width=\"60\" height=\"3.08\" fill=\"#fff\"/><rect y=\"33.85\" width=\"60\" height=\"3.08\" fill=\"#fff\"/><rect width=\"24\" height=\"21.6\" fill=\"#3c3b6e\"/><circle cx=\"2\" cy=\"2.2\" r=\".85\" fill=\"#fff\"/><circle cx=\"6\" cy=\"2.2\" r=\".85\" fill=\"#fff\"/><circle cx=\"10\" cy=\"2.2\" r=\".85\" fill=\"#fff\"/><circle cx=\"14\" cy=\"2.2\" r=\".85\" fill=\"#fff\"/><circle cx=\"18\" cy=\"2.2\" r=\".85\" fill=\"#fff\"/><circle cx=\"22\" cy=\"2.2\" r=\".85\" fill=\"#fff\"/><circle cx=\"4\" cy=\"4.4\" r=\".85\" fill=\"#fff\"/><circle cx=\"8\" cy=\"4.4\" r=\".85\" fill=\"#fff\"/><circle cx=\"12\" cy=\"4.4\" r=\".85\" fill=\"#fff\"/><circle cx=\"16\" cy=\"4.4\" r=\".85\" fill=\"#fff\"/><circle cx=\"20\" cy=\"4.4\" r=\".85\" fill=\"#fff\"/><circle cx=\"2\" cy=\"6.6\" r=\".85\" fill=\"#fff\"/><circle cx=\"6\" cy=\"6.6\" r=\".85\" fill=\"#fff\"/><circle cx=\"10\" cy=\"6.6\" r=\".85\" fill=\"#fff\"/><circle cx=\"14\" cy=\"6.6\" r=\".85\" fill=\"#fff\"/><circle cx=\"18\" cy=\"6.6\" r=\".85\" fill=\"#fff\"/><circle cx=\"22\" cy=\"6.6\" r=\".85\" fill=\"#fff\"/><circle cx=\"4\" cy=\"8.8\" r=\".85\" fill=\"#fff\"/><circle cx=\"8\" cy=\"8.8\" r=\".85\" fill=\"#fff\"/><circle cx=\"12\" cy=\"8.8\" r=\".85\" fill=\"#fff\"/><circle cx=\"16\" cy=\"8.8\" r=\".85\" fill=\"#fff\"/><circle cx=\"20\" cy=\"8.8\" r=\".85\" fill=\"#fff\"/><circle cx=\"2\" cy=\"11.0\" r=\".85\" fill=\"#fff\"/><circle cx=\"6\" cy=\"11.0\" r=\".85\" fill=\"#fff\"/><circle cx=\"10\" cy=\"11.0\" r=\".85\" fill=\"#fff\"/><circle cx=\"14\" cy=\"11.0\" r=\".85\" fill=\"#fff\"/><circle cx=\"18\" cy=\"11.0\" r=\".85\" fill=\"#fff\"/><circle cx=\"22\" cy=\"11.0\" r=\".85\" fill=\"#fff\"/><circle cx=\"4\" cy=\"13.2\" r=\".85\" fill=\"#fff\"/><circle cx=\"8\" cy=\"13.2\" r=\".85\" fill=\"#fff\"/><circle cx=\"12\" cy=\"13.2\" r=\".85\" fill=\"#fff\"/><circle cx=\"16\" cy=\"13.2\" r=\".85\" fill=\"#fff\"/><circle cx=\"20\" cy=\"13.2\" r=\".85\" fill=\"#fff\"/><circle cx=\"2\" cy=\"15.4\" r=\".85\" fill=\"#fff\"/><circle cx=\"6\" cy=\"15.4\" r=\".85\" fill=\"#fff\"/><circle cx=\"10\" cy=\"15.4\" r=\".85\" fill=\"#fff\"/><circle cx=\"14\" cy=\"15.4\" r=\".85\" fill=\"#fff\"/><circle cx=\"18\" cy=\"15.4\" r=\".85\" fill=\"#fff\"/><circle cx=\"22\" cy=\"15.4\" r=\".85\" fill=\"#fff\"/><circle cx=\"4\" cy=\"17.6\" r=\".85\" fill=\"#fff\"/><circle cx=\"8\" cy=\"17.6\" r=\".85\" fill=\"#fff\"/><circle cx=\"12\" cy=\"17.6\" r=\".85\" fill=\"#fff\"/><circle cx=\"16\" cy=\"17.6\" r=\".85\" fill=\"#fff\"/><circle cx=\"20\" cy=\"17.6\" r=\".85\" fill=\"#fff\"/><circle cx=\"2\" cy=\"19.8\" r=\".85\" fill=\"#fff\"/><circle cx=\"6\" cy=\"19.8\" r=\".85\" fill=\"#fff\"/><circle cx=\"10\" cy=\"19.8\" r=\".85\" fill=\"#fff\"/><circle cx=\"14\" cy=\"19.8\" r=\".85\" fill=\"#fff\"/><circle cx=\"18\" cy=\"19.8\" r=\".85\" fill=\"#fff\"/><circle cx=\"22\" cy=\"19.8\" r=\".85\" fill=\"#fff\"/>",
+  "United Kingdom": "<svg x=\"0\" y=\"0\" width=\"60\" height=\"40\" viewBox=\"0 0 60 40\" preserveAspectRatio=\"none\"><rect width=\"60\" height=\"40\" fill=\"#012169\"/><path d=\"M0 0L60 40M60 0L0 40\" stroke=\"#fff\" stroke-width=\"8\"/><path d=\"M0 0L60 40M60 0L0 40\" stroke=\"#c8102e\" stroke-width=\"3\"/><path d=\"M30 0V40M0 20H60\" stroke=\"#fff\" stroke-width=\"12\"/><path d=\"M30 0V40M0 20H60\" stroke=\"#c8102e\" stroke-width=\"7\"/></svg>",
+  "Canada": "<rect width=\"60\" height=\"40\" fill=\"#fff\"/><rect width=\"15\" height=\"40\" fill=\"#d52b1e\"/><rect x=\"45\" width=\"15\" height=\"40\" fill=\"#d52b1e\"/><polygon fill=\"#d52b1e\" points=\"30,6 33,12 37,10.5 35.5,18 40.5,14.5 41,18 45,19 42,22.5 43.5,26 31.2,24.5 31.2,34 28.8,34 28.8,24.5 16.5,26 18,22.5 15,19 19,18 19.5,14.5 24.5,18 23,10.5 27,12\"/>",
+  "Australia": "<rect width=\"60\" height=\"40\" fill=\"#012169\"/><svg x=\"0\" y=\"0\" width=\"30\" height=\"20\" viewBox=\"0 0 60 40\" preserveAspectRatio=\"none\"><rect width=\"60\" height=\"40\" fill=\"#012169\"/><path d=\"M0 0L60 40M60 0L0 40\" stroke=\"#fff\" stroke-width=\"8\"/><path d=\"M0 0L60 40M60 0L0 40\" stroke=\"#c8102e\" stroke-width=\"3\"/><path d=\"M30 0V40M0 20H60\" stroke=\"#fff\" stroke-width=\"12\"/><path d=\"M30 0V40M0 20H60\" stroke=\"#c8102e\" stroke-width=\"7\"/></svg><polygon fill=\"#fff\" points=\"15.0,24.5 16.2,27.5 19.3,26.6 17.7,29.4 20.4,31.2 17.2,31.7 17.4,35.0 15.0,32.8 12.6,35.0 12.8,31.7 9.6,31.2 12.3,29.4 10.7,26.6 13.8,27.5\"/><polygon fill=\"#fff\" points=\"45.0,30.0 45.7,31.6 47.3,31.1 46.5,32.7 47.9,33.7 46.2,33.9 46.3,35.7 45.0,34.5 43.7,35.7 43.8,33.9 42.1,33.7 43.5,32.7 42.7,31.1 44.3,31.6\"/><polygon fill=\"#fff\" points=\"36.0,18.6 36.5,19.9 37.9,19.5 37.2,20.7 38.3,21.5 36.9,21.7 37.0,23.2 36.0,22.2 35.0,23.2 35.1,21.7 33.7,21.5 34.8,20.7 34.1,19.5 35.5,19.9\"/><polygon fill=\"#fff\" points=\"54.0,14.6 54.5,15.9 55.9,15.5 55.2,16.7 56.3,17.5 54.9,17.7 55.0,19.2 54.0,18.2 53.0,19.2 53.1,17.7 51.7,17.5 52.8,16.7 52.1,15.5 53.5,15.9\"/><polygon fill=\"#fff\" points=\"45.0,3.6 45.5,4.9 46.9,4.5 46.2,5.7 47.3,6.5 45.9,6.7 46.0,8.2 45.0,7.2 44.0,8.2 44.1,6.7 42.7,6.5 43.8,5.7 43.1,4.5 44.5,4.9\"/><polygon fill=\"#fff\" points=\"50.0,22.4 50.4,23.5 51.5,23.5 50.6,24.2 50.9,25.3 50.0,24.6 49.1,25.3 49.4,24.2 48.5,23.5 49.6,23.5\"/>",
+  "New Zealand": "<rect width=\"60\" height=\"40\" fill=\"#012169\"/><svg x=\"0\" y=\"0\" width=\"30\" height=\"20\" viewBox=\"0 0 60 40\" preserveAspectRatio=\"none\"><rect width=\"60\" height=\"40\" fill=\"#012169\"/><path d=\"M0 0L60 40M60 0L0 40\" stroke=\"#fff\" stroke-width=\"8\"/><path d=\"M0 0L60 40M60 0L0 40\" stroke=\"#c8102e\" stroke-width=\"3\"/><path d=\"M30 0V40M0 20H60\" stroke=\"#fff\" stroke-width=\"12\"/><path d=\"M30 0V40M0 20H60\" stroke=\"#c8102e\" stroke-width=\"7\"/></svg><g stroke=\"#fff\" stroke-width=\".6\"><polygon fill=\"#cc142b\" points=\"45.0,5.0 45.7,7.1 47.9,7.1 46.1,8.4 46.8,10.4 45.0,9.1 43.2,10.4 43.9,8.4 42.1,7.1 44.3,7.1\"/><polygon fill=\"#cc142b\" points=\"38.0,15.0 38.7,17.1 40.9,17.1 39.1,18.4 39.8,20.4 38.0,19.1 36.2,20.4 36.9,18.4 35.1,17.1 37.3,17.1\"/><polygon fill=\"#cc142b\" points=\"52.0,12.0 52.7,14.1 54.9,14.1 53.1,15.4 53.8,17.4 52.0,16.1 50.2,17.4 50.9,15.4 49.1,14.1 51.3,14.1\"/><polygon fill=\"#cc142b\" points=\"45.0,29.0 45.7,31.1 47.9,31.1 46.1,32.4 46.8,34.4 45.0,33.1 43.2,34.4 43.9,32.4 42.1,31.1 44.3,31.1\"/></g>",
+  "Italy": "<rect x=\"0\" width=\"20.3\" height=\"40\" fill=\"#009246\"/><rect x=\"20\" width=\"20.3\" height=\"40\" fill=\"#fff\"/><rect x=\"40\" width=\"20.3\" height=\"40\" fill=\"#ce2b37\"/>",
+  "Spain": "<rect width=\"60\" height=\"40\" fill=\"#aa151b\"/><rect y=\"10\" width=\"60\" height=\"20\" fill=\"#f1bf00\"/>",
+  "Germany": "<rect y=\"0.00\" width=\"60\" height=\"13.63\" fill=\"#000\"/><rect y=\"13.33\" width=\"60\" height=\"13.63\" fill=\"#dd0000\"/><rect y=\"26.67\" width=\"60\" height=\"13.63\" fill=\"#ffce00\"/>",
+  "China": "<rect width=\"60\" height=\"40\" fill=\"#de2910\"/><polygon fill=\"#ffde00\" points=\"10.0,4.0 11.3,8.1 15.7,8.1 12.2,10.7 13.5,14.9 10.0,12.3 6.5,14.9 7.8,10.7 4.3,8.1 8.7,8.1\"/><polygon fill=\"#ffde00\" points=\"20.0,2.0 20.4,3.4 21.9,3.4 20.7,4.2 21.2,5.6 20.0,4.8 18.8,5.6 19.3,4.2 18.1,3.4 19.6,3.4\"/><polygon fill=\"#ffde00\" points=\"24.0,6.0 24.4,7.4 25.9,7.4 24.7,8.2 25.2,9.6 24.0,8.8 22.8,9.6 23.3,8.2 22.1,7.4 23.6,7.4\"/><polygon fill=\"#ffde00\" points=\"24.0,12.0 24.4,13.4 25.9,13.4 24.7,14.2 25.2,15.6 24.0,14.8 22.8,15.6 23.3,14.2 22.1,13.4 23.6,13.4\"/><polygon fill=\"#ffde00\" points=\"20.0,16.0 20.4,17.4 21.9,17.4 20.7,18.2 21.2,19.6 20.0,18.8 18.8,19.6 19.3,18.2 18.1,17.4 19.6,17.4\"/>",
+  "Japan": "<rect width=\"60\" height=\"40\" fill=\"#fff\"/><circle cx=\"30\" cy=\"20\" r=\"12\" fill=\"#bc002d\"/>",
+  "South Korea": "<rect width=\"60\" height=\"40\" fill=\"#fff\"/><circle cx=\"30\" cy=\"20\" r=\"10\" fill=\"#cd2e3a\"/><path d=\"M20 20a10 10 0 0 0 20 0z\" fill=\"#0047a0\"/><circle cx=\"25\" cy=\"20\" r=\"5\" fill=\"#cd2e3a\"/><circle cx=\"35\" cy=\"20\" r=\"5\" fill=\"#0047a0\"/><g transform=\"rotate(-56 30 20)\" fill=\"#000\"><rect x=\"25.5\" y=\"2\" width=\"9\" height=\"1.6\"/><rect x=\"25.5\" y=\"4.6\" width=\"9\" height=\"1.6\"/><rect x=\"25.5\" y=\"7.2\" width=\"9\" height=\"1.6\"/></g><g transform=\"rotate(56 30 20)\" fill=\"#000\"><rect x=\"25.5\" y=\"2\" width=\"3.8\" height=\"1.6\"/><rect x=\"30.7\" y=\"2\" width=\"3.8\" height=\"1.6\"/><rect x=\"25.5\" y=\"4.6\" width=\"9\" height=\"1.6\"/><rect x=\"25.5\" y=\"7.2\" width=\"3.8\" height=\"1.6\"/><rect x=\"30.7\" y=\"7.2\" width=\"3.8\" height=\"1.6\"/></g><g transform=\"rotate(-124 30 20)\" fill=\"#000\"><rect x=\"25.5\" y=\"2\" width=\"9\" height=\"1.6\"/><rect x=\"25.5\" y=\"4.6\" width=\"3.8\" height=\"1.6\"/><rect x=\"30.7\" y=\"4.6\" width=\"3.8\" height=\"1.6\"/><rect x=\"25.5\" y=\"7.2\" width=\"9\" height=\"1.6\"/></g><g transform=\"rotate(124 30 20)\" fill=\"#000\"><rect x=\"25.5\" y=\"2\" width=\"3.8\" height=\"1.6\"/><rect x=\"30.7\" y=\"2\" width=\"3.8\" height=\"1.6\"/><rect x=\"25.5\" y=\"4.6\" width=\"3.8\" height=\"1.6\"/><rect x=\"30.7\" y=\"4.6\" width=\"3.8\" height=\"1.6\"/><rect x=\"25.5\" y=\"7.2\" width=\"3.8\" height=\"1.6\"/><rect x=\"30.7\" y=\"7.2\" width=\"3.8\" height=\"1.6\"/></g>",
+  "Malaysia": "<rect width=\"60\" height=\"40\" fill=\"#fff\"/><rect y=\"0.00\" width=\"60\" height=\"2.86\" fill=\"#cc0001\"/><rect y=\"5.71\" width=\"60\" height=\"2.86\" fill=\"#cc0001\"/><rect y=\"11.43\" width=\"60\" height=\"2.86\" fill=\"#cc0001\"/><rect y=\"17.14\" width=\"60\" height=\"2.86\" fill=\"#cc0001\"/><rect y=\"22.86\" width=\"60\" height=\"2.86\" fill=\"#cc0001\"/><rect y=\"28.57\" width=\"60\" height=\"2.86\" fill=\"#cc0001\"/><rect y=\"34.28\" width=\"60\" height=\"2.86\" fill=\"#cc0001\"/><rect width=\"30\" height=\"22.86\" fill=\"#010066\"/><circle cx=\"11.5\" cy=\"11.4\" r=\"6.3\" fill=\"#fc0\"/><circle cx=\"13.4\" cy=\"11.4\" r=\"5.2\" fill=\"#010066\"/><polygon fill=\"#fc0\" points=\"20.0,6.4 20.6,9.0 22.2,6.9 21.6,9.4 23.9,8.3 22.3,10.3 24.9,10.3 22.5,11.4 24.9,12.5 22.3,12.5 23.9,14.5 21.6,13.4 22.2,15.9 20.6,13.8 20.0,16.4 19.4,13.8 17.8,15.9 18.4,13.4 16.1,14.5 17.7,12.5 15.1,12.5 17.5,11.4 15.1,10.3 17.7,10.3 16.1,8.3 18.4,9.4 17.8,6.9 19.4,9.0\"/>"
+ },
+ "INFO": {
+  "United States": {
+   "a": "A huge range of universities with flexible degree structures, strong research funding and a lively campus culture. Many programs let you explore subjects before you specialise.",
+   "w": [
+    "Wide choice of programs and specialisations",
+    "Strong research, internship and campus culture",
+    "Work-experience options after study (subject to visa rules)"
+   ]
+  },
+  "United Kingdom": {
+   "a": "Known for shorter, intensive degrees — most bachelor’s take three years and many master’s just one — and a long academic tradition.",
+   "w": [
+    "Shorter degrees can save time and cost",
+    "Globally recognised qualifications",
+    "Post-study work options (subject to current rules)"
+   ]
+  },
+  "Canada": {
+   "a": "A welcoming, multicultural country with high-quality education and practical, co-op style programs at many institutions.",
+   "w": [
+    "Co-op and work-integrated learning",
+    "Post-graduation work pathways (subject to rules)",
+    "Safe, diverse and friendly cities"
+   ]
+  },
+  "Australia": {
+   "a": "Strong in engineering, health and business, with well-regarded universities and a relaxed, student-friendly lifestyle.",
+   "w": [
+    "Work rights while studying (subject to visa)",
+    "Post-study work pathways",
+    "Great cities, climate and student life"
+   ]
+  },
+  "New Zealand": {
+   "a": "A safe, friendly country with a practical, hands-on approach to teaching and spectacular landscapes.",
+   "w": [
+    "Hands-on, research-informed teaching",
+    "Safe and welcoming communities",
+    "Post-study work options (subject to rules)"
+   ]
+  },
+  "Italy": {
+   "a": "Historic universities, affordable public tuition that is often income-based, and a rich culture of art, design and food.",
+   "w": [
+    "Affordable public universities and regional scholarships",
+    "Strong in design, architecture and engineering",
+    "A gateway to travel across Europe"
+   ]
+  },
+  "Spain": {
+   "a": "A vibrant European destination with lower living costs than many western countries and a growing number of English-taught programs.",
+   "w": [
+    "Internationally respected business schools",
+    "Lower costs than many European peers",
+    "Language, culture and lifestyle"
+   ]
+  },
+  "Germany": {
+   "a": "Famous for engineering and research, with public universities charging little or no tuition for many programs.",
+   "w": [
+    "Low or no tuition at many public universities",
+    "Strong industry links in engineering and technology",
+    "Time to look for work after graduation"
+   ]
+  },
+  "China": {
+   "a": "A fast-growing higher-education hub with major investment in research and technology and a rising number of English-taught programs.",
+   "w": [
+    "Competitive tuition and living costs",
+    "Government and university scholarship options",
+    "Strong in engineering, medicine and business"
+   ]
+  },
+  "Japan": {
+   "a": "A blend of tradition and technology, known for research quality, safety and a disciplined learning culture.",
+   "w": [
+    "Strong technology and research environment",
+    "Scholarship options such as MEXT",
+    "Safe, clean and efficient cities"
+   ]
+  },
+  "South Korea": {
+   "a": "A technology-driven country with high-quality universities, a vibrant culture and a strong national focus on education.",
+   "w": [
+    "Scholarship options such as GKS",
+    "Links with leading technology industries",
+    "Vibrant culture and language learning"
+   ]
+  },
+  "Malaysia": {
+   "a": "An affordable, English-friendly destination with international branch campuses and a multicultural environment.",
+   "w": [
+    "Lower tuition and living costs",
+    "English widely used in teaching",
+    "Twinning and branch-campus pathways"
+   ]
+  }
+ },
+ "PROG": [
+  {
+   "id": "0-0-0",
+   "university": "Sample University 1",
+   "country": "United States",
+   "city": "Boston",
+   "program": "MSc Computer Science",
+   "level": "Master’s",
+   "field": "Engineering & IT",
+   "months": 24,
+   "intakes": [
+    "Aug",
+    "Jan"
+   ],
+   "tuitionUsd": 19500,
+   "minCgpa": 2.7,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "0-0-1",
+   "university": "Sample University 1",
+   "country": "United States",
+   "city": "Boston",
+   "program": "BBA",
+   "level": "Bachelor’s",
+   "field": "Business & Management",
+   "months": 42,
+   "intakes": [
+    "Aug",
+    "Jan"
+   ],
+   "tuitionUsd": 24500,
+   "minCgpa": 2.87,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "0-0-2",
+   "university": "Sample University 1",
+   "country": "United States",
+   "city": "Boston",
+   "program": "BA Design",
+   "level": "Bachelor’s",
+   "field": "Arts, Design & Media",
+   "months": 36,
+   "intakes": [
+    "Aug",
+    "Jan"
+   ],
+   "tuitionUsd": 29500,
+   "minCgpa": 3.05,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "0-0-3",
+   "university": "Sample University 1",
+   "country": "United States",
+   "city": "Boston",
+   "program": "PhD Engineering",
+   "level": "PhD",
+   "field": "Engineering & IT",
+   "months": 48,
+   "intakes": [
+    "Aug",
+    "Jan"
+   ],
+   "tuitionUsd": 27500,
+   "minCgpa": 3.42,
+   "ielts": 7,
+   "pte": 65,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "0-1-0",
+   "university": "Sample University 2",
+   "country": "United States",
+   "city": "Austin",
+   "program": "MSc Public Health",
+   "level": "Master’s",
+   "field": "Health & Medicine",
+   "months": 24,
+   "intakes": [
+    "Aug",
+    "Jan"
+   ],
+   "tuitionUsd": 22500,
+   "minCgpa": 2.8,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "0-1-1",
+   "university": "Sample University 2",
+   "country": "United States",
+   "city": "Austin",
+   "program": "MSc Data Science",
+   "level": "Master’s",
+   "field": "Science",
+   "months": 24,
+   "intakes": [
+    "Aug",
+    "Jan"
+   ],
+   "tuitionUsd": 27500,
+   "minCgpa": 2.98,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "0-1-2",
+   "university": "Sample University 2",
+   "country": "United States",
+   "city": "Austin",
+   "program": "MSc Computer Science",
+   "level": "Master’s",
+   "field": "Engineering & IT",
+   "months": 24,
+   "intakes": [
+    "Aug",
+    "Jan"
+   ],
+   "tuitionUsd": 32000,
+   "minCgpa": 3.15,
+   "ielts": 7,
+   "pte": 65,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "0-1-3",
+   "university": "Sample University 2",
+   "country": "United States",
+   "city": "Austin",
+   "program": "BBA",
+   "level": "Bachelor’s",
+   "field": "Business & Management",
+   "months": 42,
+   "intakes": [
+    "Aug",
+    "Jan"
+   ],
+   "tuitionUsd": 20500,
+   "minCgpa": 2.72,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "0-2-0",
+   "university": "Sample University 3",
+   "country": "United States",
+   "city": "Chicago",
+   "program": "LLM International Law",
+   "level": "Master’s",
+   "field": "Social Sciences & Law",
+   "months": 12,
+   "intakes": [
+    "Aug",
+    "Jan"
+   ],
+   "tuitionUsd": 25500,
+   "minCgpa": 2.9,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "0-2-1",
+   "university": "Sample University 3",
+   "country": "United States",
+   "city": "Chicago",
+   "program": "MBA",
+   "level": "Master’s",
+   "field": "Business & Management",
+   "months": 18,
+   "intakes": [
+    "Aug",
+    "Jan"
+   ],
+   "tuitionUsd": 30000,
+   "minCgpa": 3.08,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "0-2-2",
+   "university": "Sample University 3",
+   "country": "United States",
+   "city": "Chicago",
+   "program": "MSc Public Health",
+   "level": "Master’s",
+   "field": "Health & Medicine",
+   "months": 24,
+   "intakes": [
+    "Aug",
+    "Jan"
+   ],
+   "tuitionUsd": 35000,
+   "minCgpa": 3.25,
+   "ielts": 7,
+   "pte": 65,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "0-2-3",
+   "university": "Sample University 3",
+   "country": "United States",
+   "city": "Chicago",
+   "program": "MSc Data Science",
+   "level": "Master’s",
+   "field": "Science",
+   "months": 24,
+   "intakes": [
+    "Aug",
+    "Jan"
+   ],
+   "tuitionUsd": 23000,
+   "minCgpa": 2.83,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "1-0-0",
+   "university": "Sample University 4",
+   "country": "United Kingdom",
+   "city": "London",
+   "program": "BBA",
+   "level": "Bachelor’s",
+   "field": "Business & Management",
+   "months": 42,
+   "intakes": [
+    "Sep",
+    "Jan"
+   ],
+   "tuitionUsd": 20500,
+   "minCgpa": 2.92,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "1-0-1",
+   "university": "Sample University 4",
+   "country": "United Kingdom",
+   "city": "London",
+   "program": "BA Design",
+   "level": "Bachelor’s",
+   "field": "Arts, Design & Media",
+   "months": 36,
+   "intakes": [
+    "Sep",
+    "Jan"
+   ],
+   "tuitionUsd": 24000,
+   "minCgpa": 3.1,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "1-0-2",
+   "university": "Sample University 4",
+   "country": "United Kingdom",
+   "city": "London",
+   "program": "PhD Engineering",
+   "level": "PhD",
+   "field": "Engineering & IT",
+   "months": 48,
+   "intakes": [
+    "Sep",
+    "Jan"
+   ],
+   "tuitionUsd": 22500,
+   "minCgpa": 3.47,
+   "ielts": 7,
+   "pte": 65,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "1-0-3",
+   "university": "Sample University 4",
+   "country": "United Kingdom",
+   "city": "London",
+   "program": "BSc Engineering",
+   "level": "Bachelor’s",
+   "field": "Engineering & IT",
+   "months": 48,
+   "intakes": [
+    "Sep",
+    "Jan"
+   ],
+   "tuitionUsd": 18500,
+   "minCgpa": 2.84,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "1-1-0",
+   "university": "Sample University 5",
+   "country": "United Kingdom",
+   "city": "Manchester",
+   "program": "MSc Data Science",
+   "level": "Master’s",
+   "field": "Science",
+   "months": 24,
+   "intakes": [
+    "Sep",
+    "Jan"
+   ],
+   "tuitionUsd": 22500,
+   "minCgpa": 3.02,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "1-1-1",
+   "university": "Sample University 5",
+   "country": "United Kingdom",
+   "city": "Manchester",
+   "program": "MSc Computer Science",
+   "level": "Master’s",
+   "field": "Engineering & IT",
+   "months": 24,
+   "intakes": [
+    "Sep",
+    "Jan"
+   ],
+   "tuitionUsd": 26500,
+   "minCgpa": 3.2,
+   "ielts": 7,
+   "pte": 65,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "1-1-2",
+   "university": "Sample University 5",
+   "country": "United Kingdom",
+   "city": "Manchester",
+   "program": "BBA",
+   "level": "Bachelor’s",
+   "field": "Business & Management",
+   "months": 42,
+   "intakes": [
+    "Sep",
+    "Jan"
+   ],
+   "tuitionUsd": 17000,
+   "minCgpa": 2.77,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "1-1-3",
+   "university": "Sample University 5",
+   "country": "United Kingdom",
+   "city": "Manchester",
+   "program": "BA Design",
+   "level": "Bachelor’s",
+   "field": "Arts, Design & Media",
+   "months": 36,
+   "intakes": [
+    "Sep",
+    "Jan"
+   ],
+   "tuitionUsd": 21000,
+   "minCgpa": 2.95,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "1-2-0",
+   "university": "Sample University 6",
+   "country": "United Kingdom",
+   "city": "Glasgow",
+   "program": "MBA",
+   "level": "Master’s",
+   "field": "Business & Management",
+   "months": 18,
+   "intakes": [
+    "Sep",
+    "Jan"
+   ],
+   "tuitionUsd": 25000,
+   "minCgpa": 3.13,
+   "ielts": 7,
+   "pte": 65,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "1-2-1",
+   "university": "Sample University 6",
+   "country": "United Kingdom",
+   "city": "Glasgow",
+   "program": "MSc Public Health",
+   "level": "Master’s",
+   "field": "Health & Medicine",
+   "months": 24,
+   "intakes": [
+    "Sep",
+    "Jan"
+   ],
+   "tuitionUsd": 15500,
+   "minCgpa": 2.7,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "1-2-2",
+   "university": "Sample University 6",
+   "country": "United Kingdom",
+   "city": "Glasgow",
+   "program": "MSc Data Science",
+   "level": "Master’s",
+   "field": "Science",
+   "months": 24,
+   "intakes": [
+    "Sep",
+    "Jan"
+   ],
+   "tuitionUsd": 19000,
+   "minCgpa": 2.87,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "1-2-3",
+   "university": "Sample University 6",
+   "country": "United Kingdom",
+   "city": "Glasgow",
+   "program": "MSc Computer Science",
+   "level": "Master’s",
+   "field": "Engineering & IT",
+   "months": 24,
+   "intakes": [
+    "Sep",
+    "Jan"
+   ],
+   "tuitionUsd": 23000,
+   "minCgpa": 3.05,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "2-0-0",
+   "university": "Sample University 7",
+   "country": "Canada",
+   "city": "Toronto",
+   "program": "BA Design",
+   "level": "Bachelor’s",
+   "field": "Arts, Design & Media",
+   "months": 36,
+   "intakes": [
+    "Sep",
+    "Jan",
+    "May"
+   ],
+   "tuitionUsd": 23000,
+   "minCgpa": 3.14,
+   "ielts": 7,
+   "pte": 65,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "2-0-1",
+   "university": "Sample University 7",
+   "country": "Canada",
+   "city": "Toronto",
+   "program": "PhD Engineering",
+   "level": "PhD",
+   "field": "Engineering & IT",
+   "months": 48,
+   "intakes": [
+    "Sep",
+    "Jan",
+    "May"
+   ],
+   "tuitionUsd": 11500,
+   "minCgpa": 2.92,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "2-0-2",
+   "university": "Sample University 7",
+   "country": "Canada",
+   "city": "Toronto",
+   "program": "BSc Engineering",
+   "level": "Bachelor’s",
+   "field": "Engineering & IT",
+   "months": 48,
+   "intakes": [
+    "Sep",
+    "Jan",
+    "May"
+   ],
+   "tuitionUsd": 18000,
+   "minCgpa": 2.89,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "2-0-3",
+   "university": "Sample University 7",
+   "country": "Canada",
+   "city": "Toronto",
+   "program": "Diploma in Business",
+   "level": "Diploma",
+   "field": "Business & Management",
+   "months": 12,
+   "intakes": [
+    "Sep",
+    "Jan",
+    "May"
+   ],
+   "tuitionUsd": 13000,
+   "minCgpa": 2.67,
+   "ielts": 6,
+   "pte": 50,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "2-1-0",
+   "university": "Sample University 8",
+   "country": "Canada",
+   "city": "Vancouver",
+   "program": "MSc Computer Science",
+   "level": "Master’s",
+   "field": "Engineering & IT",
+   "months": 24,
+   "intakes": [
+    "Sep",
+    "Jan",
+    "May"
+   ],
+   "tuitionUsd": 25000,
+   "minCgpa": 3.25,
+   "ielts": 7,
+   "pte": 65,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "2-1-1",
+   "university": "Sample University 8",
+   "country": "Canada",
+   "city": "Vancouver",
+   "program": "BBA",
+   "level": "Bachelor’s",
+   "field": "Business & Management",
+   "months": 42,
+   "intakes": [
+    "Sep",
+    "Jan",
+    "May"
+   ],
+   "tuitionUsd": 16500,
+   "minCgpa": 2.82,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "2-1-2",
+   "university": "Sample University 8",
+   "country": "Canada",
+   "city": "Vancouver",
+   "program": "BA Design",
+   "level": "Bachelor’s",
+   "field": "Arts, Design & Media",
+   "months": 36,
+   "intakes": [
+    "Sep",
+    "Jan",
+    "May"
+   ],
+   "tuitionUsd": 20000,
+   "minCgpa": 2.99,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "2-1-3",
+   "university": "Sample University 8",
+   "country": "Canada",
+   "city": "Vancouver",
+   "program": "PhD Engineering",
+   "level": "PhD",
+   "field": "Engineering & IT",
+   "months": 48,
+   "intakes": [
+    "Sep",
+    "Jan",
+    "May"
+   ],
+   "tuitionUsd": 18500,
+   "minCgpa": 3.37,
+   "ielts": 7,
+   "pte": 65,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "2-2-0",
+   "university": "Sample University 9",
+   "country": "Canada",
+   "city": "Montreal",
+   "program": "MSc Public Health",
+   "level": "Master’s",
+   "field": "Health & Medicine",
+   "months": 24,
+   "intakes": [
+    "Sep",
+    "Jan",
+    "May"
+   ],
+   "tuitionUsd": 15000,
+   "minCgpa": 2.75,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "2-2-1",
+   "university": "Sample University 9",
+   "country": "Canada",
+   "city": "Montreal",
+   "program": "MSc Data Science",
+   "level": "Master’s",
+   "field": "Science",
+   "months": 24,
+   "intakes": [
+    "Sep",
+    "Jan",
+    "May"
+   ],
+   "tuitionUsd": 18500,
+   "minCgpa": 2.92,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "2-2-2",
+   "university": "Sample University 9",
+   "country": "Canada",
+   "city": "Montreal",
+   "program": "MSc Computer Science",
+   "level": "Master’s",
+   "field": "Engineering & IT",
+   "months": 24,
+   "intakes": [
+    "Sep",
+    "Jan",
+    "May"
+   ],
+   "tuitionUsd": 22000,
+   "minCgpa": 3.1,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "2-2-3",
+   "university": "Sample University 9",
+   "country": "Canada",
+   "city": "Montreal",
+   "program": "BBA",
+   "level": "Bachelor’s",
+   "field": "Business & Management",
+   "months": 42,
+   "intakes": [
+    "Sep",
+    "Jan",
+    "May"
+   ],
+   "tuitionUsd": 25500,
+   "minCgpa": 3.27,
+   "ielts": 7,
+   "pte": 65,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "3-0-0",
+   "university": "Sample University 10",
+   "country": "Australia",
+   "city": "Melbourne",
+   "program": "PhD Engineering",
+   "level": "PhD",
+   "field": "Engineering & IT",
+   "months": 48,
+   "intakes": [
+    "Feb",
+    "Jul"
+   ],
+   "tuitionUsd": 14500,
+   "minCgpa": 2.97,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "3-0-1",
+   "university": "Sample University 10",
+   "country": "Australia",
+   "city": "Melbourne",
+   "program": "BSc Engineering",
+   "level": "Bachelor’s",
+   "field": "Engineering & IT",
+   "months": 48,
+   "intakes": [
+    "Feb",
+    "Jul"
+   ],
+   "tuitionUsd": 22500,
+   "minCgpa": 2.94,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "3-0-2",
+   "university": "Sample University 10",
+   "country": "Australia",
+   "city": "Melbourne",
+   "program": "Diploma in Business",
+   "level": "Diploma",
+   "field": "Business & Management",
+   "months": 12,
+   "intakes": [
+    "Feb",
+    "Jul"
+   ],
+   "tuitionUsd": 16000,
+   "minCgpa": 2.71,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "3-0-3",
+   "university": "Sample University 10",
+   "country": "Australia",
+   "city": "Melbourne",
+   "program": "LLM International Law",
+   "level": "Master’s",
+   "field": "Social Sciences & Law",
+   "months": 12,
+   "intakes": [
+    "Feb",
+    "Jul"
+   ],
+   "tuitionUsd": 31000,
+   "minCgpa": 3.29,
+   "ielts": 7,
+   "pte": 65,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "3-1-0",
+   "university": "Sample University 11",
+   "country": "Australia",
+   "city": "Sydney",
+   "program": "BBA",
+   "level": "Bachelor’s",
+   "field": "Business & Management",
+   "months": 42,
+   "intakes": [
+    "Feb",
+    "Jul"
+   ],
+   "tuitionUsd": 21000,
+   "minCgpa": 2.87,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "3-1-1",
+   "university": "Sample University 11",
+   "country": "Australia",
+   "city": "Sydney",
+   "program": "BA Design",
+   "level": "Bachelor’s",
+   "field": "Arts, Design & Media",
+   "months": 36,
+   "intakes": [
+    "Feb",
+    "Jul"
+   ],
+   "tuitionUsd": 25000,
+   "minCgpa": 3.04,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "3-1-2",
+   "university": "Sample University 11",
+   "country": "Australia",
+   "city": "Sydney",
+   "program": "PhD Engineering",
+   "level": "PhD",
+   "field": "Engineering & IT",
+   "months": 48,
+   "intakes": [
+    "Feb",
+    "Jul"
+   ],
+   "tuitionUsd": 23500,
+   "minCgpa": 3.42,
+   "ielts": 7,
+   "pte": 65,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "3-1-3",
+   "university": "Sample University 11",
+   "country": "Australia",
+   "city": "Sydney",
+   "program": "BSc Engineering",
+   "level": "Bachelor’s",
+   "field": "Engineering & IT",
+   "months": 48,
+   "intakes": [
+    "Feb",
+    "Jul"
+   ],
+   "tuitionUsd": 19000,
+   "minCgpa": 2.79,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "3-2-0",
+   "university": "Sample University 12",
+   "country": "Australia",
+   "city": "Brisbane",
+   "program": "MSc Data Science",
+   "level": "Master’s",
+   "field": "Science",
+   "months": 24,
+   "intakes": [
+    "Feb",
+    "Jul"
+   ],
+   "tuitionUsd": 23500,
+   "minCgpa": 2.97,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "3-2-1",
+   "university": "Sample University 12",
+   "country": "Australia",
+   "city": "Brisbane",
+   "program": "MSc Computer Science",
+   "level": "Master’s",
+   "field": "Engineering & IT",
+   "months": 24,
+   "intakes": [
+    "Feb",
+    "Jul"
+   ],
+   "tuitionUsd": 27500,
+   "minCgpa": 3.14,
+   "ielts": 7,
+   "pte": 65,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "3-2-2",
+   "university": "Sample University 12",
+   "country": "Australia",
+   "city": "Brisbane",
+   "program": "BBA",
+   "level": "Bachelor’s",
+   "field": "Business & Management",
+   "months": 42,
+   "intakes": [
+    "Feb",
+    "Jul"
+   ],
+   "tuitionUsd": 17000,
+   "minCgpa": 2.72,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "3-2-3",
+   "university": "Sample University 12",
+   "country": "Australia",
+   "city": "Brisbane",
+   "program": "BA Design",
+   "level": "Bachelor’s",
+   "field": "Arts, Design & Media",
+   "months": 36,
+   "intakes": [
+    "Feb",
+    "Jul"
+   ],
+   "tuitionUsd": 21500,
+   "minCgpa": 2.89,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "4-0-0",
+   "university": "Sample University 13",
+   "country": "New Zealand",
+   "city": "Auckland",
+   "program": "BSc Engineering",
+   "level": "Bachelor’s",
+   "field": "Engineering & IT",
+   "months": 48,
+   "intakes": [
+    "Feb",
+    "Jul"
+   ],
+   "tuitionUsd": 20500,
+   "minCgpa": 2.99,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "4-0-1",
+   "university": "Sample University 13",
+   "country": "New Zealand",
+   "city": "Auckland",
+   "program": "Diploma in Business",
+   "level": "Diploma",
+   "field": "Business & Management",
+   "months": 12,
+   "intakes": [
+    "Feb",
+    "Jul"
+   ],
+   "tuitionUsd": 14500,
+   "minCgpa": 2.76,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "4-0-2",
+   "university": "Sample University 13",
+   "country": "New Zealand",
+   "city": "Auckland",
+   "program": "LLM International Law",
+   "level": "Master’s",
+   "field": "Social Sciences & Law",
+   "months": 12,
+   "intakes": [
+    "Feb",
+    "Jul"
+   ],
+   "tuitionUsd": 15500,
+   "minCgpa": 2.74,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "4-0-3",
+   "university": "Sample University 13",
+   "country": "New Zealand",
+   "city": "Auckland",
+   "program": "MBA",
+   "level": "Master’s",
+   "field": "Business & Management",
+   "months": 18,
+   "intakes": [
+    "Feb",
+    "Jul"
+   ],
+   "tuitionUsd": 19000,
+   "minCgpa": 2.91,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "4-1-0",
+   "university": "Sample University 14",
+   "country": "New Zealand",
+   "city": "Wellington",
+   "program": "BA Design",
+   "level": "Bachelor’s",
+   "field": "Arts, Design & Media",
+   "months": 36,
+   "intakes": [
+    "Feb",
+    "Jul"
+   ],
+   "tuitionUsd": 23000,
+   "minCgpa": 3.09,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "4-1-1",
+   "university": "Sample University 14",
+   "country": "New Zealand",
+   "city": "Wellington",
+   "program": "PhD Engineering",
+   "level": "PhD",
+   "field": "Engineering & IT",
+   "months": 48,
+   "intakes": [
+    "Feb",
+    "Jul"
+   ],
+   "tuitionUsd": 21000,
+   "minCgpa": 3.46,
+   "ielts": 7,
+   "pte": 65,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "4-1-2",
+   "university": "Sample University 14",
+   "country": "New Zealand",
+   "city": "Wellington",
+   "program": "BSc Engineering",
+   "level": "Bachelor’s",
+   "field": "Engineering & IT",
+   "months": 48,
+   "intakes": [
+    "Feb",
+    "Jul"
+   ],
+   "tuitionUsd": 17500,
+   "minCgpa": 2.84,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "4-1-3",
+   "university": "Sample University 14",
+   "country": "New Zealand",
+   "city": "Wellington",
+   "program": "Diploma in Business",
+   "level": "Diploma",
+   "field": "Business & Management",
+   "months": 12,
+   "intakes": [
+    "Feb",
+    "Jul"
+   ],
+   "tuitionUsd": 13000,
+   "minCgpa": 2.61,
+   "ielts": 6,
+   "pte": 50,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "4-2-0",
+   "university": "Sample University 15",
+   "country": "New Zealand",
+   "city": "Christchurch",
+   "program": "MSc Computer Science",
+   "level": "Master’s",
+   "field": "Engineering & IT",
+   "months": 24,
+   "intakes": [
+    "Feb",
+    "Jul"
+   ],
+   "tuitionUsd": 25000,
+   "minCgpa": 3.19,
+   "ielts": 7,
+   "pte": 65,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "4-2-1",
+   "university": "Sample University 15",
+   "country": "New Zealand",
+   "city": "Christchurch",
+   "program": "BBA",
+   "level": "Bachelor’s",
+   "field": "Business & Management",
+   "months": 42,
+   "intakes": [
+    "Feb",
+    "Jul"
+   ],
+   "tuitionUsd": 16000,
+   "minCgpa": 2.77,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "4-2-2",
+   "university": "Sample University 15",
+   "country": "New Zealand",
+   "city": "Christchurch",
+   "program": "BA Design",
+   "level": "Bachelor’s",
+   "field": "Arts, Design & Media",
+   "months": 36,
+   "intakes": [
+    "Feb",
+    "Jul"
+   ],
+   "tuitionUsd": 19500,
+   "minCgpa": 2.94,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "4-2-3",
+   "university": "Sample University 15",
+   "country": "New Zealand",
+   "city": "Christchurch",
+   "program": "PhD Engineering",
+   "level": "PhD",
+   "field": "Engineering & IT",
+   "months": 48,
+   "intakes": [
+    "Feb",
+    "Jul"
+   ],
+   "tuitionUsd": 18500,
+   "minCgpa": 3.31,
+   "ielts": 7,
+   "pte": 65,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "5-0-0",
+   "university": "Sample University 16",
+   "country": "Italy",
+   "city": "Milan",
+   "program": "Diploma in Business",
+   "level": "Diploma",
+   "field": "Business & Management",
+   "months": 12,
+   "intakes": [
+    "Sep",
+    "Feb"
+   ],
+   "tuitionUsd": 4500,
+   "minCgpa": 2.71,
+   "ielts": 6,
+   "pte": 50,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "5-0-1",
+   "university": "Sample University 16",
+   "country": "Italy",
+   "city": "Milan",
+   "program": "LLM International Law",
+   "level": "Master’s",
+   "field": "Social Sciences & Law",
+   "months": 12,
+   "intakes": [
+    "Sep",
+    "Feb"
+   ],
+   "tuitionUsd": 4500,
+   "minCgpa": 2.68,
+   "ielts": 5.5,
+   "pte": 43,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "5-0-2",
+   "university": "Sample University 16",
+   "country": "Italy",
+   "city": "Milan",
+   "program": "MBA",
+   "level": "Master’s",
+   "field": "Business & Management",
+   "months": 18,
+   "intakes": [
+    "Sep",
+    "Feb"
+   ],
+   "tuitionUsd": 5500,
+   "minCgpa": 2.86,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "5-0-3",
+   "university": "Sample University 16",
+   "country": "Italy",
+   "city": "Milan",
+   "program": "MSc Public Health",
+   "level": "Master’s",
+   "field": "Health & Medicine",
+   "months": 24,
+   "intakes": [
+    "Sep",
+    "Feb"
+   ],
+   "tuitionUsd": 7000,
+   "minCgpa": 3.03,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "5-1-0",
+   "university": "Sample University 17",
+   "country": "Italy",
+   "city": "Rome",
+   "program": "PhD Engineering",
+   "level": "PhD",
+   "field": "Engineering & IT",
+   "months": 48,
+   "intakes": [
+    "Sep",
+    "Feb"
+   ],
+   "tuitionUsd": 3500,
+   "minCgpa": 2.81,
+   "ielts": 5.5,
+   "pte": 43,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "5-1-1",
+   "university": "Sample University 17",
+   "country": "Italy",
+   "city": "Rome",
+   "program": "BSc Engineering",
+   "level": "Bachelor’s",
+   "field": "Engineering & IT",
+   "months": 48,
+   "intakes": [
+    "Sep",
+    "Feb"
+   ],
+   "tuitionUsd": 5500,
+   "minCgpa": 2.79,
+   "ielts": 5.5,
+   "pte": 43,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "5-1-2",
+   "university": "Sample University 17",
+   "country": "Italy",
+   "city": "Rome",
+   "program": "Diploma in Business",
+   "level": "Diploma",
+   "field": "Business & Management",
+   "months": 12,
+   "intakes": [
+    "Sep",
+    "Feb"
+   ],
+   "tuitionUsd": 4000,
+   "minCgpa": 2.56,
+   "ielts": 5.5,
+   "pte": 43,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "5-1-3",
+   "university": "Sample University 17",
+   "country": "Italy",
+   "city": "Rome",
+   "program": "LLM International Law",
+   "level": "Master’s",
+   "field": "Social Sciences & Law",
+   "months": 12,
+   "intakes": [
+    "Sep",
+    "Feb"
+   ],
+   "tuitionUsd": 7500,
+   "minCgpa": 3.13,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "5-2-0",
+   "university": "Sample University 18",
+   "country": "Italy",
+   "city": "Turin",
+   "program": "BBA",
+   "level": "Bachelor’s",
+   "field": "Business & Management",
+   "months": 42,
+   "intakes": [
+    "Sep",
+    "Feb"
+   ],
+   "tuitionUsd": 5000,
+   "minCgpa": 2.71,
+   "ielts": 5.5,
+   "pte": 43,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "5-2-1",
+   "university": "Sample University 18",
+   "country": "Italy",
+   "city": "Turin",
+   "program": "BA Design",
+   "level": "Bachelor’s",
+   "field": "Arts, Design & Media",
+   "months": 36,
+   "intakes": [
+    "Sep",
+    "Feb"
+   ],
+   "tuitionUsd": 6000,
+   "minCgpa": 2.89,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "5-2-2",
+   "university": "Sample University 18",
+   "country": "Italy",
+   "city": "Turin",
+   "program": "PhD Engineering",
+   "level": "PhD",
+   "field": "Engineering & IT",
+   "months": 48,
+   "intakes": [
+    "Sep",
+    "Feb"
+   ],
+   "tuitionUsd": 5500,
+   "minCgpa": 3.26,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "5-2-3",
+   "university": "Sample University 18",
+   "country": "Italy",
+   "city": "Turin",
+   "program": "BSc Engineering",
+   "level": "Bachelor’s",
+   "field": "Engineering & IT",
+   "months": 48,
+   "intakes": [
+    "Sep",
+    "Feb"
+   ],
+   "tuitionUsd": 4500,
+   "minCgpa": 2.64,
+   "ielts": 5.5,
+   "pte": 43,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "6-0-0",
+   "university": "Sample University 19",
+   "country": "Spain",
+   "city": "Madrid",
+   "program": "LLM International Law",
+   "level": "Master’s",
+   "field": "Social Sciences & Law",
+   "months": 12,
+   "intakes": [
+    "Sep",
+    "Feb"
+   ],
+   "tuitionUsd": 6500,
+   "minCgpa": 2.73,
+   "ielts": 5.5,
+   "pte": 43,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "6-0-1",
+   "university": "Sample University 19",
+   "country": "Spain",
+   "city": "Madrid",
+   "program": "MBA",
+   "level": "Master’s",
+   "field": "Business & Management",
+   "months": 18,
+   "intakes": [
+    "Sep",
+    "Feb"
+   ],
+   "tuitionUsd": 8000,
+   "minCgpa": 2.91,
+   "ielts": 6,
+   "pte": 50,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "6-0-2",
+   "university": "Sample University 19",
+   "country": "Spain",
+   "city": "Madrid",
+   "program": "MSc Public Health",
+   "level": "Master’s",
+   "field": "Health & Medicine",
+   "months": 24,
+   "intakes": [
+    "Sep",
+    "Feb"
+   ],
+   "tuitionUsd": 9500,
+   "minCgpa": 3.08,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "6-0-3",
+   "university": "Sample University 19",
+   "country": "Spain",
+   "city": "Madrid",
+   "program": "MSc Data Science",
+   "level": "Master’s",
+   "field": "Science",
+   "months": 24,
+   "intakes": [
+    "Sep",
+    "Feb"
+   ],
+   "tuitionUsd": 6000,
+   "minCgpa": 2.65,
+   "ielts": 5.5,
+   "pte": 43,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "6-1-0",
+   "university": "Sample University 20",
+   "country": "Spain",
+   "city": "Barcelona",
+   "program": "BSc Engineering",
+   "level": "Bachelor’s",
+   "field": "Engineering & IT",
+   "months": 48,
+   "intakes": [
+    "Sep",
+    "Feb"
+   ],
+   "tuitionUsd": 7500,
+   "minCgpa": 2.83,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "6-1-1",
+   "university": "Sample University 20",
+   "country": "Spain",
+   "city": "Barcelona",
+   "program": "Diploma in Business",
+   "level": "Diploma",
+   "field": "Business & Management",
+   "months": 12,
+   "intakes": [
+    "Sep",
+    "Feb"
+   ],
+   "tuitionUsd": 5500,
+   "minCgpa": 2.61,
+   "ielts": 6,
+   "pte": 50,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "6-1-2",
+   "university": "Sample University 20",
+   "country": "Spain",
+   "city": "Barcelona",
+   "program": "LLM International Law",
+   "level": "Master’s",
+   "field": "Social Sciences & Law",
+   "months": 12,
+   "intakes": [
+    "Sep",
+    "Feb"
+   ],
+   "tuitionUsd": 10500,
+   "minCgpa": 3.18,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "6-1-3",
+   "university": "Sample University 20",
+   "country": "Spain",
+   "city": "Barcelona",
+   "program": "MBA",
+   "level": "Master’s",
+   "field": "Business & Management",
+   "months": 18,
+   "intakes": [
+    "Sep",
+    "Feb"
+   ],
+   "tuitionUsd": 7000,
+   "minCgpa": 2.76,
+   "ielts": 5.5,
+   "pte": 43,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "6-2-0",
+   "university": "Sample University 21",
+   "country": "Spain",
+   "city": "Valencia",
+   "program": "BA Design",
+   "level": "Bachelor’s",
+   "field": "Arts, Design & Media",
+   "months": 36,
+   "intakes": [
+    "Sep",
+    "Feb"
+   ],
+   "tuitionUsd": 8500,
+   "minCgpa": 2.94,
+   "ielts": 6,
+   "pte": 50,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "6-2-1",
+   "university": "Sample University 21",
+   "country": "Spain",
+   "city": "Valencia",
+   "program": "PhD Engineering",
+   "level": "PhD",
+   "field": "Engineering & IT",
+   "months": 48,
+   "intakes": [
+    "Sep",
+    "Feb"
+   ],
+   "tuitionUsd": 7500,
+   "minCgpa": 3.31,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "6-2-2",
+   "university": "Sample University 21",
+   "country": "Spain",
+   "city": "Valencia",
+   "program": "BSc Engineering",
+   "level": "Bachelor’s",
+   "field": "Engineering & IT",
+   "months": 48,
+   "intakes": [
+    "Sep",
+    "Feb"
+   ],
+   "tuitionUsd": 6500,
+   "minCgpa": 2.68,
+   "ielts": 5.5,
+   "pte": 43,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "6-2-3",
+   "university": "Sample University 21",
+   "country": "Spain",
+   "city": "Valencia",
+   "program": "Diploma in Business",
+   "level": "Diploma",
+   "field": "Business & Management",
+   "months": 12,
+   "intakes": [
+    "Sep",
+    "Feb"
+   ],
+   "tuitionUsd": 4500,
+   "minCgpa": 2.46,
+   "ielts": 5.5,
+   "pte": 43,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "7-0-0",
+   "university": "Sample University 22",
+   "country": "Germany",
+   "city": "Munich",
+   "program": "MBA",
+   "level": "Master’s",
+   "field": "Business & Management",
+   "months": 18,
+   "intakes": [
+    "Oct",
+    "Apr"
+   ],
+   "tuitionUsd": 1500,
+   "minCgpa": 3.15,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "7-0-1",
+   "university": "Sample University 22",
+   "country": "Germany",
+   "city": "Munich",
+   "program": "MSc Public Health",
+   "level": "Master’s",
+   "field": "Health & Medicine",
+   "months": 24,
+   "intakes": [
+    "Oct",
+    "Apr"
+   ],
+   "tuitionUsd": 2000,
+   "minCgpa": 3.33,
+   "ielts": 7,
+   "pte": 65,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "7-0-2",
+   "university": "Sample University 22",
+   "country": "Germany",
+   "city": "Munich",
+   "program": "MSc Data Science",
+   "level": "Master’s",
+   "field": "Science",
+   "months": 24,
+   "intakes": [
+    "Oct",
+    "Apr"
+   ],
+   "tuitionUsd": 1000,
+   "minCgpa": 2.9,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "7-0-3",
+   "university": "Sample University 22",
+   "country": "Germany",
+   "city": "Munich",
+   "program": "MSc Computer Science",
+   "level": "Master’s",
+   "field": "Engineering & IT",
+   "months": 24,
+   "intakes": [
+    "Oct",
+    "Apr"
+   ],
+   "tuitionUsd": 1500,
+   "minCgpa": 3.08,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "7-1-0",
+   "university": "Sample University 23",
+   "country": "Germany",
+   "city": "Berlin",
+   "program": "Diploma in Business",
+   "level": "Diploma",
+   "field": "Business & Management",
+   "months": 12,
+   "intakes": [
+    "Oct",
+    "Apr"
+   ],
+   "tuitionUsd": 1000,
+   "minCgpa": 2.86,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "7-1-1",
+   "university": "Sample University 23",
+   "country": "Germany",
+   "city": "Berlin",
+   "program": "LLM International Law",
+   "level": "Master’s",
+   "field": "Social Sciences & Law",
+   "months": 12,
+   "intakes": [
+    "Oct",
+    "Apr"
+   ],
+   "tuitionUsd": 1000,
+   "minCgpa": 2.83,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "7-1-2",
+   "university": "Sample University 23",
+   "country": "Germany",
+   "city": "Berlin",
+   "program": "MBA",
+   "level": "Master’s",
+   "field": "Business & Management",
+   "months": 18,
+   "intakes": [
+    "Oct",
+    "Apr"
+   ],
+   "tuitionUsd": 1500,
+   "minCgpa": 3,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "7-1-3",
+   "university": "Sample University 23",
+   "country": "Germany",
+   "city": "Berlin",
+   "program": "MSc Public Health",
+   "level": "Master’s",
+   "field": "Health & Medicine",
+   "months": 24,
+   "intakes": [
+    "Oct",
+    "Apr"
+   ],
+   "tuitionUsd": 1500,
+   "minCgpa": 3.18,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "7-2-0",
+   "university": "Sample University 24",
+   "country": "Germany",
+   "city": "Hamburg",
+   "program": "PhD Engineering",
+   "level": "PhD",
+   "field": "Engineering & IT",
+   "months": 48,
+   "intakes": [
+    "Oct",
+    "Apr"
+   ],
+   "tuitionUsd": 1500,
+   "minCgpa": 3.56,
+   "ielts": 7,
+   "pte": 65,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "7-2-1",
+   "university": "Sample University 24",
+   "country": "Germany",
+   "city": "Hamburg",
+   "program": "BSc Engineering",
+   "level": "Bachelor’s",
+   "field": "Engineering & IT",
+   "months": 48,
+   "intakes": [
+    "Oct",
+    "Apr"
+   ],
+   "tuitionUsd": 1000,
+   "minCgpa": 2.93,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "7-2-2",
+   "university": "Sample University 24",
+   "country": "Germany",
+   "city": "Hamburg",
+   "program": "Diploma in Business",
+   "level": "Diploma",
+   "field": "Business & Management",
+   "months": 12,
+   "intakes": [
+    "Oct",
+    "Apr"
+   ],
+   "tuitionUsd": 1000,
+   "minCgpa": 2.71,
+   "ielts": 6,
+   "pte": 50,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "7-2-3",
+   "university": "Sample University 24",
+   "country": "Germany",
+   "city": "Hamburg",
+   "program": "LLM International Law",
+   "level": "Master’s",
+   "field": "Social Sciences & Law",
+   "months": 12,
+   "intakes": [
+    "Oct",
+    "Apr"
+   ],
+   "tuitionUsd": 2000,
+   "minCgpa": 3.28,
+   "ielts": 7,
+   "pte": 65,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "8-0-0",
+   "university": "Sample University 25",
+   "country": "China",
+   "city": "Beijing",
+   "program": "MSc Public Health",
+   "level": "Master’s",
+   "field": "Health & Medicine",
+   "months": 24,
+   "intakes": [
+    "Sep",
+    "Mar"
+   ],
+   "tuitionUsd": 5500,
+   "minCgpa": 3.08,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "8-0-1",
+   "university": "Sample University 25",
+   "country": "China",
+   "city": "Beijing",
+   "program": "MSc Data Science",
+   "level": "Master’s",
+   "field": "Science",
+   "months": 24,
+   "intakes": [
+    "Sep",
+    "Mar"
+   ],
+   "tuitionUsd": 4000,
+   "minCgpa": 2.65,
+   "ielts": 5.5,
+   "pte": 43,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "8-0-2",
+   "university": "Sample University 25",
+   "country": "China",
+   "city": "Beijing",
+   "program": "MSc Computer Science",
+   "level": "Master’s",
+   "field": "Engineering & IT",
+   "months": 24,
+   "intakes": [
+    "Sep",
+    "Mar"
+   ],
+   "tuitionUsd": 4500,
+   "minCgpa": 2.82,
+   "ielts": 6,
+   "pte": 50,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "8-0-3",
+   "university": "Sample University 25",
+   "country": "China",
+   "city": "Beijing",
+   "program": "BBA",
+   "level": "Bachelor’s",
+   "field": "Business & Management",
+   "months": 42,
+   "intakes": [
+    "Sep",
+    "Mar"
+   ],
+   "tuitionUsd": 5500,
+   "minCgpa": 3,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "8-1-0",
+   "university": "Sample University 26",
+   "country": "China",
+   "city": "Shanghai",
+   "program": "LLM International Law",
+   "level": "Master’s",
+   "field": "Social Sciences & Law",
+   "months": 12,
+   "intakes": [
+    "Sep",
+    "Mar"
+   ],
+   "tuitionUsd": 3500,
+   "minCgpa": 2.58,
+   "ielts": 5.5,
+   "pte": 43,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "8-1-1",
+   "university": "Sample University 26",
+   "country": "China",
+   "city": "Shanghai",
+   "program": "MBA",
+   "level": "Master’s",
+   "field": "Business & Management",
+   "months": 18,
+   "intakes": [
+    "Sep",
+    "Mar"
+   ],
+   "tuitionUsd": 4500,
+   "minCgpa": 2.75,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "8-1-2",
+   "university": "Sample University 26",
+   "country": "China",
+   "city": "Shanghai",
+   "program": "MSc Public Health",
+   "level": "Master’s",
+   "field": "Health & Medicine",
+   "months": 24,
+   "intakes": [
+    "Sep",
+    "Mar"
+   ],
+   "tuitionUsd": 5000,
+   "minCgpa": 2.93,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "8-1-3",
+   "university": "Sample University 26",
+   "country": "China",
+   "city": "Shanghai",
+   "program": "MSc Data Science",
+   "level": "Master’s",
+   "field": "Science",
+   "months": 24,
+   "intakes": [
+    "Sep",
+    "Mar"
+   ],
+   "tuitionUsd": 3000,
+   "minCgpa": 2.5,
+   "ielts": 5.5,
+   "pte": 43,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "8-2-0",
+   "university": "Sample University 27",
+   "country": "China",
+   "city": "Guangzhou",
+   "program": "BSc Engineering",
+   "level": "Bachelor’s",
+   "field": "Engineering & IT",
+   "months": 48,
+   "intakes": [
+    "Sep",
+    "Mar"
+   ],
+   "tuitionUsd": 4000,
+   "minCgpa": 2.68,
+   "ielts": 5.5,
+   "pte": 43,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "8-2-1",
+   "university": "Sample University 27",
+   "country": "China",
+   "city": "Guangzhou",
+   "program": "Diploma in Business",
+   "level": "Diploma",
+   "field": "Business & Management",
+   "months": 12,
+   "intakes": [
+    "Sep",
+    "Mar"
+   ],
+   "tuitionUsd": 3000,
+   "minCgpa": 2.45,
+   "ielts": 5.5,
+   "pte": 43,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "8-2-2",
+   "university": "Sample University 27",
+   "country": "China",
+   "city": "Guangzhou",
+   "program": "LLM International Law",
+   "level": "Master’s",
+   "field": "Social Sciences & Law",
+   "months": 12,
+   "intakes": [
+    "Sep",
+    "Mar"
+   ],
+   "tuitionUsd": 5500,
+   "minCgpa": 3.03,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "8-2-3",
+   "university": "Sample University 27",
+   "country": "China",
+   "city": "Guangzhou",
+   "program": "MBA",
+   "level": "Master’s",
+   "field": "Business & Management",
+   "months": 18,
+   "intakes": [
+    "Sep",
+    "Mar"
+   ],
+   "tuitionUsd": 3500,
+   "minCgpa": 2.6,
+   "ielts": 5.5,
+   "pte": 43,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "9-0-0",
+   "university": "Sample University 28",
+   "country": "Japan",
+   "city": "Tokyo",
+   "program": "MSc Data Science",
+   "level": "Master’s",
+   "field": "Science",
+   "months": 24,
+   "intakes": [
+    "Apr",
+    "Oct"
+   ],
+   "tuitionUsd": 6500,
+   "minCgpa": 2.9,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "9-0-1",
+   "university": "Sample University 28",
+   "country": "Japan",
+   "city": "Tokyo",
+   "program": "MSc Computer Science",
+   "level": "Master’s",
+   "field": "Engineering & IT",
+   "months": 24,
+   "intakes": [
+    "Apr",
+    "Oct"
+   ],
+   "tuitionUsd": 7500,
+   "minCgpa": 3.07,
+   "ielts": 6,
+   "pte": 50,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "9-0-2",
+   "university": "Sample University 28",
+   "country": "Japan",
+   "city": "Tokyo",
+   "program": "BBA",
+   "level": "Bachelor’s",
+   "field": "Business & Management",
+   "months": 42,
+   "intakes": [
+    "Apr",
+    "Oct"
+   ],
+   "tuitionUsd": 8500,
+   "minCgpa": 3.25,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "9-0-3",
+   "university": "Sample University 28",
+   "country": "Japan",
+   "city": "Tokyo",
+   "program": "BA Design",
+   "level": "Bachelor’s",
+   "field": "Arts, Design & Media",
+   "months": 36,
+   "intakes": [
+    "Apr",
+    "Oct"
+   ],
+   "tuitionUsd": 5500,
+   "minCgpa": 2.82,
+   "ielts": 5.5,
+   "pte": 43,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "9-1-0",
+   "university": "Sample University 29",
+   "country": "Japan",
+   "city": "Osaka",
+   "program": "MBA",
+   "level": "Master’s",
+   "field": "Business & Management",
+   "months": 18,
+   "intakes": [
+    "Apr",
+    "Oct"
+   ],
+   "tuitionUsd": 7000,
+   "minCgpa": 3,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "9-1-1",
+   "university": "Sample University 29",
+   "country": "Japan",
+   "city": "Osaka",
+   "program": "MSc Public Health",
+   "level": "Master’s",
+   "field": "Health & Medicine",
+   "months": 24,
+   "intakes": [
+    "Apr",
+    "Oct"
+   ],
+   "tuitionUsd": 8000,
+   "minCgpa": 3.17,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "9-1-2",
+   "university": "Sample University 29",
+   "country": "Japan",
+   "city": "Osaka",
+   "program": "MSc Data Science",
+   "level": "Master’s",
+   "field": "Science",
+   "months": 24,
+   "intakes": [
+    "Apr",
+    "Oct"
+   ],
+   "tuitionUsd": 5000,
+   "minCgpa": 2.75,
+   "ielts": 5.5,
+   "pte": 43,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "9-1-3",
+   "university": "Sample University 29",
+   "country": "Japan",
+   "city": "Osaka",
+   "program": "MSc Computer Science",
+   "level": "Master’s",
+   "field": "Engineering & IT",
+   "months": 24,
+   "intakes": [
+    "Apr",
+    "Oct"
+   ],
+   "tuitionUsd": 6500,
+   "minCgpa": 2.92,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "9-2-0",
+   "university": "Sample University 30",
+   "country": "Japan",
+   "city": "Kyoto",
+   "program": "Diploma in Business",
+   "level": "Diploma",
+   "field": "Business & Management",
+   "months": 12,
+   "intakes": [
+    "Apr",
+    "Oct"
+   ],
+   "tuitionUsd": 4500,
+   "minCgpa": 2.7,
+   "ielts": 6,
+   "pte": 50,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "9-2-1",
+   "university": "Sample University 30",
+   "country": "Japan",
+   "city": "Kyoto",
+   "program": "LLM International Law",
+   "level": "Master’s",
+   "field": "Social Sciences & Law",
+   "months": 12,
+   "intakes": [
+    "Apr",
+    "Oct"
+   ],
+   "tuitionUsd": 9000,
+   "minCgpa": 3.28,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "9-2-2",
+   "university": "Sample University 30",
+   "country": "Japan",
+   "city": "Kyoto",
+   "program": "MBA",
+   "level": "Master’s",
+   "field": "Business & Management",
+   "months": 18,
+   "intakes": [
+    "Apr",
+    "Oct"
+   ],
+   "tuitionUsd": 6000,
+   "minCgpa": 2.85,
+   "ielts": 5.5,
+   "pte": 43,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "9-2-3",
+   "university": "Sample University 30",
+   "country": "Japan",
+   "city": "Kyoto",
+   "program": "MSc Public Health",
+   "level": "Master’s",
+   "field": "Health & Medicine",
+   "months": 24,
+   "intakes": [
+    "Apr",
+    "Oct"
+   ],
+   "tuitionUsd": 7000,
+   "minCgpa": 3.02,
+   "ielts": 6,
+   "pte": 50,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "10-0-0",
+   "university": "Sample University 31",
+   "country": "South Korea",
+   "city": "Seoul",
+   "program": "MSc Computer Science",
+   "level": "Master’s",
+   "field": "Engineering & IT",
+   "months": 24,
+   "intakes": [
+    "Mar",
+    "Sep"
+   ],
+   "tuitionUsd": 7500,
+   "minCgpa": 3.12,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "10-0-1",
+   "university": "Sample University 31",
+   "country": "South Korea",
+   "city": "Seoul",
+   "program": "BBA",
+   "level": "Bachelor’s",
+   "field": "Business & Management",
+   "months": 42,
+   "intakes": [
+    "Mar",
+    "Sep"
+   ],
+   "tuitionUsd": 8500,
+   "minCgpa": 3.29,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "10-0-2",
+   "university": "Sample University 31",
+   "country": "South Korea",
+   "city": "Seoul",
+   "program": "BA Design",
+   "level": "Bachelor’s",
+   "field": "Arts, Design & Media",
+   "months": 36,
+   "intakes": [
+    "Mar",
+    "Sep"
+   ],
+   "tuitionUsd": 5500,
+   "minCgpa": 2.87,
+   "ielts": 5.5,
+   "pte": 43,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "10-0-3",
+   "university": "Sample University 31",
+   "country": "South Korea",
+   "city": "Seoul",
+   "program": "PhD Engineering",
+   "level": "PhD",
+   "field": "Engineering & IT",
+   "months": 48,
+   "intakes": [
+    "Mar",
+    "Sep"
+   ],
+   "tuitionUsd": 5500,
+   "minCgpa": 3.24,
+   "ielts": 6,
+   "pte": 50,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "10-1-0",
+   "university": "Sample University 32",
+   "country": "South Korea",
+   "city": "Busan",
+   "program": "MSc Public Health",
+   "level": "Master’s",
+   "field": "Health & Medicine",
+   "months": 24,
+   "intakes": [
+    "Mar",
+    "Sep"
+   ],
+   "tuitionUsd": 8000,
+   "minCgpa": 3.22,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "10-1-1",
+   "university": "Sample University 32",
+   "country": "South Korea",
+   "city": "Busan",
+   "program": "MSc Data Science",
+   "level": "Master’s",
+   "field": "Science",
+   "months": 24,
+   "intakes": [
+    "Mar",
+    "Sep"
+   ],
+   "tuitionUsd": 5000,
+   "minCgpa": 2.8,
+   "ielts": 5.5,
+   "pte": 43,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "10-1-2",
+   "university": "Sample University 32",
+   "country": "South Korea",
+   "city": "Busan",
+   "program": "MSc Computer Science",
+   "level": "Master’s",
+   "field": "Engineering & IT",
+   "months": 24,
+   "intakes": [
+    "Mar",
+    "Sep"
+   ],
+   "tuitionUsd": 6500,
+   "minCgpa": 2.97,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "10-1-3",
+   "university": "Sample University 32",
+   "country": "South Korea",
+   "city": "Busan",
+   "program": "BBA",
+   "level": "Bachelor’s",
+   "field": "Business & Management",
+   "months": 42,
+   "intakes": [
+    "Mar",
+    "Sep"
+   ],
+   "tuitionUsd": 7500,
+   "minCgpa": 3.14,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "10-2-0",
+   "university": "Sample University 33",
+   "country": "South Korea",
+   "city": "Daejeon",
+   "program": "LLM International Law",
+   "level": "Master’s",
+   "field": "Social Sciences & Law",
+   "months": 12,
+   "intakes": [
+    "Mar",
+    "Sep"
+   ],
+   "tuitionUsd": 4500,
+   "minCgpa": 2.72,
+   "ielts": 5.5,
+   "pte": 43,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "10-2-1",
+   "university": "Sample University 33",
+   "country": "South Korea",
+   "city": "Daejeon",
+   "program": "MBA",
+   "level": "Master’s",
+   "field": "Business & Management",
+   "months": 18,
+   "intakes": [
+    "Mar",
+    "Sep"
+   ],
+   "tuitionUsd": 6000,
+   "minCgpa": 2.9,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "10-2-2",
+   "university": "Sample University 33",
+   "country": "South Korea",
+   "city": "Daejeon",
+   "program": "MSc Public Health",
+   "level": "Master’s",
+   "field": "Health & Medicine",
+   "months": 24,
+   "intakes": [
+    "Mar",
+    "Sep"
+   ],
+   "tuitionUsd": 7000,
+   "minCgpa": 3.07,
+   "ielts": 6,
+   "pte": 50,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "10-2-3",
+   "university": "Sample University 33",
+   "country": "South Korea",
+   "city": "Daejeon",
+   "program": "MSc Data Science",
+   "level": "Master’s",
+   "field": "Science",
+   "months": 24,
+   "intakes": [
+    "Mar",
+    "Sep"
+   ],
+   "tuitionUsd": 8000,
+   "minCgpa": 3.25,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "11-0-0",
+   "university": "Sample University 34",
+   "country": "Malaysia",
+   "city": "Kuala Lumpur",
+   "program": "BBA",
+   "level": "Bachelor’s",
+   "field": "Business & Management",
+   "months": 42,
+   "intakes": [
+    "Feb",
+    "Jun",
+    "Sep"
+   ],
+   "tuitionUsd": 4000,
+   "minCgpa": 2.44,
+   "ielts": 5.5,
+   "pte": 43,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "11-0-1",
+   "university": "Sample University 34",
+   "country": "Malaysia",
+   "city": "Kuala Lumpur",
+   "program": "BA Design",
+   "level": "Bachelor’s",
+   "field": "Arts, Design & Media",
+   "months": 36,
+   "intakes": [
+    "Feb",
+    "Jun",
+    "Sep"
+   ],
+   "tuitionUsd": 5000,
+   "minCgpa": 2.62,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "11-0-2",
+   "university": "Sample University 34",
+   "country": "Malaysia",
+   "city": "Kuala Lumpur",
+   "program": "PhD Engineering",
+   "level": "PhD",
+   "field": "Engineering & IT",
+   "months": 48,
+   "intakes": [
+    "Feb",
+    "Jun",
+    "Sep"
+   ],
+   "tuitionUsd": 5000,
+   "minCgpa": 2.99,
+   "ielts": 6,
+   "pte": 50,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "11-0-3",
+   "university": "Sample University 34",
+   "country": "Malaysia",
+   "city": "Kuala Lumpur",
+   "program": "BSc Engineering",
+   "level": "Bachelor’s",
+   "field": "Engineering & IT",
+   "months": 48,
+   "intakes": [
+    "Feb",
+    "Jun",
+    "Sep"
+   ],
+   "tuitionUsd": 7000,
+   "minCgpa": 2.96,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "11-1-0",
+   "university": "Sample University 35",
+   "country": "Malaysia",
+   "city": "Penang",
+   "program": "MSc Data Science",
+   "level": "Master’s",
+   "field": "Science",
+   "months": 24,
+   "intakes": [
+    "Feb",
+    "Jun",
+    "Sep"
+   ],
+   "tuitionUsd": 4500,
+   "minCgpa": 2.54,
+   "ielts": 5.5,
+   "pte": 43,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "11-1-1",
+   "university": "Sample University 35",
+   "country": "Malaysia",
+   "city": "Penang",
+   "program": "MSc Computer Science",
+   "level": "Master’s",
+   "field": "Engineering & IT",
+   "months": 24,
+   "intakes": [
+    "Feb",
+    "Jun",
+    "Sep"
+   ],
+   "tuitionUsd": 5500,
+   "minCgpa": 2.72,
+   "ielts": 6,
+   "pte": 50,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "11-1-2",
+   "university": "Sample University 35",
+   "country": "Malaysia",
+   "city": "Penang",
+   "program": "BBA",
+   "level": "Bachelor’s",
+   "field": "Business & Management",
+   "months": 42,
+   "intakes": [
+    "Feb",
+    "Jun",
+    "Sep"
+   ],
+   "tuitionUsd": 6500,
+   "minCgpa": 2.89,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "11-1-3",
+   "university": "Sample University 35",
+   "country": "Malaysia",
+   "city": "Penang",
+   "program": "BA Design",
+   "level": "Bachelor’s",
+   "field": "Arts, Design & Media",
+   "months": 36,
+   "intakes": [
+    "Feb",
+    "Jun",
+    "Sep"
+   ],
+   "tuitionUsd": 4000,
+   "minCgpa": 2.47,
+   "ielts": 5.5,
+   "pte": 43,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "11-2-0",
+   "university": "Sample University 36",
+   "country": "Malaysia",
+   "city": "Johor Bahru",
+   "program": "MBA",
+   "level": "Master’s",
+   "field": "Business & Management",
+   "months": 18,
+   "intakes": [
+    "Feb",
+    "Jun",
+    "Sep"
+   ],
+   "tuitionUsd": 5000,
+   "minCgpa": 2.65,
+   "ielts": 6,
+   "pte": 50,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "11-2-1",
+   "university": "Sample University 36",
+   "country": "Malaysia",
+   "city": "Johor Bahru",
+   "program": "MSc Public Health",
+   "level": "Master’s",
+   "field": "Health & Medicine",
+   "months": 24,
+   "intakes": [
+    "Feb",
+    "Jun",
+    "Sep"
+   ],
+   "tuitionUsd": 6000,
+   "minCgpa": 2.82,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "11-2-2",
+   "university": "Sample University 36",
+   "country": "Malaysia",
+   "city": "Johor Bahru",
+   "program": "MSc Data Science",
+   "level": "Master’s",
+   "field": "Science",
+   "months": 24,
+   "intakes": [
+    "Feb",
+    "Jun",
+    "Sep"
+   ],
+   "tuitionUsd": 7000,
+   "minCgpa": 2.99,
+   "ielts": 6.5,
+   "pte": 58,
+   "moi": true,
+   "applyUrl": "",
+   "updatedAt": ""
+  },
+  {
+   "id": "11-2-3",
+   "university": "Sample University 36",
+   "country": "Malaysia",
+   "city": "Johor Bahru",
+   "program": "MSc Computer Science",
+   "level": "Master’s",
+   "field": "Engineering & IT",
+   "months": 24,
+   "intakes": [
+    "Feb",
+    "Jun",
+    "Sep"
+   ],
+   "tuitionUsd": 5000,
+   "minCgpa": 2.57,
+   "ielts": 5.5,
+   "pte": 43,
+   "moi": false,
+   "applyUrl": "",
+   "updatedAt": ""
+  }
+ ],
+ "NEWS": [
+  [
+   "Offer",
+   "Study in China, 2027 intake: 100% scholarship opportunities"
+  ],
+  [
+   "Update",
+   "2027 intake applications are open for Diploma, Bachelor’s and Master’s"
+  ],
+  [
+   "Offer",
+   "Apply early for a higher chance of a 100% scholarship"
+  ],
+  [
+   "News",
+   "Study costs in China are lower than in Bangladesh"
+  ],
+  [
+   "News",
+   "99% visa ratio with Confidence Global Education"
+  ]
+ ]
+}

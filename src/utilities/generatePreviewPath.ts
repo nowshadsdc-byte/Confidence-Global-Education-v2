@@ -21,7 +21,14 @@ export const generatePreviewPath = ({ collection, slug }: Props) => {
   const encodedSlug = encodeURIComponent(slug)
 
   const encodedParams = new URLSearchParams({
-    path: `${collectionPrefixMap[collection]}/${encodedSlug}`,
+    // The home page lives at the site root
+    // The program details template is previewed with a sample program
+    path:
+      collection === 'pages' && slug === 'home'
+        ? '/'
+        : collection === 'pages' && slug === 'program-details'
+          ? '/programs/preview'
+          : `${collectionPrefixMap[collection]}/${encodedSlug}`,
     previewSecret: process.env.PREVIEW_SECRET || '',
   } satisfies PreviewSearchParams)
 

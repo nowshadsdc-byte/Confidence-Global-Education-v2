@@ -17,6 +17,9 @@ export const revalidatePage: CollectionAfterChangeHook<Page> = ({
 
       revalidatePath(path)
       revalidateTag('pages-sitemap', 'max')
+
+      // The program details page is the template of every /programs/<program> page
+      if (doc.slug === 'program-details') revalidatePath('/programs/[slug]', 'page')
     }
 
     // If the page was previously published, we need to revalidate the old path

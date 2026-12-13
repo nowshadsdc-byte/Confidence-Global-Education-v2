@@ -1,31 +1,59 @@
-version: '3'
+# CGE website + PostgreSQL.
+#
+# First time (or after code changes):
+#   docker compose up -d db          # start the database first: `next build` reads it
+#   docker compose up -d --build app
+#
+# Afterwards just: docker compose up -d
+# See DOCKER.md for the data import, backups and troubleshooting.
 
 services:
-  payload:
-    image: node:22.23.5-alpine
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-cge}
+      POSTGRES_USER: ${POSTGRES_USER:-cge}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
     ports:
-      - '3000:3000'
+      # Published so `npm run dev` on your machine and the image build can reach it.
+      - '127.0.0.1:5432:5432'
     volumes:
-      - .:/home/node/app
-      - node_modules:/home/node/app/node_modules
-    working_dir: /home/node/app/
-    command: sh -c "yarn install && yarn dev"
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build:
+      context: .
+      # `next build` prerenders pages from the database: .env is handed to the build as a
+      # secret (not kept in the image) and the build reaches the db through the port
+      # published above, via host.docker.internal.
+      secrets:
+        - dotenv
+      extra_hosts:
+        - 'host.docker.internal:host-gateway'
+    restart: unless-stopped
     depends_on:
-      - mongo
+      db:
+        condition: service_healthy
     env_file:
       - .env
-
-  mongo:
-    image: mongo:latest
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-cge}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-cge}
+      NODE_ENV: production
     ports:
-      - '27017:27017'
-    command:
-      - --storageEngine=wiredTiger
+      - '${APP_PORT:-3000}:3000'
     volumes:
-      - data:/data/db
-    logging:
-      driver: none
+      # Uploaded images and files stay on your disk, outside the container.
+      - ./public/media:/app/public/media
 
 volumes:
-  data:
-  node_modules:
+  pgdata:
+
+secrets:
+  dotenv:
+    file: ./.env

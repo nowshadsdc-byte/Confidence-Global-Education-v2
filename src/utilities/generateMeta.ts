@@ -4,6 +4,7 @@ import type { Media, Page, Post, Config } from '../payload-types'
 
 import { mergeOpenGraph } from './mergeOpenGraph'
 import { getServerSideURL } from './getURL'
+import { getCachedGlobal } from './getGlobals'
 
 const getImageURL = (image?: Media | Config['db']['defaultIDType'] | null) => {
   const serverUrl = getServerSideURL()
@@ -24,16 +25,18 @@ export const generateMeta = async (args: {
 }): Promise<Metadata> => {
   const { doc } = args
 
+  const settings = await getCachedGlobal('website-settings', 1)()
+  const websiteInformation = settings.websiteInformation
+  const brandName = websiteInformation?.brandName || 'Website'
+  const websiteTitle = websiteInformation?.websiteTitle || brandName
   const ogImage = getImageURL(doc?.meta?.image)
 
-  const title = doc?.meta?.title
-    ? doc?.meta?.title + ' | Payload Website Template'
-    : 'Payload Website Template'
+  const title = doc?.meta?.title ? `${doc.meta.title} | ${brandName}` : websiteTitle
 
   return {
     description: doc?.meta?.description,
     openGraph: mergeOpenGraph({
-      description: doc?.meta?.description || '',
+      description: doc?.meta?.description || websiteInformation?.websiteTagline || '',
       images: ogImage
         ? [
             {
@@ -42,6 +45,7 @@ export const generateMeta = async (args: {
           ]
         : undefined,
       title,
+      siteName: brandName,
       url: Array.isArray(doc?.slug) ? doc?.slug.join('/') : '/',
     }),
     title,

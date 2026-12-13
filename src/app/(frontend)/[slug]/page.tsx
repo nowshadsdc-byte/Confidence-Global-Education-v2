@@ -4,6 +4,7 @@ import { PayloadRedirects } from '@/components/PayloadRedirects'
 import configPromise from '@payload-config'
 import { getPayload, type RequiredDataFromCollectionSlug } from 'payload'
 import { draftMode } from 'next/headers'
+import { notFound } from 'next/navigation'
 import React, { cache } from 'react'
 import { homeStatic } from '@/endpoints/seed/home-static'
 
@@ -11,6 +12,8 @@ import { RenderBlocks } from '@/blocks/RenderBlocks'
 import { RenderHero } from '@/heros/RenderHero'
 import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
+import { isHomeBlockType } from '@/blocks/Home/components'
+import homeStyles from '@/blocks/Home/shared/styles.module.css'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 
 export async function generateStaticParams() {
@@ -28,7 +31,8 @@ export async function generateStaticParams() {
 
   const params = pages.docs
     ?.filter((doc) => {
-      return doc.slug !== 'home'
+      // These pages have their own routes
+      return !['home', 'about', 'contact-us', 'destinations', 'services', 'program-details', 'course-match', 'terms-conditions', 'return-refund-policy', 'privacy-policy', 'payment-methods', 'faq'].includes(doc.slug || '')
     })
     .map(({ slug }) => {
       return { slug }
@@ -64,7 +68,27 @@ export default async function Page({ params: paramsPromise }: Args) {
     return <PayloadRedirects url={url} />
   }
 
+  // The program details page is a template, shown at /programs/<program>
+  if (decodedSlug === 'program-details') notFound()
+
   const { hero, layout } = page
+
+  // Pages built from the home sections use their own full-width design.
+  const usesHomeSections = layout?.some((block) => isHomeBlockType(block.blockType))
+
+  if (usesHomeSections) {
+    return (
+      <article className={homeStyles.shell}>
+        <PageClient />
+        <PayloadRedirects disableNotFound url={url} />
+
+        {draft && <LivePreviewListener />}
+
+        <RenderHero {...hero} />
+        <RenderBlocks blocks={layout} />
+      </article>
+    )
+  }
 
   return (
     <article className="pt-16 pb-24">

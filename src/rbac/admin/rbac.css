@@ -1,0 +1,38 @@
+/* Role Permission admin UI. Uses Payload admin theme variables (light + dark). */
+.rbac { --rbac-line: var(--theme-elevation-150); --rbac-soft: var(--theme-elevation-50); padding-bottom: calc(var(--base) * 3); }
+.rbac h1 { margin: calc(var(--base) * 1.5) 0 calc(var(--base) * .25); }
+.rbac__lead { color: var(--theme-elevation-500); margin: 0 0 var(--base); max-width: 70ch; }
+.rbac__tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--rbac-line); margin-bottom: var(--base); flex-wrap: wrap; }
+.rbac__tab { appearance: none; border: 0; background: none; padding: 10px 14px; font: inherit; color: var(--theme-elevation-500); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; text-decoration: none; }
+.rbac__tab[aria-selected='true'] { color: var(--theme-text); border-bottom-color: var(--theme-text); font-weight: 600; }
+.rbac__bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: var(--base); }
+.rbac__bar .grow { flex: 1; }
+.rbac input[type='text'], .rbac input[type='search'] { height: 36px; padding: 0 12px; border: 1px solid var(--rbac-line); border-radius: var(--style-radius-s, 4px); background: var(--theme-input-bg, var(--theme-elevation-0)); color: var(--theme-text); font: inherit; min-width: 220px; }
+.rbac__btn { appearance: none; height: 36px; padding: 0 14px; border-radius: var(--style-radius-s, 4px); border: 1px solid var(--theme-elevation-800); background: var(--theme-elevation-800); color: var(--theme-elevation-0); font: inherit; font-weight: 500; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; white-space: nowrap; }
+.rbac__btn--ghost { background: transparent; color: var(--theme-text); border-color: var(--rbac-line); }
+.rbac__btn:disabled { opacity: .5; cursor: not-allowed; }
+.rbac__msg { font-size: 13px; }
+.rbac__msg--err { color: var(--theme-error-500); }
+.rbac__msg--ok { color: var(--theme-success-500); }
+.rbac__muted { color: var(--theme-elevation-500); font-size: 13px; }
+.rbac__key { font-family: var(--font-mono, monospace); font-size: 12px; color: var(--theme-elevation-500); }
+.rbac__scroll { overflow: auto; border: 1px solid var(--rbac-line); border-radius: var(--style-radius-m, 6px); max-height: 70vh; }
+.rbac table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 14px; }
+.rbac th, .rbac td { padding: 8px 12px; border-bottom: 1px solid var(--rbac-line); text-align: left; vertical-align: middle; }
+.rbac thead th { position: sticky; top: 0; background: var(--theme-elevation-0); z-index: 2; font-weight: 600; white-space: nowrap; }
+.rbac .rbac__sticky { position: sticky; left: 0; background: var(--theme-elevation-0); z-index: 1; min-width: 260px; }
+.rbac thead .rbac__sticky { z-index: 3; }
+.rbac td.c, .rbac th.c { text-align: center; }
+.rbac tr.rbac__group td { background: var(--rbac-soft); font-weight: 600; }
+.rbac tr.rbac__group td.rbac__sticky { background: var(--rbac-soft); }
+.rbac input[type='checkbox'] { width: 16px; height: 16px; accent-color: var(--theme-elevation-800); cursor: pointer; }
+.rbac input[type='checkbox']:disabled { cursor: not-allowed; }
+.rbac__dirty { background: color-mix(in srgb, var(--theme-warning-500, orange) 12%, transparent); }
+.rbac__chips { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.rbac__chips label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; white-space: nowrap; }
+.rbac__cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.rbac__card { border: 1px solid var(--rbac-line); border-radius: var(--style-radius-m, 6px); padding: 12px 14px; }
+.rbac__card h4 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.rbac__card label { display: flex; gap: 8px; align-items: flex-start; padding: 4px 0; cursor: pointer; font-size: 14px; }
+.rbac__card label span { display: grid; }
+.rbac__note { padding: 10px 14px; border-radius: var(--style-radius-m, 6px); background: var(--rbac-soft); margin-bottom: 12px; font-size: 14px; }

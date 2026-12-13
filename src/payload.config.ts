@@ -1,3 +1,4 @@
+import { postgresAdapter } from '@payloadcms/db-postgres'
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
 import sharp from 'sharp'
 import path from 'path'
@@ -5,18 +6,29 @@ import { buildConfig, PayloadRequest } from 'payload'
 import { fileURLToPath } from 'url'
 
 import { Categories } from './collections/Categories'
+import { Destinations } from './collections/Destinations'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
+import { Permissions } from './collections/Permissions'
 import { Posts } from './collections/Posts'
+import { Programs } from './collections/Programs'
+import { Roles } from './collections/Roles'
+import { Services } from './collections/Services'
 import { Users } from './collections/Users'
 import { Footer } from './Footer/config'
 import { Header } from './Header/config'
+import { WebsiteSettings } from './globals/WebsiteSettings'
 import { plugins } from './plugins'
+import { rbacPlugin } from './rbac/plugin'
 import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
+import { migrations } from './migrations'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
+
+const DATABASE_URL = process.env.DATABASE_URL || ''
+const isPostgres = /^postgres(ql)?:\/\//.test(DATABASE_URL)
 
 export default buildConfig({
   admin: {
@@ -57,15 +69,37 @@ export default buildConfig({
   },
   // This config helps us configure global or default features that the other editors can inherit
   editor: defaultLexical,
-  db: sqliteAdapter({
-    client: {
-      url: process.env.DATABASE_URL || '',
-    },
-  }),
-  collections: [Pages, Posts, Media, Categories, Users],
+  // postgres://… → PostgreSQL (Docker). file:… → the old local SQLite file.
+  db: isPostgres
+    ? postgresAdapter({
+        pool: { connectionString: DATABASE_URL },
+        migrationDir: path.resolve(dirname, 'migrations'),
+        // Local dev and Docker share this database, so the schema only changes through
+        // migrations (`npm run payload migrate:create` → `npm run payload migrate`).
+        // Dev "push" would leave a marker that blocks the migrations Docker runs on start.
+        push: false,
+        // In production (the Docker image) pending migrations run on startup.
+        prodMigrations: migrations,
+      })
+    : sqliteAdapter({
+        client: { url: DATABASE_URL },
+      }),
+  collections: [
+    Pages,
+    Posts,
+    Media,
+    Categories,
+    Destinations,
+    Programs,
+    Services,
+    Users,
+    Roles,
+    Permissions,
+  ],
   cors: [getServerSideURL()].filter(Boolean),
-  globals: [Header, Footer],
-  plugins,
+  globals: [Header, Footer, WebsiteSettings],
+  // RBAC must be last so it also covers collections added by the other plugins.
+  plugins: [...plugins, rbacPlugin()],
   secret: process.env.PAYLOAD_SECRET,
   sharp,
   typescript: {

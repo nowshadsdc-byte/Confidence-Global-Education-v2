@@ -71,7 +71,12 @@ export interface Config {
     posts: Post;
     media: Media;
     categories: Category;
+    destinations: Destination;
+    programs: Program;
+    services: Service;
     users: User;
+    roles: Role;
+    permissions: Permission;
     redirects: Redirect;
     forms: Form;
     'form-submissions': FormSubmission;
@@ -84,6 +89,12 @@ export interface Config {
     'payload-migrations': PayloadMigration;
   };
   collectionsJoins: {
+    roles: {
+      users: 'users';
+    };
+    permissions: {
+      roles: 'roles';
+    };
     'payload-folders': {
       documentsAndFolders: 'payload-folders' | 'media';
     };
@@ -93,7 +104,12 @@ export interface Config {
     posts: PostsSelect<false> | PostsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
+    destinations: DestinationsSelect<false> | DestinationsSelect<true>;
+    programs: ProgramsSelect<false> | ProgramsSelect<true>;
+    services: ServicesSelect<false> | ServicesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    roles: RolesSelect<false> | RolesSelect<true>;
+    permissions: PermissionsSelect<false> | PermissionsSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
     'form-submissions': FormSubmissionsSelect<false> | FormSubmissionsSelect<true>;
@@ -106,16 +122,18 @@ export interface Config {
     'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
   };
   db: {
-    defaultIDType: string;
+    defaultIDType: number;
   };
   fallbackLocale: null;
   globals: {
     header: Header;
     footer: Footer;
+    'website-settings': WebsiteSetting;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
+    'website-settings': WebsiteSettingsSelect<false> | WebsiteSettingsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -156,7 +174,7 @@ export interface UserAuthOperations {
  * via the `definition` "pages".
  */
 export interface Page {
-  id: string;
+  id: number;
   title: string;
   hero: {
     type: 'none' | 'highImpact' | 'mediumImpact' | 'lowImpact';
@@ -183,11 +201,11 @@ export interface Page {
             reference?:
               | ({
                   relationTo: 'pages';
-                  value: string | Page;
+                  value: number | Page;
                 } | null)
               | ({
                   relationTo: 'posts';
-                  value: string | Post;
+                  value: number | Post;
                 } | null);
             url?: string | null;
             label: string;
@@ -199,15 +217,40 @@ export interface Page {
           id?: string | null;
         }[]
       | null;
-    media?: (string | null) | Media;
+    media?: (number | null) | Media;
   };
-  layout: (CallToActionBlock | ContentBlock | MediaBlock | ArchiveBlock | FormBlock)[];
+  layout: (
+    | CallToActionBlock
+    | ContentBlock
+    | MediaBlock
+    | ArchiveBlock
+    | FormBlock
+    | HomeHeroBlock
+    | HomeNewsTickerBlock
+    | HomeDestinationsBlock
+    | HomeServicesBlock
+    | HomeCourseFinderBlock
+    | HomeAboutBlock
+    | HomeContactBlock
+    | HomeVisitBlock
+    | HomeOfferPopupBlock
+    | PageHeaderBlock
+    | DestinationsGridBlock
+    | CtaBannerBlock
+    | ProgramDetailsBlock
+    | ProgramEnquiryBlock
+    | ServicesListBlock
+    | CourseMatcherBlock
+    | PolicyContentBlock
+    | FaqListBlock
+    | PaymentMethodsBlock
+  )[];
   meta?: {
     title?: string | null;
     /**
      * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
      */
-    image?: (string | null) | Media;
+    image?: (number | null) | Media;
     description?: string | null;
   };
   publishedAt?: string | null;
@@ -225,9 +268,9 @@ export interface Page {
  * via the `definition` "posts".
  */
 export interface Post {
-  id: string;
+  id: number;
   title: string;
-  heroImage?: (string | null) | Media;
+  heroImage?: (number | null) | Media;
   content: {
     root: {
       type: string;
@@ -243,18 +286,18 @@ export interface Post {
     };
     [k: string]: unknown;
   };
-  relatedPosts?: (string | Post)[] | null;
-  categories?: (string | Category)[] | null;
+  relatedPosts?: (number | Post)[] | null;
+  categories?: (number | Category)[] | null;
   meta?: {
     title?: string | null;
     /**
      * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
      */
-    image?: (string | null) | Media;
+    image?: (number | null) | Media;
     description?: string | null;
   };
   publishedAt?: string | null;
-  authors?: (string | User)[] | null;
+  authors?: (number | User)[] | null;
   populatedAuthors?:
     | {
         id?: string | null;
@@ -275,7 +318,7 @@ export interface Post {
  * via the `definition` "media".
  */
 export interface Media {
-  id: string;
+  id: number;
   alt?: string | null;
   caption?: {
     root: {
@@ -292,7 +335,7 @@ export interface Media {
     };
     [k: string]: unknown;
   } | null;
-  folder?: (string | null) | FolderInterface;
+  folder?: (number | null) | FolderInterface;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -368,18 +411,18 @@ export interface Media {
  * via the `definition` "payload-folders".
  */
 export interface FolderInterface {
-  id: string;
+  id: number;
   name: string;
-  folder?: (string | null) | FolderInterface;
+  folder?: (number | null) | FolderInterface;
   documentsAndFolders?: {
     docs?: (
       | {
           relationTo?: 'payload-folders';
-          value: string | FolderInterface;
+          value: number | FolderInterface;
         }
       | {
           relationTo?: 'media';
-          value: string | Media;
+          value: number | Media;
         }
     )[];
     hasNextPage?: boolean;
@@ -394,17 +437,17 @@ export interface FolderInterface {
  * via the `definition` "categories".
  */
 export interface Category {
-  id: string;
+  id: number;
   title: string;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
   generateSlug?: boolean | null;
   slug: string;
-  parent?: (string | null) | Category;
+  parent?: (number | null) | Category;
   breadcrumbs?:
     | {
-        doc?: (string | null) | Category;
+        doc?: (number | null) | Category;
         url?: string | null;
         label?: string | null;
         id?: string | null;
@@ -418,8 +461,18 @@ export interface Category {
  * via the `definition` "users".
  */
 export interface User {
-  id: string;
+  id: number;
   name?: string | null;
+  /**
+   * A user can have one or more roles.
+   */
+  roles?: (number | Role)[] | null;
+  avatar?: (number | null) | Media;
+  /**
+   * Untick to deactivate the account. Deactivated users cannot log in.
+   */
+  active?: boolean | null;
+  deactivatedAt?: string | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -439,6 +492,56 @@ export interface User {
     | null;
   password?: string | null;
   collection: 'users';
+}
+/**
+ * Tick the permissions this role should have. Users get roles on their profile or on the Role Permission page.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "roles".
+ */
+export interface Role {
+  id: number;
+  name: string;
+  /**
+   * Machine name, made from the name if left empty. "super-admin" always has full access.
+   */
+  slug: string;
+  description?: string | null;
+  permissions?: (number | Permission)[] | null;
+  /**
+   * Users who have this role.
+   */
+  users?: {
+    docs?: (number | User)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "permissions".
+ */
+export interface Permission {
+  id: number;
+  label: string;
+  /**
+   * e.g. posts.publish — used by the access checks in code.
+   */
+  key: string;
+  group?: string | null;
+  description?: string | null;
+  /**
+   * Roles that have this permission.
+   */
+  roles?: {
+    docs?: (number | Role)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -468,11 +571,11 @@ export interface CallToActionBlock {
           reference?:
             | ({
                 relationTo: 'pages';
-                value: string | Page;
+                value: number | Page;
               } | null)
             | ({
                 relationTo: 'posts';
-                value: string | Post;
+                value: number | Post;
               } | null);
           url?: string | null;
           label: string;
@@ -518,11 +621,11 @@ export interface ContentBlock {
           reference?:
             | ({
                 relationTo: 'pages';
-                value: string | Page;
+                value: number | Page;
               } | null)
             | ({
                 relationTo: 'posts';
-                value: string | Post;
+                value: number | Post;
               } | null);
           url?: string | null;
           label: string;
@@ -543,7 +646,7 @@ export interface ContentBlock {
  * via the `definition` "MediaBlock".
  */
 export interface MediaBlock {
-  media: string | Media;
+  media: number | Media;
   id?: string | null;
   blockName?: string | null;
   blockType: 'mediaBlock';
@@ -570,12 +673,12 @@ export interface ArchiveBlock {
   } | null;
   populateBy?: ('collection' | 'selection') | null;
   relationTo?: 'posts' | null;
-  categories?: (string | Category)[] | null;
+  categories?: (number | Category)[] | null;
   limit?: number | null;
   selectedDocs?:
     | {
         relationTo: 'posts';
-        value: string | Post;
+        value: number | Post;
       }[]
     | null;
   id?: string | null;
@@ -587,7 +690,7 @@ export interface ArchiveBlock {
  * via the `definition` "FormBlock".
  */
 export interface FormBlock {
-  form: string | Form;
+  form: number | Form;
   enableIntro?: boolean | null;
   introContent?: {
     root: {
@@ -613,7 +716,7 @@ export interface FormBlock {
  * via the `definition` "forms".
  */
 export interface Form {
-  id: string;
+  id: number;
   title: string;
   fields?:
     | (
@@ -775,10 +878,642 @@ export interface Form {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeHeroBlock".
+ */
+export interface HomeHeroBlock {
+  eyebrow?: string | null;
+  heading: string;
+  /**
+   * Shown in red at the end of the heading.
+   */
+  headingHighlight?: string | null;
+  description?: string | null;
+  primaryButton?: {
+    label?: string | null;
+    url?: string | null;
+  };
+  secondaryButton?: {
+    label?: string | null;
+    url?: string | null;
+  };
+  tags?:
+    | {
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  globeHint?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'homeHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeNewsTickerBlock".
+ */
+export interface HomeNewsTickerBlock {
+  label?: string | null;
+  items?:
+    | {
+        type: 'offer' | 'update' | 'news';
+        text: string;
+        link?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'homeNewsTicker';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeDestinationsBlock".
+ */
+export interface HomeDestinationsBlock {
+  /**
+   * Countries are managed in the Destinations collection (active ones are shown, in display order).
+   */
+  heading: string;
+  description?: string | null;
+  globeHint?: string | null;
+  /**
+   * The country name is added after this text.
+   */
+  exploreLabel?: string | null;
+  capitalLabel?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'homeDestinations';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeServicesBlock".
+ */
+export interface HomeServicesBlock {
+  eyebrow?: string | null;
+  heading: string;
+  /**
+   * With "Services collection", the active services are shown in their display order (edit them under Collections → Services).
+   */
+  source?: ('collection' | 'manual') | null;
+  services?:
+    | {
+        title: string;
+        /**
+         * Accent colour, e.g. #ff5e34
+         */
+        color?: string | null;
+        description?: string | null;
+        chips?:
+          | {
+              label: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'homeServices';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeCourseFinderBlock".
+ */
+export interface HomeCourseFinderBlock {
+  eyebrow?: string | null;
+  heading: string;
+  description?: string | null;
+  /**
+   * First option of the destination list. Countries come from Destinations.
+   */
+  destinationPlaceholder?: string | null;
+  levels?:
+    | {
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Level selected by default (must match one of the levels above).
+   */
+  defaultLevel?: string | null;
+  fields?:
+    | {
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  buttonLabel?: string | null;
+  /**
+   * Where the form goes. The selected country, level and field are added as query parameters (country, level, field).
+   */
+  submitURL?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'homeCourseFinder';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeAboutBlock".
+ */
+export interface HomeAboutBlock {
+  eyebrow?: string | null;
+  heading: string;
+  description?: string | null;
+  steps?:
+    | {
+        title: string;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  stats?:
+    | {
+        value: number;
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'homeAbout';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeContactBlock".
+ */
+export interface HomeContactBlock {
+  eyebrow?: string | null;
+  heading: string;
+  description?: string | null;
+  location?: string | null;
+  phones?:
+    | {
+        number: string;
+        /**
+         * e.g. tel:+8801901643711
+         */
+        link?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  facebook?: {
+    label?: string | null;
+    url?: string | null;
+  };
+  form?: {
+    namePlaceholder?: string | null;
+    contactPlaceholder?: string | null;
+    destinationPlaceholder?: string | null;
+    messagePlaceholder?: string | null;
+    buttonLabel?: string | null;
+    successMessage?: string | null;
+    /**
+     * Shown if the message could not be sent.
+     */
+    errorMessage?: string | null;
+  };
+  /**
+   * Choose a form (e.g. "Contact enquiry") to store the messages under Form Submissions. Left empty, the form only shows the thank-you message and nothing is sent.
+   */
+  saveTo?: (number | null) | Form;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'homeContact';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeVisitBlock".
+ */
+export interface HomeVisitBlock {
+  eyebrow?: string | null;
+  heading: string;
+  description?: string | null;
+  address?: string | null;
+  directionsButton?: {
+    label?: string | null;
+    url?: string | null;
+  };
+  mapsButton?: {
+    label?: string | null;
+    url?: string | null;
+  };
+  mapEmbedURL?: string | null;
+  mapTitle?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'homeVisit';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeOfferPopupBlock".
+ */
+export interface HomeOfferPopupBlock {
+  enabled?: boolean | null;
+  image: number | Media;
+  imageAlt?: string | null;
+  buttonLabel?: string | null;
+  link?: string | null;
+  delaySeconds?: number | null;
+  mobileDelaySeconds?: number | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'homeOfferPopup';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PageHeaderBlock".
+ */
+export interface PageHeaderBlock {
+  eyebrow?: string | null;
+  heading: string;
+  headingHighlight?: string | null;
+  description?: string | null;
+  /**
+   * The numbers are counted from the Destinations collection.
+   */
+  showDestinationStats?: boolean | null;
+  destinationsLabel?: string | null;
+  regionsLabel?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'pageHeader';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DestinationsGridBlock".
+ */
+export interface DestinationsGridBlock {
+  /**
+   * Shows every active destination from the Destinations collection as a card, with its flag and map.
+   */
+  showRegionFilter?: boolean | null;
+  allLabel?: string | null;
+  capitalLabel?: string | null;
+  /**
+   * The country name is added after it.
+   */
+  exploreLabel?: string | null;
+  emptyMessage?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'destinationsGrid';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CtaBannerBlock".
+ */
+export interface CtaBannerBlock {
+  eyebrow?: string | null;
+  heading: string;
+  description?: string | null;
+  button?: {
+    label?: string | null;
+    url?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'ctaBanner';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProgramDetailsBlock".
+ */
+export interface ProgramDetailsBlock {
+  /**
+   * Use this block on the "Program details" page. It shows the program being viewed, taken from the Programs collection.
+   */
+  applyButtonLabel?: string | null;
+  /**
+   * Shown only when the program has an apply URL.
+   */
+  websiteButtonLabel?: string | null;
+  requirementsHeading?: string | null;
+  detailsHeading?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'programDetails';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProgramEnquiryBlock".
+ */
+export interface ProgramEnquiryBlock {
+  eyebrow?: string | null;
+  heading: string;
+  description?: string | null;
+  /**
+   * Submissions are stored under Form Submissions for this form. Email notifications can be set on the form. On a program page the current program is selected by default.
+   */
+  form: number | Form;
+  labels?: {
+    name?: string | null;
+    phone?: string | null;
+    email?: string | null;
+    program?: string | null;
+    message?: string | null;
+    button?: string | null;
+    success?: string | null;
+    error?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'programEnquiry';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ServicesListBlock".
+ */
+export interface ServicesListBlock {
+  /**
+   * Shows every active service from the Services collection.
+   */
+  eyebrow?: string | null;
+  heading?: string | null;
+  showJumpLinks?: boolean | null;
+  highlightsLabel?: string | null;
+  emptyMessage?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'servicesList';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CourseMatcherBlock".
+ */
+export interface CourseMatcherBlock {
+  /**
+   * Shows every active program from the Programs collection with filters (country, city, university, level, field, intake, budget, CGPA, IELTS, PTE, MOI).
+   */
+  noMatchMessage?: string | null;
+  emptyMessage?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'courseMatcher';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PolicyContentBlock".
+ */
+export interface PolicyContentBlock {
+  lastUpdatedLabel?: string | null;
+  /**
+   * Leave empty to hide.
+   */
+  lastUpdated?: string | null;
+  intro?: string | null;
+  showContents?: boolean | null;
+  contentsLabel?: string | null;
+  sections: {
+    heading: string;
+    body?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'policyContent';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FaqListBlock".
+ */
+export interface FaqListBlock {
+  showGroupLinks?: boolean | null;
+  openFirst?: boolean | null;
+  groups: {
+    title: string;
+    items: {
+      question: string;
+      /**
+       * Each line becomes its own paragraph.
+       */
+      answer: string;
+      id?: string | null;
+    }[];
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'faqList';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PaymentMethodsBlock".
+ */
+export interface PaymentMethodsBlock {
+  eyebrow?: string | null;
+  heading?: string | null;
+  intro?: string | null;
+  methods: {
+    name: string;
+    /**
+     * Card colour, e.g. #ff5e34
+     */
+    color?: string | null;
+    description?: string | null;
+    points?:
+      | {
+          label: string;
+          id?: string | null;
+        }[]
+      | null;
+    id?: string | null;
+  }[];
+  notice?: {
+    title?: string | null;
+    text?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'paymentMethods';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "destinations".
+ */
+export interface Destination {
+  id: number;
+  name: string;
+  /**
+   * Shown as the small label on the destination card, e.g. "Europe".
+   */
+  region?: string | null;
+  capital?: string | null;
+  language?: string | null;
+  /**
+   * Text shown on the home page destination card.
+   */
+  cardDescription?: string | null;
+  /**
+   * If set, this photo is shown on the card instead of the drawn country map.
+   */
+  photo?: (number | null) | Media;
+  /**
+   * Introduction text about studying in this country.
+   */
+  about?: string | null;
+  whyStudy?:
+    | {
+        point: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Optional flag image. If empty, the SVG flag code below is used.
+   */
+  flagImage?: (number | null) | Media;
+  /**
+   * Inner SVG markup for a 60 × 40 viewBox.
+   */
+  flagSvg?: string | null;
+  /**
+   * Country name as used by the world map on the globe (usually the same as the name).
+   */
+  mapName?: string | null;
+  /**
+   * Capital longitude (map pin).
+   */
+  longitude?: number | null;
+  /**
+   * Capital latitude (map pin).
+   */
+  latitude?: number | null;
+  /**
+   * Area shown on the card map (longitude / latitude).
+   */
+  mapBounds?: {
+    west?: number | null;
+    south?: number | null;
+    east?: number | null;
+    north?: number | null;
+  };
+  cardColors?: {
+    /**
+     * Hex colour, e.g. #3b5bdb
+     */
+    start?: string | null;
+    /**
+     * Hex colour, e.g. #7048e8
+     */
+    end?: string | null;
+  };
+  displayOrder?: number | null;
+  /**
+   * Uncheck to hide this destination on the website.
+   */
+  active?: boolean | null;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "programs".
+ */
+export interface Program {
+  id: number;
+  program: string;
+  university: string;
+  destination: number | Destination;
+  city?: string | null;
+  level: 'diploma' | 'bachelors' | 'masters' | 'phd';
+  field:
+    | 'business-management'
+    | 'engineering-it'
+    | 'health-medicine'
+    | 'science'
+    | 'arts-design-media'
+    | 'social-sciences-law';
+  durationMonths?: number | null;
+  tuitionUsd?: number | null;
+  intakes?: ('jan' | 'feb' | 'mar' | 'apr' | 'may' | 'jun' | 'jul' | 'aug' | 'sep' | 'oct' | 'nov' | 'dec')[] | null;
+  requirements?: {
+    minCgpa?: number | null;
+    ielts?: number | null;
+    pte?: number | null;
+    moiAccepted?: boolean | null;
+  };
+  applyUrl?: string | null;
+  /**
+   * Uncheck to hide this program on the website.
+   */
+  active?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Services shown on the Services page and the home page.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services".
+ */
+export interface Service {
+  id: number;
+  title: string;
+  /**
+   * Short text shown under the service title.
+   */
+  summary: string;
+  /**
+   * Optional longer text shown below the summary.
+   */
+  description?: string | null;
+  highlights?:
+    | {
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Hex colour used for the card, e.g. #ff5e34.
+   */
+  color?: string | null;
+  /**
+   * Optional picture shown on the service card.
+   */
+  image?: (number | null) | Media;
+  /**
+   * Lower numbers are shown first.
+   */
+  displayOrder?: number | null;
+  /**
+   * Uncheck to hide this service on the website.
+   */
+  active?: boolean | null;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
-  id: string;
+  id: number;
   /**
    * You will need to rebuild the website when changing this field.
    */
@@ -788,11 +1523,11 @@ export interface Redirect {
     reference?:
       | ({
           relationTo: 'pages';
-          value: string | Page;
+          value: number | Page;
         } | null)
       | ({
           relationTo: 'posts';
-          value: string | Post;
+          value: number | Post;
         } | null);
     url?: string | null;
   };
@@ -804,8 +1539,8 @@ export interface Redirect {
  * via the `definition` "form-submissions".
  */
 export interface FormSubmission {
-  id: string;
-  form: string | Form;
+  id: number;
+  form: number | Form;
   submissionData?:
     | {
         field: string;
@@ -823,18 +1558,18 @@ export interface FormSubmission {
  * via the `definition` "search".
  */
 export interface Search {
-  id: string;
+  id: number;
   title?: string | null;
   priority?: number | null;
   doc: {
     relationTo: 'posts';
-    value: string | Post;
+    value: number | Post;
   };
   slug?: string | null;
   meta?: {
     title?: string | null;
     description?: string | null;
-    image?: (string | null) | Media;
+    image?: (number | null) | Media;
   };
   categories?:
     | {
@@ -852,7 +1587,7 @@ export interface Search {
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
-  id: string;
+  id: number;
   key: string;
   data:
     | {
@@ -869,7 +1604,7 @@ export interface PayloadKv {
  * via the `definition` "payload-jobs".
  */
 export interface PayloadJob {
-  id: string;
+  id: number;
   /**
    * Input data provided to the job
    */
@@ -961,52 +1696,72 @@ export interface PayloadJob {
  * via the `definition` "payload-locked-documents".
  */
 export interface PayloadLockedDocument {
-  id: string;
+  id: number;
   document?:
     | ({
         relationTo: 'pages';
-        value: string | Page;
+        value: number | Page;
       } | null)
     | ({
         relationTo: 'posts';
-        value: string | Post;
+        value: number | Post;
       } | null)
     | ({
         relationTo: 'media';
-        value: string | Media;
+        value: number | Media;
       } | null)
     | ({
         relationTo: 'categories';
-        value: string | Category;
+        value: number | Category;
+      } | null)
+    | ({
+        relationTo: 'destinations';
+        value: number | Destination;
+      } | null)
+    | ({
+        relationTo: 'programs';
+        value: number | Program;
+      } | null)
+    | ({
+        relationTo: 'services';
+        value: number | Service;
       } | null)
     | ({
         relationTo: 'users';
-        value: string | User;
+        value: number | User;
+      } | null)
+    | ({
+        relationTo: 'roles';
+        value: number | Role;
+      } | null)
+    | ({
+        relationTo: 'permissions';
+        value: number | Permission;
       } | null)
     | ({
         relationTo: 'redirects';
-        value: string | Redirect;
+        value: number | Redirect;
       } | null)
     | ({
         relationTo: 'forms';
-        value: string | Form;
+        value: number | Form;
       } | null)
     | ({
         relationTo: 'form-submissions';
-        value: string | FormSubmission;
+        value: number | FormSubmission;
       } | null)
     | ({
         relationTo: 'search';
-        value: string | Search;
+        value: number | Search;
       } | null)
     | ({
         relationTo: 'payload-folders';
-        value: string | FolderInterface;
+        value: number | FolderInterface;
       } | null);
   globalSlug?: string | null;
   user: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   };
   updatedAt: string;
   createdAt: string;
@@ -1016,10 +1771,10 @@ export interface PayloadLockedDocument {
  * via the `definition` "payload-preferences".
  */
 export interface PayloadPreference {
-  id: string;
+  id: number;
   user: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   };
   key?: string | null;
   value?:
@@ -1039,7 +1794,7 @@ export interface PayloadPreference {
  * via the `definition` "payload-migrations".
  */
 export interface PayloadMigration {
-  id: string;
+  id: number;
   name?: string | null;
   batch?: number | null;
   updatedAt: string;
@@ -1081,6 +1836,25 @@ export interface PagesSelect<T extends boolean = true> {
         mediaBlock?: T | MediaBlockSelect<T>;
         archive?: T | ArchiveBlockSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
+        homeHero?: T | HomeHeroBlockSelect<T>;
+        homeNewsTicker?: T | HomeNewsTickerBlockSelect<T>;
+        homeDestinations?: T | HomeDestinationsBlockSelect<T>;
+        homeServices?: T | HomeServicesBlockSelect<T>;
+        homeCourseFinder?: T | HomeCourseFinderBlockSelect<T>;
+        homeAbout?: T | HomeAboutBlockSelect<T>;
+        homeContact?: T | HomeContactBlockSelect<T>;
+        homeVisit?: T | HomeVisitBlockSelect<T>;
+        homeOfferPopup?: T | HomeOfferPopupBlockSelect<T>;
+        pageHeader?: T | PageHeaderBlockSelect<T>;
+        destinationsGrid?: T | DestinationsGridBlockSelect<T>;
+        ctaBanner?: T | CtaBannerBlockSelect<T>;
+        programDetails?: T | ProgramDetailsBlockSelect<T>;
+        programEnquiry?: T | ProgramEnquiryBlockSelect<T>;
+        servicesList?: T | ServicesListBlockSelect<T>;
+        courseMatcher?: T | CourseMatcherBlockSelect<T>;
+        policyContent?: T | PolicyContentBlockSelect<T>;
+        faqList?: T | FaqListBlockSelect<T>;
+        paymentMethods?: T | PaymentMethodsBlockSelect<T>;
       };
   meta?:
     | T
@@ -1177,6 +1951,400 @@ export interface FormBlockSelect<T extends boolean = true> {
   form?: T;
   enableIntro?: T;
   introContent?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeHeroBlock_select".
+ */
+export interface HomeHeroBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  headingHighlight?: T;
+  description?: T;
+  primaryButton?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+      };
+  secondaryButton?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+      };
+  tags?:
+    | T
+    | {
+        label?: T;
+        id?: T;
+      };
+  globeHint?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeNewsTickerBlock_select".
+ */
+export interface HomeNewsTickerBlockSelect<T extends boolean = true> {
+  label?: T;
+  items?:
+    | T
+    | {
+        type?: T;
+        text?: T;
+        link?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeDestinationsBlock_select".
+ */
+export interface HomeDestinationsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
+  globeHint?: T;
+  exploreLabel?: T;
+  capitalLabel?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeServicesBlock_select".
+ */
+export interface HomeServicesBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  source?: T;
+  services?:
+    | T
+    | {
+        title?: T;
+        color?: T;
+        description?: T;
+        chips?:
+          | T
+          | {
+              label?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeCourseFinderBlock_select".
+ */
+export interface HomeCourseFinderBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  description?: T;
+  destinationPlaceholder?: T;
+  levels?:
+    | T
+    | {
+        label?: T;
+        id?: T;
+      };
+  defaultLevel?: T;
+  fields?:
+    | T
+    | {
+        label?: T;
+        id?: T;
+      };
+  buttonLabel?: T;
+  submitURL?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeAboutBlock_select".
+ */
+export interface HomeAboutBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  description?: T;
+  steps?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  stats?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeContactBlock_select".
+ */
+export interface HomeContactBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  description?: T;
+  location?: T;
+  phones?:
+    | T
+    | {
+        number?: T;
+        link?: T;
+        id?: T;
+      };
+  facebook?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+      };
+  form?:
+    | T
+    | {
+        namePlaceholder?: T;
+        contactPlaceholder?: T;
+        destinationPlaceholder?: T;
+        messagePlaceholder?: T;
+        buttonLabel?: T;
+        successMessage?: T;
+        errorMessage?: T;
+      };
+  saveTo?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeVisitBlock_select".
+ */
+export interface HomeVisitBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  description?: T;
+  address?: T;
+  directionsButton?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+      };
+  mapsButton?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+      };
+  mapEmbedURL?: T;
+  mapTitle?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeOfferPopupBlock_select".
+ */
+export interface HomeOfferPopupBlockSelect<T extends boolean = true> {
+  enabled?: T;
+  image?: T;
+  imageAlt?: T;
+  buttonLabel?: T;
+  link?: T;
+  delaySeconds?: T;
+  mobileDelaySeconds?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PageHeaderBlock_select".
+ */
+export interface PageHeaderBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  headingHighlight?: T;
+  description?: T;
+  showDestinationStats?: T;
+  destinationsLabel?: T;
+  regionsLabel?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DestinationsGridBlock_select".
+ */
+export interface DestinationsGridBlockSelect<T extends boolean = true> {
+  showRegionFilter?: T;
+  allLabel?: T;
+  capitalLabel?: T;
+  exploreLabel?: T;
+  emptyMessage?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CtaBannerBlock_select".
+ */
+export interface CtaBannerBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  description?: T;
+  button?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProgramDetailsBlock_select".
+ */
+export interface ProgramDetailsBlockSelect<T extends boolean = true> {
+  applyButtonLabel?: T;
+  websiteButtonLabel?: T;
+  requirementsHeading?: T;
+  detailsHeading?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProgramEnquiryBlock_select".
+ */
+export interface ProgramEnquiryBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  description?: T;
+  form?: T;
+  labels?:
+    | T
+    | {
+        name?: T;
+        phone?: T;
+        email?: T;
+        program?: T;
+        message?: T;
+        button?: T;
+        success?: T;
+        error?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ServicesListBlock_select".
+ */
+export interface ServicesListBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  showJumpLinks?: T;
+  highlightsLabel?: T;
+  emptyMessage?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CourseMatcherBlock_select".
+ */
+export interface CourseMatcherBlockSelect<T extends boolean = true> {
+  noMatchMessage?: T;
+  emptyMessage?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PolicyContentBlock_select".
+ */
+export interface PolicyContentBlockSelect<T extends boolean = true> {
+  lastUpdatedLabel?: T;
+  lastUpdated?: T;
+  intro?: T;
+  showContents?: T;
+  contentsLabel?: T;
+  sections?:
+    | T
+    | {
+        heading?: T;
+        body?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FaqListBlock_select".
+ */
+export interface FaqListBlockSelect<T extends boolean = true> {
+  showGroupLinks?: T;
+  openFirst?: T;
+  groups?:
+    | T
+    | {
+        title?: T;
+        items?:
+          | T
+          | {
+              question?: T;
+              answer?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PaymentMethodsBlock_select".
+ */
+export interface PaymentMethodsBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  intro?: T;
+  methods?:
+    | T
+    | {
+        name?: T;
+        color?: T;
+        description?: T;
+        points?:
+          | T
+          | {
+              label?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  notice?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+      };
   id?: T;
   blockName?: T;
 }
@@ -1327,10 +2495,108 @@ export interface CategoriesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "destinations_select".
+ */
+export interface DestinationsSelect<T extends boolean = true> {
+  name?: T;
+  region?: T;
+  capital?: T;
+  language?: T;
+  cardDescription?: T;
+  photo?: T;
+  about?: T;
+  whyStudy?:
+    | T
+    | {
+        point?: T;
+        id?: T;
+      };
+  flagImage?: T;
+  flagSvg?: T;
+  mapName?: T;
+  longitude?: T;
+  latitude?: T;
+  mapBounds?:
+    | T
+    | {
+        west?: T;
+        south?: T;
+        east?: T;
+        north?: T;
+      };
+  cardColors?:
+    | T
+    | {
+        start?: T;
+        end?: T;
+      };
+  displayOrder?: T;
+  active?: T;
+  generateSlug?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "programs_select".
+ */
+export interface ProgramsSelect<T extends boolean = true> {
+  program?: T;
+  university?: T;
+  destination?: T;
+  city?: T;
+  level?: T;
+  field?: T;
+  durationMonths?: T;
+  tuitionUsd?: T;
+  intakes?: T;
+  requirements?:
+    | T
+    | {
+        minCgpa?: T;
+        ielts?: T;
+        pte?: T;
+        moiAccepted?: T;
+      };
+  applyUrl?: T;
+  active?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services_select".
+ */
+export interface ServicesSelect<T extends boolean = true> {
+  title?: T;
+  summary?: T;
+  description?: T;
+  highlights?:
+    | T
+    | {
+        label?: T;
+        id?: T;
+      };
+  color?: T;
+  image?: T;
+  displayOrder?: T;
+  active?: T;
+  generateSlug?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
   name?: T;
+  roles?: T;
+  avatar?: T;
+  active?: T;
+  deactivatedAt?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
@@ -1348,6 +2614,32 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "roles_select".
+ */
+export interface RolesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  description?: T;
+  permissions?: T;
+  users?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "permissions_select".
+ */
+export interface PermissionsSelect<T extends boolean = true> {
+  label?: T;
+  key?: T;
+  group?: T;
+  description?: T;
+  roles?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1625,60 +2917,182 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
+ * Manage the website brand, navigation, actions, and header options.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header".
  */
 export interface Header {
-  id: string;
-  navItems?:
-    | {
-        link: {
-          type?: ('reference' | 'custom') | null;
-          newTab?: boolean | null;
-          reference?:
-            | ({
-                relationTo: 'pages';
-                value: string | Page;
-              } | null)
-            | ({
-                relationTo: 'posts';
-                value: string | Post;
-              } | null);
-          url?: string | null;
+  id: number;
+  brand: {
+    logo?: (number | null) | Media;
+    brandName: string;
+    logoLink?: string | null;
+  };
+  navigation?: {
+    items?:
+      | {
           label: string;
-        };
-        id?: string | null;
-      }[]
-    | null;
+          url: string;
+          openInNewTab?: boolean | null;
+          displayOrder?: number | null;
+          active?: boolean | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  headerActions?: {
+    studentLoginButtonText?: string | null;
+    studentLoginURL?: string | null;
+    freeConsultationButtonText?: string | null;
+    freeConsultationURL?: string | null;
+  };
+  headerOptions?: {
+    enableHeader?: boolean | null;
+    enableThemeSwitcher?: boolean | null;
+    enableMobileMenu?: boolean | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
 /**
+ * Manage footer branding, social links, navigation columns, and credits.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "footer".
  */
 export interface Footer {
-  id: string;
-  navItems?:
-    | {
-        link: {
-          type?: ('reference' | 'custom') | null;
-          newTab?: boolean | null;
-          reference?:
-            | ({
-                relationTo: 'pages';
-                value: string | Page;
-              } | null)
-            | ({
-                relationTo: 'posts';
-                value: string | Post;
-              } | null);
-          url?: string | null;
+  id: number;
+  footerBrand?: {
+    footerLogo?: (number | null) | Media;
+    socialMediaLinks?:
+      | {
+          platform: 'facebook' | 'instagram' | 'youtube' | 'linkedin' | 'whatsapp' | 'x' | 'tiktok' | 'other';
           label: string;
-        };
+          url: string;
+          icon?: (number | null) | Media;
+          openInNewTab?: boolean | null;
+          active?: boolean | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  footerColumns?:
+    | {
+        columnTitle: string;
+        links?:
+          | {
+              label: string;
+              url: string;
+              active?: boolean | null;
+              id?: string | null;
+            }[]
+          | null;
+        /**
+         * Select published Payload pages to show as destination links.
+         */
+        destinationPages?: (number | Page)[] | null;
         id?: string | null;
       }[]
     | null;
+  footerCopyright?: {
+    copyrightText?: string | null;
+    useCurrentYear?: boolean | null;
+    copyrightYear?: number | null;
+    footerCreditText?: string | null;
+    builtByText?: string | null;
+    creditBrandName?: string | null;
+    creditURL?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Manage the website branding, footer, contact details, and social links.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "website-settings".
+ */
+export interface WebsiteSetting {
+  id: number;
+  websiteInformation: {
+    /**
+     * The brand name shown in the website header and footer.
+     */
+    brandName: string;
+    /**
+     * The canonical URL of the website.
+     */
+    websiteURL?: string | null;
+    /**
+     * The default title used for website metadata.
+     */
+    websiteTitle: string;
+    websiteTagline?: string | null;
+    /**
+     * Logo used in the website header and footer.
+     */
+    websiteLogo?: (number | null) | Media;
+    favicon?: (number | null) | Media;
+  };
+  footerContent?: {
+    footerTagline?: string | null;
+    footerCopyrightText?: string | null;
+    footerCopyrightLink?: string | null;
+  };
+  footerCredit?: {
+    footerCreditText?: string | null;
+    builtBy?: string | null;
+    footerCreditLinkText?: string | null;
+    footerCreditBrandName?: string | null;
+    footerCreditURL?: string | null;
+  };
+  contactDetails?: {
+    emailAddress?: string | null;
+    officeAddress?: string | null;
+    googleMapsEmbedURL?: string | null;
+    directionsURL?: string | null;
+  };
+  hotlineNumbers?: {
+    /**
+     * Add as many hotline numbers as needed.
+     */
+    numbers?:
+      | {
+          label: string;
+          phoneNumber: string;
+          linkURL?: string | null;
+          displayOrder?: number | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  socialMediaLinks?: {
+    /**
+     * Add and order the social media accounts shown on the website.
+     */
+    accounts?:
+      | {
+          platform:
+            | 'facebook'
+            | 'youtube'
+            | 'x'
+            | 'instagram'
+            | 'linkedin'
+            | 'tiktok'
+            | 'whatsapp'
+            | 'telegram'
+            | 'pinterest'
+            | 'other';
+          customPlatformName?: string | null;
+          profileURL: string;
+          customIcon?: (number | null) | Media;
+          displayOrder?: number | null;
+          active?: boolean | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1687,19 +3101,41 @@ export interface Footer {
  * via the `definition` "header_select".
  */
 export interface HeaderSelect<T extends boolean = true> {
-  navItems?:
+  brand?:
     | T
     | {
-        link?:
+        logo?: T;
+        brandName?: T;
+        logoLink?: T;
+      };
+  navigation?:
+    | T
+    | {
+        items?:
           | T
           | {
-              type?: T;
-              newTab?: T;
-              reference?: T;
-              url?: T;
               label?: T;
+              url?: T;
+              openInNewTab?: T;
+              displayOrder?: T;
+              active?: T;
+              id?: T;
             };
-        id?: T;
+      };
+  headerActions?:
+    | T
+    | {
+        studentLoginButtonText?: T;
+        studentLoginURL?: T;
+        freeConsultationButtonText?: T;
+        freeConsultationURL?: T;
+      };
+  headerOptions?:
+    | T
+    | {
+        enableHeader?: T;
+        enableThemeSwitcher?: T;
+        enableMobileMenu?: T;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -1710,19 +3146,118 @@ export interface HeaderSelect<T extends boolean = true> {
  * via the `definition` "footer_select".
  */
 export interface FooterSelect<T extends boolean = true> {
-  navItems?:
+  footerBrand?:
     | T
     | {
-        link?:
+        footerLogo?: T;
+        socialMediaLinks?:
           | T
           | {
-              type?: T;
-              newTab?: T;
-              reference?: T;
-              url?: T;
+              platform?: T;
               label?: T;
+              url?: T;
+              icon?: T;
+              openInNewTab?: T;
+              active?: T;
+              id?: T;
             };
+      };
+  footerColumns?:
+    | T
+    | {
+        columnTitle?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              active?: T;
+              id?: T;
+            };
+        destinationPages?: T;
         id?: T;
+      };
+  footerCopyright?:
+    | T
+    | {
+        copyrightText?: T;
+        useCurrentYear?: T;
+        copyrightYear?: T;
+        footerCreditText?: T;
+        builtByText?: T;
+        creditBrandName?: T;
+        creditURL?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "website-settings_select".
+ */
+export interface WebsiteSettingsSelect<T extends boolean = true> {
+  websiteInformation?:
+    | T
+    | {
+        brandName?: T;
+        websiteURL?: T;
+        websiteTitle?: T;
+        websiteTagline?: T;
+        websiteLogo?: T;
+        favicon?: T;
+      };
+  footerContent?:
+    | T
+    | {
+        footerTagline?: T;
+        footerCopyrightText?: T;
+        footerCopyrightLink?: T;
+      };
+  footerCredit?:
+    | T
+    | {
+        footerCreditText?: T;
+        builtBy?: T;
+        footerCreditLinkText?: T;
+        footerCreditBrandName?: T;
+        footerCreditURL?: T;
+      };
+  contactDetails?:
+    | T
+    | {
+        emailAddress?: T;
+        officeAddress?: T;
+        googleMapsEmbedURL?: T;
+        directionsURL?: T;
+      };
+  hotlineNumbers?:
+    | T
+    | {
+        numbers?:
+          | T
+          | {
+              label?: T;
+              phoneNumber?: T;
+              linkURL?: T;
+              displayOrder?: T;
+              id?: T;
+            };
+      };
+  socialMediaLinks?:
+    | T
+    | {
+        accounts?:
+          | T
+          | {
+              platform?: T;
+              customPlatformName?: T;
+              profileURL?: T;
+              customIcon?: T;
+              displayOrder?: T;
+              active?: T;
+              id?: T;
+            };
       };
   updatedAt?: T;
   createdAt?: T;
@@ -1749,16 +3284,16 @@ export interface TaskSchedulePublish {
     doc?:
       | ({
           relationTo: 'pages';
-          value: string | Page;
+          value: number | Page;
         } | null)
       | ({
           relationTo: 'posts';
-          value: string | Post;
+          value: number | Post;
         } | null);
     global?: string | null;
     user?: {
       relationTo: 'users';
-      value: string | User;
+      value: number | User;
     } | null;
   };
   output?: unknown;

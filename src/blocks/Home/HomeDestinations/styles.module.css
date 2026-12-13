@@ -1,0 +1,263 @@
+.intro {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 40px;
+  align-items: end;
+  margin-bottom: 48px;
+}
+
+.intro p {
+  color: var(--mut);
+  font-size: 19px;
+}
+
+.flags {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin-bottom: 70px;
+}
+
+.flags button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 100px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13.333px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.flags button:hover,
+.flags button.on {
+  background: var(--ink);
+  color: var(--bg);
+  transform: translateY(-3px);
+}
+
+.dest {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(20px, 4vw, 60px);
+  align-items: start;
+}
+
+.gs {
+  position: sticky;
+  top: calc(env(safe-area-inset-top, 0px) + 96px);
+}
+
+.gsLabel {
+  text-align: center;
+  margin-top: 8px;
+}
+
+.gsLabel svg,
+.gsLabel img {
+  margin-right: 8px;
+  vertical-align: -6px;
+}
+
+.card {
+  position: sticky;
+  top: calc(env(safe-area-inset-top, 0px) + 96px + var(--i) * 5px);
+  margin-bottom: 26vh;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px -30px #14163a40;
+  transition: transform 0.5s;
+  cursor: pointer;
+}
+
+.card:last-child {
+  margin-bottom: 0;
+}
+
+.card.on {
+  transform: scale(1.01);
+}
+
+.scene {
+  height: 240px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+}
+
+.scene::before,
+.scene::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: #ffffff2e;
+}
+
+.scene::before {
+  width: 340px;
+  height: 340px;
+  left: -90px;
+  top: -130px;
+}
+
+.scene::after {
+  width: 260px;
+  height: 260px;
+  right: -60px;
+  bottom: -120px;
+  background: #0000001a;
+}
+
+.map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  transition: transform 0.6s;
+}
+
+.card:hover .map {
+  transform: scale(1.06);
+}
+
+.region {
+  position: absolute;
+  left: 20px;
+  top: 18px;
+  z-index: 2;
+  background: #fffffff2;
+  color: #14163a;
+  border-radius: 100px;
+  padding: 0.4em 1em;
+  font-weight: 500;
+  font-size: 15px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.body {
+  padding: 26px 28px 30px;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 38px;
+  margin-bottom: 6px;
+}
+
+.name svg,
+.name img {
+  width: 48px;
+  height: 32px;
+  border-radius: 6px;
+}
+
+.meta {
+  margin-bottom: 14px;
+}
+
+.body p {
+  color: var(--mut);
+}
+
+.body .explore {
+  margin-top: 20px;
+  padding: 0.65em 1.2em;
+  font-size: 15px;
+}
+
+@media (max-width: 960px) {
+  .intro,
+  .dest {
+    grid-template-columns: 1fr;
+  }
+
+  .flags {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gs {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: sticky;
+    top: calc(env(safe-area-inset-top, 0px) + 84px);
+    z-index: 5;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 8px 18px 8px 8px;
+    margin: 0 0 18px;
+    box-shadow: 0 14px 30px -18px #14163a66;
+  }
+
+  .gsGlobe {
+    flex: none;
+    width: 104px;
+    margin: 0;
+  }
+
+  .gsControls {
+    display: none;
+  }
+
+  .gsLabel {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .gsLabel svg,
+  .gsLabel img {
+    width: 26px;
+    height: 18px;
+    margin-right: 0;
+  }
+
+  .card,
+  .card.on {
+    position: static !important;
+    margin-bottom: 20px;
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      box-shadow 0.5s,
+      transform 0.5s;
+  }
+
+  .card.on {
+    box-shadow: 0 30px 60px -28px #14163a66;
+  }
+
+  .card:last-child {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .flags {
+    gap: 8px;
+  }
+}

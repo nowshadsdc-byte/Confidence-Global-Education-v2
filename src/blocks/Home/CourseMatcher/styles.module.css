@@ -1,0 +1,11 @@
+.section {
+  padding: 8px 0 clamp(70px, 8vw, 110px);
+}
+
+.empty {
+  padding: 40px;
+  border: 1px dashed var(--line);
+  border-radius: 26px;
+  color: var(--mut);
+  text-align: center;
+}

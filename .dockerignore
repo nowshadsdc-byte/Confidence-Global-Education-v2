@@ -1,0 +1,20 @@
+# Keep the build context small and secrets out of the image.
+.git
+.next
+node_modules
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.db.bak*
+public/media
+.claude
+.vscode
+tests
+test-results
+playwright-report
+tsconfig.tsbuildinfo
+npm-debug.log*
+Dockerfile
+docker-compose.yml

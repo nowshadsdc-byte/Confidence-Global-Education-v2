@@ -4,22 +4,33 @@ import React from 'react'
 
 import type { Header as HeaderType } from '@/payload-types'
 
-import { CMSLink } from '@/components/Link'
 import Link from 'next/link'
-import { SearchIcon } from 'lucide-react'
 
-export const HeaderNav: React.FC<{ data: HeaderType }> = ({ data }) => {
-  const navItems = data?.navItems || []
+type HeaderNavItem = NonNullable<NonNullable<HeaderType['navigation']>['items']>[number]
 
-  return (
-    <nav className="flex gap-3 items-center">
-      {navItems.map(({ link }, i) => {
-        return <CMSLink key={i} {...link} appearance="link" />
-      })}
-      <Link href="/search">
-        <span className="sr-only">Search</span>
-        <SearchIcon className="w-5 text-primary" />
-      </Link>
-    </nav>
-  )
+interface HeaderNavProps {
+  items: HeaderNavItem[]
+  linkClassName: string
+  onNavigate: () => void
 }
+
+export const HeaderNav: React.FC<HeaderNavProps> = ({ items, linkClassName, onNavigate }) => (
+  <>
+    {items
+      .filter((item) => item.active !== false)
+      .slice()
+      .sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0))
+      .map((item, index) => (
+        <Link
+          key={item.id || `${item.label}-${index}`}
+          className={linkClassName}
+          href={item.url}
+          target={item.openInNewTab ? '_blank' : undefined}
+          rel={item.openInNewTab ? 'noopener noreferrer' : undefined}
+          onClick={onNavigate}
+        >
+          {item.label}
+        </Link>
+      ))}
+  </>
+)

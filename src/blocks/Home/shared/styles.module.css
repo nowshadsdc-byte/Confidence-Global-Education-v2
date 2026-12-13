@@ -1,0 +1,245 @@
+/* Shared design tokens and base styles for the home page sections (from the original index.html). */
+
+.shell {
+  --bg: #fafaf8;
+  --ink: #14163a;
+  --mut: #5d6380;
+  --red: #ee1c25;
+  --card: #fff;
+  --line: #14163a1f;
+  --soft: #f1efe9;
+  --glass: #fafaf8d9;
+  /* Height of the fixed site header (its spacer is 82px; 74px on mobile). */
+  --header-space: 82px;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    400 17px/1.55 'Inter Tight',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  overflow-x: clip;
+}
+
+:global(html[data-theme='dark']) .shell {
+  --bg: #0c0e24;
+  --ink: #f3f2ee;
+  --mut: #a4a9c6;
+  --card: #15183a;
+  --line: #ffffff26;
+  --soft: #12153a;
+  --glass: #0c0e24d9;
+  color-scheme: dark;
+}
+
+.shell *,
+.shell *::before,
+.shell *::after {
+  box-sizing: border-box;
+}
+
+:where(.shell) h1,
+:where(.shell) h2,
+:where(.shell) h3 {
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  margin: 0;
+}
+
+:where(.shell) h2 {
+  font-size: clamp(38px, 6vw, 84px);
+}
+
+:where(.shell) p {
+  margin: 0;
+}
+
+:where(.shell) a,
+:where(.shell) button,
+:where(.shell) select,
+:where(.shell) input,
+:where(.shell) textarea {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.shell :focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.section {
+  padding: clamp(70px, 10vw, 140px) 0;
+}
+
+.w {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 48px);
+}
+
+.mono {
+  font-family: 'Sometype Mono', ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mut);
+}
+
+.btn {
+  display: inline-flex;
+  gap: 0.6em;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.9em 1.5em;
+  border-radius: 100px;
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+  font-weight: 500;
+  border: 1px solid var(--ink);
+  transition: 0.3s;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+.btn:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.btn i {
+  font-style: normal;
+  transition: 0.3s;
+}
+
+.btn:hover i {
+  transform: translateX(5px);
+}
+
+.btnOutline {
+  background: transparent;
+  color: var(--ink);
+}
+
+.btnOutline:hover {
+  color: #fff;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+/* Form controls used by the course finder and the contact form */
+.form {
+  display: grid;
+  gap: 12px;
+}
+
+.formGrid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.form select,
+.form input,
+.form textarea {
+  width: 100%;
+  padding: 15px 20px;
+  border-radius: 100px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+
+.form textarea {
+  border-radius: 24px;
+  min-height: 110px;
+  resize: vertical;
+}
+
+.form select:focus,
+.form input:focus,
+.form textarea:focus {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+/* Reveal on scroll */
+.rv {
+  opacity: 0;
+  transform: translateY(34px);
+  transition:
+    opacity 0.9s,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Flags */
+.fl {
+  width: 30px;
+  height: 20px;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px #14163a2e;
+  flex: none;
+  display: inline-block;
+  vertical-align: -5px;
+  object-fit: cover;
+}
+
+@media (min-width: 1600px) {
+  .w {
+    max-width: 1440px;
+  }
+}
+
+@media (max-width: 960px) {
+  .shell {
+    --header-space: 74px;
+  }
+
+  .section {
+    scroll-margin-top: 84px;
+  }
+
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .form input,
+  .form select,
+  .form textarea {
+    font-size: 16px !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .shell {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell *,
+  .shell *::before,
+  .shell *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .rv {
+    opacity: 1;
+    transform: none;
+  }
+}
