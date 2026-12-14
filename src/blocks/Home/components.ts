@@ -17,6 +17,15 @@ import { CourseMatcherSection } from './CourseMatcher/Component'
 import { PolicyContentSection } from './PolicyContent/Component'
 import { FaqListSection } from './FaqList/Component'
 import { PaymentMethodsSection } from './PaymentMethods/Component'
+import {
+  AboutHeroSection,
+  AboutIntroSection,
+  AboutLeadershipSection,
+  AboutTeamSection,
+  AboutVisionMissionSection,
+  AboutWhatWeDoSection,
+} from '../About/Components'
+import { AboutContactSection } from '../About/Contact'
 
 export const homeBlockComponents = {
   homeAbout: HomeAboutSection,
@@ -38,6 +47,13 @@ export const homeBlockComponents = {
   policyContent: PolicyContentSection,
   faqList: FaqListSection,
   paymentMethods: PaymentMethodsSection,
+  aboutHero: AboutHeroSection,
+  aboutIntro: AboutIntroSection,
+  aboutVisionMission: AboutVisionMissionSection,
+  aboutLeadership: AboutLeadershipSection,
+  aboutWhatWeDo: AboutWhatWeDoSection,
+  aboutTeam: AboutTeamSection,
+  aboutContact: AboutContactSection,
 }
 
 export const isHomeBlockType = (blockType: string): blockType is keyof typeof homeBlockComponents =>

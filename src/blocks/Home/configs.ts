@@ -19,6 +19,7 @@ import { CourseMatcher } from './CourseMatcher/config'
 import { PolicyContent } from './PolicyContent/config'
 import { FaqList } from './FaqList/config'
 import { PaymentMethods } from './PaymentMethods/config'
+import { aboutBlocks } from '../About/configs'
 
 /**
  * Sections in the site design (from the original index.html): the home page sections in their
@@ -44,6 +45,7 @@ export const homeBlocks: Block[] = [
   PolicyContent,
   FaqList,
   PaymentMethods,
+  ...aboutBlocks,
 ]
 
 export const homeBlockSlugs = homeBlocks.map((block) => block.slug)

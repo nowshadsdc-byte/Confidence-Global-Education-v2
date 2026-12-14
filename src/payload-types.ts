@@ -244,6 +244,13 @@ export interface Page {
     | PolicyContentBlock
     | FaqListBlock
     | PaymentMethodsBlock
+    | AboutHeroBlock
+    | AboutIntroBlock
+    | AboutVisionMissionBlock
+    | AboutLeadershipBlock
+    | AboutWhatWeDoBlock
+    | AboutTeamBlock
+    | AboutContactBlock
   )[];
   meta?: {
     title?: string | null;
@@ -1345,6 +1352,245 @@ export interface PaymentMethodsBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutHeroBlock".
+ */
+export interface AboutHeroBlock {
+  eyebrow?: string | null;
+  heading: string;
+  headingHighlight?: string | null;
+  description?: string | null;
+  image?: (number | null) | Media;
+  /**
+   * e.g. Your Dream, Our Guidance
+   */
+  tagline?: string | null;
+  primaryButton?: {
+    label?: string | null;
+    url?: string | null;
+  };
+  secondaryButton?: {
+    label?: string | null;
+    url?: string | null;
+  };
+  highlights?:
+    | {
+        value: string;
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'aboutHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutIntroBlock".
+ */
+export interface AboutIntroBlock {
+  eyebrow?: string | null;
+  heading: string;
+  headingHighlight?: string | null;
+  /**
+   * Leave an empty line between paragraphs.
+   */
+  body: string;
+  image?: (number | null) | Media;
+  /**
+   * Short words shown as tags, e.g. Trust, Transparency.
+   */
+  values?:
+    | {
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'aboutIntro';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutVisionMissionBlock".
+ */
+export interface AboutVisionMissionBlock {
+  eyebrow?: string | null;
+  heading: string;
+  headingHighlight?: string | null;
+  items?:
+    | {
+        /**
+         * e.g. Mission
+         */
+        title: string;
+        image?: (number | null) | Media;
+        /**
+         * Leave an empty line between paragraphs.
+         */
+        body: string;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'aboutVisionMission';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutLeadershipBlock".
+ */
+export interface AboutLeadershipBlock {
+  eyebrow?: string | null;
+  heading: string;
+  headingHighlight?: string | null;
+  description?: string | null;
+  leaders?:
+    | {
+        name: string;
+        /**
+         * e.g. Founder & Visionary
+         */
+        role: string;
+        photo?: (number | null) | Media;
+        /**
+         * e.g. Message from the Founder
+         */
+        label?: string | null;
+        /**
+         * A short line from the message, shown large.
+         */
+        quote?: string | null;
+        /**
+         * Leave an empty line between paragraphs. The first paragraph is always shown; the rest opens with “Read the full message”.
+         */
+        message?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  readMoreLabel?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'aboutLeadership';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutWhatWeDoBlock".
+ */
+export interface AboutWhatWeDoBlock {
+  eyebrow?: string | null;
+  heading: string;
+  headingHighlight?: string | null;
+  /**
+   * Leave an empty line between paragraphs.
+   */
+  body?: string | null;
+  services?:
+    | {
+        title: string;
+        icon?: ('cap' | 'application' | 'scholarship' | 'visa' | 'plane' | 'support' | 'globe' | 'chat') | null;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'aboutWhatWeDo';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutTeamBlock".
+ */
+export interface AboutTeamBlock {
+  eyebrow?: string | null;
+  heading: string;
+  headingHighlight?: string | null;
+  description?: string | null;
+  /**
+   * Add as many people as you like and drag to change their order.
+   */
+  members?:
+    | {
+        name: string;
+        jobTitle: string;
+        /**
+         * A portrait photo works best (about 4:5).
+         */
+        photo?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'aboutTeam';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutContactBlock".
+ */
+export interface AboutContactBlock {
+  eyebrow?: string | null;
+  heading: string;
+  headingHighlight?: string | null;
+  description?: string | null;
+  address?: string | null;
+  directions?: {
+    label?: string | null;
+    url?: string | null;
+  };
+  phones?:
+    | {
+        number: string;
+        /**
+         * e.g. tel:+8801901643711
+         */
+        link?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  emails?:
+    | {
+        email: string;
+        id?: string | null;
+      }[]
+    | null;
+  websites?:
+    | {
+        /**
+         * e.g. confidenceglobaledu.com
+         */
+        label: string;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  socials?:
+    | {
+        platform: 'facebook' | 'linkedin' | 'instagram' | 'youtube' | 'whatsapp' | 'x';
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  showForm?: boolean | null;
+  form?: {
+    title?: string | null;
+    namePlaceholder?: string | null;
+    contactPlaceholder?: string | null;
+    destinationPlaceholder?: string | null;
+    messagePlaceholder?: string | null;
+    buttonLabel?: string | null;
+    successMessage?: string | null;
+    errorMessage?: string | null;
+    /**
+     * Choose a form (e.g. "Contact enquiry") to store the messages under Form Submissions. Left empty, the form only shows the thank-you message.
+     */
+    saveTo?: (number | null) | Form;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'aboutContact';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "destinations".
  */
 export interface Destination {
@@ -1436,14 +1682,19 @@ export interface Program {
   university: string;
   destination: number | Destination;
   city?: string | null;
-  level: 'diploma' | 'bachelors' | 'masters' | 'phd';
+  level: 'foundation' | 'diploma' | 'bachelors' | 'pre-masters' | 'masters' | 'phd';
   field:
     | 'business-management'
     | 'engineering-it'
     | 'health-medicine'
     | 'science'
     | 'arts-design-media'
-    | 'social-sciences-law';
+    | 'social-sciences-law'
+    | 'education'
+    | 'hospitality-tourism'
+    | 'agriculture-environment'
+    | 'culture-arts'
+    | 'other';
   durationMonths?: number | null;
   tuitionUsd?: number | null;
   intakes?: ('jan' | 'feb' | 'mar' | 'apr' | 'may' | 'jun' | 'jul' | 'aug' | 'sep' | 'oct' | 'nov' | 'dec')[] | null;
@@ -1855,6 +2106,13 @@ export interface PagesSelect<T extends boolean = true> {
         policyContent?: T | PolicyContentBlockSelect<T>;
         faqList?: T | FaqListBlockSelect<T>;
         paymentMethods?: T | PaymentMethodsBlockSelect<T>;
+        aboutHero?: T | AboutHeroBlockSelect<T>;
+        aboutIntro?: T | AboutIntroBlockSelect<T>;
+        aboutVisionMission?: T | AboutVisionMissionBlockSelect<T>;
+        aboutLeadership?: T | AboutLeadershipBlockSelect<T>;
+        aboutWhatWeDo?: T | AboutWhatWeDoBlockSelect<T>;
+        aboutTeam?: T | AboutTeamBlockSelect<T>;
+        aboutContact?: T | AboutContactBlockSelect<T>;
       };
   meta?:
     | T
@@ -2344,6 +2602,201 @@ export interface PaymentMethodsBlockSelect<T extends boolean = true> {
     | {
         title?: T;
         text?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutHeroBlock_select".
+ */
+export interface AboutHeroBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  headingHighlight?: T;
+  description?: T;
+  image?: T;
+  tagline?: T;
+  primaryButton?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+      };
+  secondaryButton?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+      };
+  highlights?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutIntroBlock_select".
+ */
+export interface AboutIntroBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  headingHighlight?: T;
+  body?: T;
+  image?: T;
+  values?:
+    | T
+    | {
+        label?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutVisionMissionBlock_select".
+ */
+export interface AboutVisionMissionBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  headingHighlight?: T;
+  items?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        body?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutLeadershipBlock_select".
+ */
+export interface AboutLeadershipBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  headingHighlight?: T;
+  description?: T;
+  leaders?:
+    | T
+    | {
+        name?: T;
+        role?: T;
+        photo?: T;
+        label?: T;
+        quote?: T;
+        message?: T;
+        id?: T;
+      };
+  readMoreLabel?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutWhatWeDoBlock_select".
+ */
+export interface AboutWhatWeDoBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  headingHighlight?: T;
+  body?: T;
+  services?:
+    | T
+    | {
+        title?: T;
+        icon?: T;
+        description?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutTeamBlock_select".
+ */
+export interface AboutTeamBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  headingHighlight?: T;
+  description?: T;
+  members?:
+    | T
+    | {
+        name?: T;
+        jobTitle?: T;
+        photo?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutContactBlock_select".
+ */
+export interface AboutContactBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  headingHighlight?: T;
+  description?: T;
+  address?: T;
+  directions?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+      };
+  phones?:
+    | T
+    | {
+        number?: T;
+        link?: T;
+        id?: T;
+      };
+  emails?:
+    | T
+    | {
+        email?: T;
+        id?: T;
+      };
+  websites?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  socials?:
+    | T
+    | {
+        platform?: T;
+        url?: T;
+        id?: T;
+      };
+  showForm?: T;
+  form?:
+    | T
+    | {
+        title?: T;
+        namePlaceholder?: T;
+        contactPlaceholder?: T;
+        destinationPlaceholder?: T;
+        messagePlaceholder?: T;
+        buttonLabel?: T;
+        successMessage?: T;
+        errorMessage?: T;
+        saveTo?: T;
       };
   id?: T;
   blockName?: T;

@@ -5,8 +5,10 @@ import { authenticated } from '../../access/authenticated'
 import { revalidateProgram, revalidateProgramDelete } from './hooks/revalidateProgram'
 
 export const programLevels = [
+  { label: 'Foundation', value: 'foundation' },
   { label: 'Diploma', value: 'diploma' },
   { label: 'Bachelor’s', value: 'bachelors' },
+  { label: 'Pre-Master’s', value: 'pre-masters' },
   { label: 'Master’s', value: 'masters' },
   { label: 'PhD', value: 'phd' },
 ]
@@ -18,6 +20,11 @@ export const programFields = [
   { label: 'Science', value: 'science' },
   { label: 'Arts, Design & Media', value: 'arts-design-media' },
   { label: 'Social Sciences & Law', value: 'social-sciences-law' },
+  { label: 'Education', value: 'education' },
+  { label: 'Hospitality & Tourism', value: 'hospitality-tourism' },
+  { label: 'Agriculture & Environment', value: 'agriculture-environment' },
+  { label: 'Culture & Arts', value: 'culture-arts' },
+  { label: 'Other', value: 'other' },
 ]
 
 export const intakeMonths = [
