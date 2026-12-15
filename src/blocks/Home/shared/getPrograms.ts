@@ -3,6 +3,7 @@ import { getPayload } from 'payload'
 import { cache } from 'react'
 
 import { programFields, programLevels } from '@/collections/Programs'
+import { programUniversity } from '@/collections/Universities/programUniversity'
 import type { Destination, Program } from '@/payload-types'
 
 import { toHomeDestination } from './getHomeDestinations'
@@ -17,8 +18,8 @@ export const toProgramView = (p: Program, destinationDoc: Destination | null): P
   return {
     id: p.id,
     program: p.program,
-    university: p.university,
-    city: p.city || '',
+    ...programUniversity(p),
+    universitySlug: (typeof p.university === 'object' && p.university?.slug) || '',
     level: programLevels.find((o) => o.value === p.level)?.label || p.level,
     field: programFields.find((o) => o.value === p.field)?.label || p.field,
     months: p.durationMonths || 0,
@@ -40,7 +41,7 @@ export const getProgramView = cache(async (id: number | null): Promise<ProgramVi
   const payload = await getPayload({ config: configPromise })
   const { docs } = await payload.find({
     collection: 'programs',
-    depth: 0,
+    depth: 1,
     limit: 1,
     pagination: false,
     sort: 'id',
@@ -87,7 +88,7 @@ export const getProgramOptions = cache(async (): Promise<ProgramOptionGroup[]> =
     const country = d?.name || 'Other'
     const group = groups.get(country) || { order: d?.displayOrder ?? 9999, options: [] }
     group.options.push(
-      programOptionLabel({ program: doc.program, university: doc.university, city: doc.city || '', country: d?.name }),
+      programOptionLabel({ program: doc.program, ...programUniversity(doc), country: d?.name }),
     )
     groups.set(country, group)
   })

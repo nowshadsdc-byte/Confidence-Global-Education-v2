@@ -7,19 +7,33 @@ import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import type { CollectionAccess } from '@/utilities/getStaffContext'
 
+import {
+  DetailGrid,
+  DetailHero,
+  DetailImages,
+  DetailList,
+  DetailSection,
+  DetailText,
+  fmtDateTime,
+} from '../_records/details'
 import { ActiveSwitch, bool, CreateForm, F, FormSection, num, str } from '../_records/form'
+import type { ImageValue } from '../_records/image'
 import { timeAgo } from '../_records/format'
-import { type Column, RecordsTable } from '../_records/RecordsTable'
+import { type Column, RecordsTable, StatusBadge } from '../_records/RecordsTable'
 
 export type ServiceRow = {
   id: number
   title: string
   summary: string
+  description: string
   color: string | null
-  highlights: number
+  image: ImageValue | null
+  slug: string | null
+  highlights: string[]
   displayOrder: number | null
   active: boolean
   updatedAt: string
+  createdAt: string
 }
 
 const HEX = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i
@@ -47,8 +61,8 @@ const columns: Column<ServiceRow>[] = [
     key: 'highlights',
     header: 'Included items',
     className: 'hidden md:table-cell',
-    sortValue: (r) => r.highlights,
-    cell: (r) => <span className="tabular-nums">{r.highlights}</span>,
+    sortValue: (r) => r.highlights.length,
+    cell: (r) => <span className="tabular-nums">{r.highlights.length}</span>,
   },
   {
     key: 'order',
@@ -84,10 +98,48 @@ export function ServicesTable({ rows, access, canUseAdmin }: { rows: ServiceRow[
       searchText={(r) => `${r.title} ${r.summary}`}
       rowTitle={(r) => r.title}
       extraStats={[
-        { label: 'Included items', value: rows.reduce((n, r) => n + r.highlights, 0), hint: 'across all services' },
+        { label: 'Included items', value: rows.reduce((n, r) => n + r.highlights.length, 0), hint: 'across all services' },
       ]}
       renderCreateForm={(done) => <ServiceForm done={done} />}
+      renderDetails={(r) => <ServiceDetails row={r} />}
     />
+  )
+}
+
+function ServiceDetails({ row: r }: { row: ServiceRow }) {
+  const color = r.color && HEX.test(r.color) ? r.color : null
+  return (
+    <>
+      <DetailHero
+        color={color}
+        title={r.title}
+        subtitle={r.summary}
+        badges={<StatusBadge active={r.active} />}
+      />
+      <DetailImages title="Card picture" images={[r.image]} className="grid-cols-1" aspect="aspect-video" />
+      <DetailText title="More details" text={r.description} />
+      <DetailList title={`What’s included (${r.highlights.length})`} items={r.highlights} />
+      <DetailSection title="Details">
+        <DetailGrid
+          items={[
+            {
+              label: 'Accent colour',
+              value: r.color && (
+                <span className="inline-flex items-center gap-2">
+                  <span className="size-4 rounded border" style={{ background: color ?? undefined }} aria-hidden />
+                  <code className="text-xs">{r.color}</code>
+                </span>
+              ),
+            },
+            { label: 'Display order', value: r.displayOrder },
+            { label: 'Slug', value: r.slug },
+            { label: 'Included items', value: r.highlights.length },
+            { label: 'Added', value: fmtDateTime(r.createdAt) },
+            { label: 'Last updated', value: fmtDateTime(r.updatedAt) },
+          ]}
+        />
+      </DetailSection>
+    </>
   )
 }
 

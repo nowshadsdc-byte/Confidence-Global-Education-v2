@@ -58,6 +58,7 @@ export const PUBLIC_READ: Record<string, 'all' | 'published'> = {
   media: 'all',
   categories: 'all',
   destinations: 'all',
+  universities: 'all',
   programs: 'all',
   services: 'all',
   forms: 'all',

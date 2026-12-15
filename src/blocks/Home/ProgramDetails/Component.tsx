@@ -41,7 +41,16 @@ export function ProgramDetailsSection(props: Props) {
 
   const details = [
     { label: 'Program', value: p.program },
-    { label: 'University', value: p.university },
+    {
+      label: 'University',
+      value: p.universitySlug ? (
+        <Link href={`/universities/${p.universitySlug}`} className={styles.inlineLink}>
+          {p.university}
+        </Link>
+      ) : (
+        p.university
+      ),
+    },
     { label: 'City', value: p.city },
     {
       label: 'Destination',
@@ -71,10 +80,16 @@ export function ProgramDetailsSection(props: Props) {
         }
       >
         <div className={shared.w}>
-          {d && (
-            <Link href={`${destinationURL(d.slug)}#match`} className={styles.back}>
-              <i>←</i> {d.name} programs
+          {p.universitySlug ? (
+            <Link href={`/universities/${p.universitySlug}#programs`} className={styles.back}>
+              <i>←</i> {p.university} programs
             </Link>
+          ) : (
+            d && (
+              <Link href={`${destinationURL(d.slug)}#universities`} className={styles.back}>
+                <i>←</i> {d.name} universities
+              </Link>
+            )
           )}
           <div className={styles.grid}>
             <div>
@@ -85,7 +100,15 @@ export function ProgramDetailsSection(props: Props) {
               <p className={styles.where}>
                 {d && <Flag destination={d} />}
                 <span>
-                  <b>{p.university}</b>
+                  <b>
+                    {p.universitySlug ? (
+                      <Link href={`/universities/${p.universitySlug}`} className={styles.inlineLink}>
+                        {p.university}
+                      </Link>
+                    ) : (
+                      p.university
+                    )}
+                  </b>
                   {place ? ` · ${place}` : ''}
                 </span>
               </p>

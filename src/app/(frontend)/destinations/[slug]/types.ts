@@ -3,6 +3,8 @@ export type DestinationProgram = {
   id: number | string
   program: string
   university: string
+  /** Set on destination and university pages. */
+  universityId?: number
   /** Destination name (only set on the Course Match page). */
   country?: string
   city: string

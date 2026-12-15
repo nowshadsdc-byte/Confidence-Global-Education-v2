@@ -19,6 +19,7 @@ const LABELS: Record<string, string> = {
   account: 'Account',
   overview: 'Overview',
   destinations: 'Destinations',
+  universities: 'Universities',
   programs: 'Programs',
   services: 'Services',
   leads: 'Leads',

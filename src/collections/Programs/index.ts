@@ -2,45 +2,12 @@ import type { CollectionConfig } from 'payload'
 
 import { anyone } from '../../access/anyone'
 import { authenticated } from '../../access/authenticated'
+import { bulkEndpoints } from '../../bulk/endpoints'
 import { revalidateProgram, revalidateProgramDelete } from './hooks/revalidateProgram'
 
-export const programLevels = [
-  { label: 'Foundation', value: 'foundation' },
-  { label: 'Diploma', value: 'diploma' },
-  { label: 'Bachelor’s', value: 'bachelors' },
-  { label: 'Pre-Master’s', value: 'pre-masters' },
-  { label: 'Master’s', value: 'masters' },
-  { label: 'PhD', value: 'phd' },
-]
+import { intakeMonths, programFields, programLevels } from './options'
 
-export const programFields = [
-  { label: 'Business & Management', value: 'business-management' },
-  { label: 'Engineering & IT', value: 'engineering-it' },
-  { label: 'Health & Medicine', value: 'health-medicine' },
-  { label: 'Science', value: 'science' },
-  { label: 'Arts, Design & Media', value: 'arts-design-media' },
-  { label: 'Social Sciences & Law', value: 'social-sciences-law' },
-  { label: 'Education', value: 'education' },
-  { label: 'Hospitality & Tourism', value: 'hospitality-tourism' },
-  { label: 'Agriculture & Environment', value: 'agriculture-environment' },
-  { label: 'Culture & Arts', value: 'culture-arts' },
-  { label: 'Other', value: 'other' },
-]
-
-export const intakeMonths = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'May',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dec',
-].map((month) => ({ label: month, value: month.toLowerCase() }))
+export { intakeMonths, programFields, programLevels }
 
 export const Programs: CollectionConfig<'programs'> = {
   slug: 'programs',
@@ -55,10 +22,17 @@ export const Programs: CollectionConfig<'programs'> = {
     update: authenticated,
   },
   admin: {
+    components: {
+      // Bulk CSV download / upload above the list.
+      beforeListTable: [
+        { path: '@/bulk/admin/BulkImportBar#BulkImportBar', clientProps: { slug: 'programs' } },
+      ],
+    },
     useAsTitle: 'program',
     defaultColumns: ['program', 'university', 'destination', 'level', 'tuitionUsd', 'active'],
-    listSearchableFields: ['program', 'university', 'city'],
+    listSearchableFields: ['program', 'city'],
   },
+  endpoints: bulkEndpoints('programs'),
   fields: [
     {
       name: 'program',
@@ -70,17 +44,27 @@ export const Programs: CollectionConfig<'programs'> = {
       type: 'row',
       fields: [
         {
-          name: 'university',
-          type: 'text',
-          required: true,
-          admin: { width: '50%' },
-        },
-        {
           name: 'destination',
           type: 'relationship',
           relationTo: 'destinations',
           required: true,
           admin: { width: '50%' },
+        },
+        {
+          name: 'university',
+          type: 'relationship',
+          relationTo: 'universities',
+          required: true,
+          // Once a destination is chosen, only that country's universities are offered.
+          filterOptions: ({ siblingData }) => {
+            const d = (siblingData as { destination?: unknown })?.destination
+            const id = d && typeof d === 'object' ? (d as { id: unknown }).id : d
+            return id ? { country: { equals: id } } : true
+          },
+          admin: {
+            description: 'Choose from the Universities collection.',
+            width: '50%',
+          },
         },
       ],
     },
@@ -90,7 +74,10 @@ export const Programs: CollectionConfig<'programs'> = {
         {
           name: 'city',
           type: 'text',
-          admin: { width: '33%' },
+          admin: {
+            description: 'Leave empty to use the university’s city.',
+            width: '33%',
+          },
         },
         {
           name: 'level',

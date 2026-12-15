@@ -4,6 +4,7 @@ import React from 'react'
 
 import { getStaffContext } from '@/utilities/getStaffContext'
 
+import { MEDIA_PREVIEW, toImage } from '../_records/image'
 import { NoAccess } from '../_records/NoAccess'
 import { DestinationsTable, type DestinationRow } from './DestinationsTable'
 
@@ -19,21 +20,43 @@ export default async function DestinationsPage() {
   const access = ctx.access('destinations')
   if (!access.read) return <NoAccess what="destinations" />
 
-  const [{ docs }, programs] = await Promise.all([
+  const [{ docs }, programs, universities] = await Promise.all([
     ctx.payload.find({
       collection: 'destinations',
-      depth: 0,
+      depth: 1,
       pagination: false,
       sort: 'displayOrder',
       user: ctx.user,
       overrideAccess: false,
-      select: { name: true, region: true, capital: true, language: true, displayOrder: true, active: true, updatedAt: true },
+      select: {
+        name: true,
+        slug: true,
+        region: true,
+        capital: true,
+        language: true,
+        cardDescription: true,
+        about: true,
+        whyStudy: true,
+        photo: true,
+        flagImage: true,
+        displayOrder: true,
+        active: true,
+        updatedAt: true,
+        createdAt: true,
+      },
+      populate: { media: MEDIA_PREVIEW },
     }),
     ctx.payload.find({
       collection: 'programs',
       depth: 0,
       pagination: false,
       select: { destination: true },
+    }),
+    ctx.payload.find({
+      collection: 'universities',
+      depth: 0,
+      pagination: false,
+      select: { country: true },
     }),
   ])
 
@@ -43,6 +66,11 @@ export default async function DestinationsPage() {
     const id = typeof p.destination === 'object' ? p.destination?.id : p.destination
     if (id != null) counts.set(id, (counts.get(id) || 0) + 1)
   }
+  const uniCounts = new Map<number, number>()
+  for (const u of universities.docs) {
+    const id = typeof u.country === 'object' ? u.country?.id : u.country
+    if (id != null) uniCounts.set(id, (uniCounts.get(id) || 0) + 1)
+  }
 
   const rows: DestinationRow[] = docs.map((d) => ({
     id: d.id,
@@ -50,10 +78,18 @@ export default async function DestinationsPage() {
     region: d.region ?? null,
     capital: d.capital ?? null,
     language: d.language ?? null,
+    slug: d.slug ?? null,
+    cardDescription: d.cardDescription ?? '',
+    about: d.about ?? '',
+    whyStudy: (d.whyStudy || []).map((w) => w.point).filter(Boolean),
+    photo: toImage(d.photo, 'medium'),
+    flag: toImage(d.flagImage),
     displayOrder: d.displayOrder ?? null,
     active: d.active ?? true,
     updatedAt: d.updatedAt,
+    createdAt: d.createdAt,
     programs: counts.get(d.id) || 0,
+    universities: uniCounts.get(d.id) || 0,
   }))
 
   return <DestinationsTable rows={rows} access={access} canUseAdmin={ctx.canAccessAdmin} />

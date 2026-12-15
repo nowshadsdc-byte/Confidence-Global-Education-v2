@@ -10,6 +10,7 @@ import {
   Copy,
   Download,
   ExternalLink,
+  Eye,
   Inbox,
   Mail,
   MessageSquareText,
@@ -52,12 +53,12 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-} from '@/components/ui/sheet'
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
 import {
   Table,
   TableBody,
@@ -405,7 +406,7 @@ export function LeadsTable({
                   Received {newestFirst ? <ArrowDown className="size-3.5" /> : <ArrowUp className="size-3.5" />}
                 </button>
               </TableHead>
-              <TableHead className="w-12">
+              <TableHead className="w-28 text-right">
                 <span className="sr-only">Actions</span>
               </TableHead>
             </TableRow>
@@ -487,7 +488,16 @@ export function LeadsTable({
                       {fmtDate(r.createdAt)}
                     </div>
                   </TableCell>
-                  <TableCell onClick={(e) => e.stopPropagation()}>
+                  <TableCell className="text-right whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="h-8 px-2"
+                      onClick={() => setOpenId(r.id)}
+                      aria-label={`View lead ${s.name || r.id}`}
+                    >
+                      <Eye /> View
+                    </Button>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <Button variant="ghost" size="icon" className="size-8" aria-label="Lead actions">
@@ -591,12 +601,12 @@ export function LeadsTable({
         </div>
       </div>
 
-      {/* Detail panel */}
-      <Sheet open={open !== null} onOpenChange={(o) => !o && setOpenId(null)}>
-        <SheetContent className="w-full gap-0 overflow-y-auto sm:max-w-lg">
+      {/* Detail pop-up */}
+      <Dialog open={open !== null} onOpenChange={(o) => !o && setOpenId(null)}>
+        <DialogContent className="max-h-[90svh] gap-0 overflow-y-auto p-0 sm:max-w-xl">
           {open && <LeadDetail row={open} summary={summaries.get(open.id)!} canDelete={access.delete} onDelete={() => setConfirm([open.id])} />}
-        </SheetContent>
-      </Sheet>
+        </DialogContent>
+      </Dialog>
 
       {/* Delete confirmation */}
       <AlertDialog open={confirm !== null} onOpenChange={(o) => !o && !pending && setConfirm(null)}>
@@ -643,16 +653,16 @@ function LeadDetail({
 }) {
   return (
     <>
-      <SheetHeader className="border-b">
+      <DialogHeader className="border-b p-5 pr-12 text-left">
         <div className="flex items-center gap-3">
           <div className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
             {initials(summary.name || summary.email)}
           </div>
           <div className="min-w-0">
-            <SheetTitle className="truncate">{summary.name || 'Lead'}</SheetTitle>
-            <SheetDescription>
+            <DialogTitle className="truncate">{summary.name || 'Lead'}</DialogTitle>
+            <DialogDescription>
               {row.formTitle} · <span suppressHydrationWarning>{fmtDate(row.createdAt)}</span>
-            </SheetDescription>
+            </DialogDescription>
           </div>
         </div>
         <div className="mt-3 flex flex-wrap gap-2">
@@ -678,9 +688,9 @@ function LeadDetail({
             </Button>
           )}
         </div>
-      </SheetHeader>
+      </DialogHeader>
 
-      <dl className="divide-y px-4">
+      <dl className="divide-y px-5">
         {row.fields.map((f, i) => (
           <div key={`${f.name}-${i}`} className="grid gap-1 py-3">
             <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{f.label}</dt>
@@ -694,7 +704,7 @@ function LeadDetail({
       </dl>
 
       {canDelete && (
-        <div className="mt-auto border-t p-4">
+        <div className="border-t p-4">
           <Button variant="outline" className="w-full text-red-600 hover:text-red-700" onClick={onDelete}>
             <Trash2 /> Delete lead
           </Button>

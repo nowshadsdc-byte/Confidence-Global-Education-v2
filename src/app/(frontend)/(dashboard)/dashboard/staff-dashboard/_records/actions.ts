@@ -6,9 +6,24 @@ import { DASHBOARD_COLLECTIONS, type DashboardCollection, getStaffContext } from
 
 export type RecordResult = { ok: boolean; error?: string; count?: number }
 
-/** Fields that may be set from the dashboard "Add" forms (everything else stays default). */
+/** Fields that may be set from the dashboard "Add" / "Edit" forms (everything else stays as it is). */
 const ALLOWED_FIELDS: Record<DashboardCollection, string[]> = {
   destinations: ['name', 'region', 'capital', 'language', 'cardDescription', 'displayOrder', 'active'],
+  universities: [
+    'name',
+    'abbreviation',
+    'country',
+    'city',
+    'shortDescription',
+    'websiteUrl',
+    'websiteLabel',
+    'youtubeUrl',
+    'presentOffer',
+    'featuredOffer',
+    'logo',
+    'featuredImage',
+    'gallery',
+  ],
   programs: [
     'program',
     'university',
@@ -75,6 +90,83 @@ export async function createRecord(
   return { ok: true, count: 1 }
 }
 
+const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml']
+const IMAGE_MAX_BYTES = 5 * 1024 * 1024
+
+export type UploadResult =
+  | { ok: true; image: { id: number; url: string; full?: string } }
+  | { ok: false; error: string }
+
+/**
+ * Uploads one image (form field `file`) to Media for a record's image fields.
+ * Anyone who may add or edit records of `slug` may upload; staff may not have
+ * `media.create` themselves, so the upload is done by the server.
+ */
+export async function uploadImage(slug: string, form: FormData): Promise<UploadResult> {
+  if (!isCollection(slug)) return { ok: false, error: 'Unknown collection.' }
+  const ctx = await getStaffContext()
+  if (!ctx) return { ok: false, error: 'Your session has ended. Please sign in again.' }
+  const access = ctx.access(slug)
+  if (!access.create && !access.update) return { ok: false, error: 'You don’t have permission to upload images here.' }
+
+  const file = form.get('file')
+  if (!(file instanceof File) || file.size === 0) return { ok: false, error: 'Please choose an image.' }
+  if (!IMAGE_TYPES.includes(file.type)) return { ok: false, error: `“${file.name}” is not a JPG, PNG, WebP, GIF or SVG image.` }
+  if (file.size > IMAGE_MAX_BYTES) return { ok: false, error: `“${file.name}” is larger than 5 MB.` }
+  const alt = String(form.get('alt') || '').trim() || file.name.replace(/\.[^.]+$/, '')
+
+  try {
+    const media = await ctx.payload.create({
+      collection: 'media',
+      data: { alt },
+      file: {
+        data: Buffer.from(await file.arrayBuffer()),
+        mimetype: file.type,
+        name: file.name || 'image',
+        size: file.size,
+      },
+      overrideAccess: true,
+    })
+    return {
+      ok: true,
+      image: { id: media.id, url: media.sizes?.thumbnail?.url || media.url || '', full: media.url || undefined },
+    }
+  } catch (err) {
+    ctx.payload.logger.error({ err, msg: 'Dashboard: image upload failed' })
+    return { ok: false, error: `Could not upload “${file.name}”. Please try again.` }
+  }
+}
+
+/** Saves the fields of an "Edit" form. Fields left out of the form are not changed. */
+export async function updateRecord(
+  slug: string,
+  id: number,
+  data: Record<string, unknown>,
+): Promise<RecordResult> {
+  if (!isCollection(slug)) return { ok: false, error: 'Unknown collection.' }
+  if (!Number.isInteger(id)) return { ok: false, error: 'Unknown record.' }
+  const ctx = await getStaffContext()
+  if (!ctx) return { ok: false, error: 'Your session has ended. Please sign in again.' }
+  if (!ctx.access(slug).update || !ALLOWED_FIELDS[slug].length) {
+    return { ok: false, error: 'You don’t have permission to change records here.' }
+  }
+
+  try {
+    await ctx.payload.update({
+      collection: slug,
+      id,
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      data: pick(data, ALLOWED_FIELDS[slug]) as any,
+      user: ctx.user,
+      overrideAccess: false, // RBAC access rules apply
+    })
+  } catch (err) {
+    return { ok: false, error: errorMessage(err) }
+  }
+  refresh(slug)
+  return { ok: true, count: 1 }
+}
+
 export async function deleteRecords(slug: string, ids: number[]): Promise<RecordResult> {
   if (!isCollection(slug)) return { ok: false, error: 'Unknown collection.' }
   const ctx = await getStaffContext()
@@ -105,7 +197,10 @@ export async function deleteRecords(slug: string, ids: number[]): Promise<Record
 }
 
 export async function setActive(slug: string, id: number, active: boolean): Promise<RecordResult> {
-  if (!isCollection(slug) || slug === 'form-submissions') return { ok: false, error: 'Unknown collection.' }
+  // Only collections with a "Show on website" (`active`) field.
+  if (!isCollection(slug) || slug === 'form-submissions' || slug === 'universities') {
+    return { ok: false, error: 'Unknown collection.' }
+  }
   const ctx = await getStaffContext()
   if (!ctx) return { ok: false, error: 'Your session has ended. Please sign in again.' }
   if (!ctx.access(slug).update) return { ok: false, error: 'You don’t have permission to change this.' }

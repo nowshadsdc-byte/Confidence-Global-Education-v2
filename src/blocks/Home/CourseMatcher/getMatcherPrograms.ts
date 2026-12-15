@@ -4,6 +4,7 @@ import { getPayload } from 'payload'
 import type { DestinationProgram } from '@/app/(frontend)/destinations/[slug]/types'
 import { MONTHS } from '@/app/(frontend)/destinations/[slug]/types'
 import { programFields, programLevels } from '@/collections/Programs'
+import { programUniversity } from '@/collections/Universities/programUniversity'
 
 /** Every active program of an active destination, with labels resolved for the course matcher. */
 export async function getMatcherPrograms(): Promise<DestinationProgram[]> {
@@ -24,9 +25,8 @@ export async function getMatcherPrograms(): Promise<DestinationProgram[]> {
     return {
       id: p.id,
       program: p.program,
-      university: p.university,
+      ...programUniversity(p),
       country: typeof p.destination === 'object' && p.destination ? p.destination.name : '',
-      city: p.city || '',
       level: programLevels[levelIndex]?.label || p.level,
       levelRank: levelIndex,
       field: programFields.find((o) => o.value === p.field)?.label || p.field,

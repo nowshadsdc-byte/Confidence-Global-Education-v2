@@ -10,18 +10,27 @@ import { Field, FieldLabel } from '@/components/ui/field'
 import { Switch } from '@/components/ui/switch'
 import { cn } from '@/utilities/ui'
 
-import { createRecord } from './actions'
+import { createRecord, updateRecord } from './actions'
 
-/** Wraps a create form: submits through the server action, shows errors and a toast. */
+/**
+ * Wraps a create form (or, with `id`, an edit form): submits through the server
+ * action, shows errors and a toast.
+ */
 export function CreateForm({
   slug,
   singular,
+  id,
+  busy = false,
   done,
   toData,
   children,
 }: {
   slug: string
   singular: string
+  /** The record being edited. Without it, a new record is created. */
+  id?: number
+  /** Something is still in progress (e.g. an image upload): saving waits for it. */
+  busy?: boolean
   done: () => void
   /** Converts the submitted form into the record data. Return a string to show a validation error. */
   toData: (form: FormData) => Record<string, unknown> | string
@@ -36,9 +45,9 @@ export function CreateForm({
     if (typeof data === 'string') return setError(data)
     setError('')
     start(async () => {
-      const res = await createRecord(slug, data)
+      const res = id == null ? await createRecord(slug, data) : await updateRecord(slug, id, data)
       if (!res.ok) return setError(res.error || 'Could not save.')
-      toast.success(`${singular} added`)
+      toast.success(`${singular} ${id == null ? 'added' : 'updated'}`)
       done()
     })
   }
@@ -58,9 +67,15 @@ export function CreateForm({
             Cancel
           </Button>
         </DialogClose>
-        <Button type="submit" disabled={pending}>
-          {pending && <Loader2 className="animate-spin" />}
-          {pending ? 'Saving…' : `Save ${singular.toLowerCase()}`}
+        <Button type="submit" disabled={pending || busy}>
+          {(pending || busy) && <Loader2 className="animate-spin" />}
+          {pending
+            ? 'Saving…'
+            : busy
+              ? 'Uploading…'
+              : id == null
+                ? `Save ${singular.toLowerCase()}`
+                : 'Save changes'}
         </Button>
       </DialogFooter>
     </form>

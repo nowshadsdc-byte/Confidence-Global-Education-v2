@@ -32,6 +32,7 @@ export async function syncPermissions(payload: Payload, req?: PayloadRequest) {
     payload.logger.info(`RBAC: removed retired permission "${key}"`)
   }
 
+  const added: string[] = []
   for (const def of catalog) {
     if (byKey.has(def.key)) continue
     const doc = await payload.create({
@@ -41,8 +42,53 @@ export async function syncPermissions(payload: Payload, req?: PayloadRequest) {
       req,
     })
     byKey.set(def.key, doc.id)
+    added.push(def.key)
   }
+
+  if (added.length) await grantNewPermissions(payload, byKey, added, req)
   return byKey
+}
+
+/**
+ * Gives newly created permissions (e.g. for a new collection) to the existing
+ * default roles whose defaults include them, so Super Admin and Administrator
+ * get access to new collections without a reset. Other permissions of the
+ * roles are left as an admin set them.
+ */
+async function grantNewPermissions(
+  payload: Payload,
+  byKey: Map<string, number>,
+  added: string[],
+  req?: PayloadRequest,
+) {
+  const allKeys = [...byKey.keys()]
+
+  for (const def of DEFAULT_ROLES) {
+    const grant = def.permissions(allKeys).filter((k) => added.includes(k))
+    if (!grant.length) continue
+
+    const { docs } = await payload.find({
+      collection: 'roles',
+      where: { slug: { equals: def.slug } },
+      limit: 1,
+      depth: 0,
+      overrideAccess: true,
+      req,
+    })
+    const role = docs[0]
+    if (!role) continue // first start: seedRoles creates the role with everything
+
+    const current = (role.permissions || []).map((p) => (typeof p === 'object' ? p.id : p))
+    const ids = grant.map((k) => byKey.get(k)).filter((v): v is number => v != null)
+    await payload.update({
+      collection: 'roles',
+      id: role.id,
+      data: { permissions: [...new Set([...current, ...ids])] },
+      overrideAccess: true,
+      req,
+    })
+    payload.logger.info(`RBAC: gave ${ids.length} new permission(s) to "${role.name}"`)
+  }
 }
 
 /**

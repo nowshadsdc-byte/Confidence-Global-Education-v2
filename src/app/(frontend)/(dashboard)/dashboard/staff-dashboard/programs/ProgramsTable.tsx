@@ -15,9 +15,13 @@ import {
 import type { CollectionAccess } from '@/utilities/getStaffContext'
 import { cn } from '@/utilities/ui'
 
+import { programURL } from '@/blocks/Home/shared/programTypes'
+
+import { DetailGrid, DetailHero, DetailLink, DetailSection, fmtDateTime } from '../_records/details'
 import { ActiveSwitch, bool, CreateForm, F, FormSection, num, str } from '../_records/form'
 import { usd } from '../_records/format'
-import { type Column, RecordsTable } from '../_records/RecordsTable'
+import { BulkImportButton } from '../_records/BulkImportButton'
+import { type Column, RecordsTable, StatusBadge } from '../_records/RecordsTable'
 
 type Option = { label: string; value: string }
 
@@ -32,11 +36,25 @@ export type ProgramRow = {
   durationMonths: number | null
   tuitionUsd: number | null
   intakes: string[]
+  minCgpa: number | null
+  ielts: number | null
+  pte: number | null
+  moiAccepted: boolean
+  applyUrl: string
   active: boolean
   updatedAt: string
+  createdAt: string
 }
 
-type Options = { destinations: Option[]; levels: Option[]; fields: Option[]; intakes: Option[] }
+type UniversityOption = Option & { city: string; destination: string }
+
+type Options = {
+  destinations: Option[]
+  universities: UniversityOption[]
+  levels: Option[]
+  fields: Option[]
+  intakes: Option[]
+}
 
 const LEVEL_STYLE: Record<string, string> = {
   diploma: 'border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300',
@@ -134,20 +152,103 @@ export function ProgramsTable({
       rows={rows}
       columns={columns}
       access={access}
+      headerActions={<BulkImportButton slug="programs" plural="Programs" access={access} />}
       canUseAdmin={canUseAdmin}
       searchText={(r) => [r.program, r.university, r.city, r.destination, labelOf(options.fields, r.field)].join(' ')}
       rowTitle={(r) => r.program}
       extraStats={[{ label: 'Destinations', value: destinationsCovered, hint: 'with at least one program' }]}
       renderCreateForm={(done) => <ProgramForm options={options} done={done} />}
+      renderDetails={(r) => <ProgramDetails row={r} options={options} />}
     />
+  )
+}
+
+function ProgramDetails({ row: r, options }: { row: ProgramRow; options: Options }) {
+  const years = r.durationMonths ? r.durationMonths / 12 : null
+  return (
+    <>
+      <DetailHero
+        initials={labelOf(options.levels, r.level).slice(0, 3)}
+        title={r.program}
+        subtitle={[r.university, r.city, r.destination].filter(Boolean).join(' · ')}
+        badges={
+          <>
+            <StatusBadge active={r.active} />
+            <Badge variant="outline" className={LEVEL_STYLE[r.level]}>
+              {labelOf(options.levels, r.level)}
+            </Badge>
+            <Badge variant="secondary">{labelOf(options.fields, r.field)}</Badge>
+          </>
+        }
+      />
+      <DetailSection title="Program">
+        <DetailGrid
+          items={[
+            { label: 'Program name', value: r.program, wide: true },
+            { label: 'University', value: r.university },
+            { label: 'Destination', value: r.destination },
+            { label: 'City', value: r.city },
+            { label: 'Level', value: labelOf(options.levels, r.level) },
+            { label: 'Field of study', value: labelOf(options.fields, r.field) },
+            {
+              label: 'Duration',
+              value:
+                r.durationMonths != null &&
+                `${r.durationMonths} months${years && Number.isInteger(years) ? ` (${years} ${years === 1 ? 'year' : 'years'})` : ''}`,
+            },
+            { label: 'Tuition per year', value: r.tuitionUsd != null && usd(r.tuitionUsd) },
+            {
+              label: 'Intakes',
+              value: r.intakes.length > 0 && (
+                <span className="flex flex-wrap gap-1">
+                  {r.intakes.map((m) => (
+                    <Badge key={m} variant="secondary" className="px-1.5 text-[11px]">
+                      {labelOf(options.intakes, m)}
+                    </Badge>
+                  ))}
+                </span>
+              ),
+            },
+          ]}
+        />
+      </DetailSection>
+      <DetailSection title="Entry requirements">
+        <DetailGrid
+          items={[
+            { label: 'Minimum CGPA (out of 4.00)', value: r.minCgpa },
+            { label: 'IELTS', value: r.ielts },
+            { label: 'PTE', value: r.pte },
+            { label: 'MOI accepted', value: r.moiAccepted ? 'Yes' : 'No' },
+          ]}
+        />
+      </DetailSection>
+      <DetailSection title="Links">
+        <DetailGrid
+          items={[
+            { label: 'Apply URL', value: r.applyUrl && <DetailLink href={r.applyUrl} />, wide: true },
+            {
+              label: 'Program page',
+              value: r.active && <DetailLink href={programURL(r.id, r.program)}>{programURL(r.id, r.program)}</DetailLink>,
+              wide: true,
+            },
+            { label: 'Added', value: fmtDateTime(r.createdAt) },
+            { label: 'Last updated', value: fmtDateTime(r.updatedAt) },
+          ]}
+        />
+      </DetailSection>
+    </>
   )
 }
 
 function ProgramForm({ options, done }: { options: Options; done: () => void }) {
   const [destination, setDestination] = useState('')
+  const [university, setUniversity] = useState('')
   const [level, setLevel] = useState('')
   const [field, setField] = useState('')
   const [intakes, setIntakes] = useState<string[]>([])
+  const universityOptions = destination
+    ? options.universities.filter((u) => u.destination === destination)
+    : options.universities
 
   return (
     <CreateForm
@@ -156,15 +257,14 @@ function ProgramForm({ options, done }: { options: Options; done: () => void }) 
       done={done}
       toData={(f) => {
         const program = str(f, 'program')
-        const university = str(f, 'university')
         if (!program) return 'Please enter the program name.'
-        if (!university) return 'Please enter the university.'
         if (!destination) return 'Please choose a destination.'
+        if (!university) return 'Please choose a university.'
         if (!level) return 'Please choose a level.'
         if (!field) return 'Please choose a field of study.'
         return {
           program,
-          university,
+          university: Number(university),
           destination: Number(destination),
           city: str(f, 'city'),
           level,
@@ -187,17 +287,16 @@ function ProgramForm({ options, done }: { options: Options; done: () => void }) 
         <F label="Program name" htmlFor="p-program" required>
           <Input id="p-program" name="program" placeholder="e.g. MSc Computer Science" autoFocus />
         </F>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <F label="University" htmlFor="p-university" required>
-            <Input id="p-university" name="university" placeholder="University of Toronto" />
-          </F>
-          <F label="City" htmlFor="p-city">
-            <Input id="p-city" name="city" placeholder="Toronto" />
-          </F>
-        </div>
         <div className="grid gap-4 sm:grid-cols-3">
           <F label="Destination" htmlFor="p-destination" required>
-            <Select value={destination} onValueChange={setDestination}>
+            <Select
+              value={destination}
+              onValueChange={(v) => {
+                setDestination(v)
+                // A university belongs to one country: clear it when the country changes.
+                if (options.universities.find((u) => u.value === university)?.destination !== v) setUniversity('')
+              }}
+            >
               <SelectTrigger id="p-destination" className="w-full">
                 <SelectValue placeholder={options.destinations.length ? 'Choose…' : 'Add a destination first'} />
               </SelectTrigger>
@@ -210,6 +309,35 @@ function ProgramForm({ options, done }: { options: Options; done: () => void }) 
               </SelectContent>
             </Select>
           </F>
+          <F label="University" htmlFor="p-university" required>
+            <Select
+              value={university}
+              onValueChange={(v) => {
+                setUniversity(v)
+                const u = options.universities.find((o) => o.value === v)
+                if (u && !destination) setDestination(u.destination)
+              }}
+            >
+              <SelectTrigger id="p-university" className="w-full">
+                <SelectValue
+                  placeholder={universityOptions.length ? 'Choose…' : 'Add a university first'}
+                />
+              </SelectTrigger>
+              <SelectContent>
+                {universityOptions.map((o) => (
+                  <SelectItem key={o.value} value={o.value}>
+                    {o.label}
+                    {o.city ? ` — ${o.city}` : ''}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </F>
+          <F label="City" htmlFor="p-city">
+            <Input id="p-city" name="city" placeholder="Same as the university" />
+          </F>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
           <F label="Level" htmlFor="p-level" required>
             <Select value={level} onValueChange={setLevel}>
               <SelectTrigger id="p-level" className="w-full">

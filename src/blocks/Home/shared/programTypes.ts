@@ -5,6 +5,8 @@ export type ProgramView = {
   id: number
   program: string
   university: string
+  /** Page of the university (`/universities/<slug>`); empty when unknown. */
+  universitySlug: string
   city: string
   level: string
   field: string

@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import React from 'react'
 
 import { intakeMonths, programFields, programLevels } from '@/collections/Programs'
+import { programUniversity } from '@/collections/Universities/programUniversity'
 import { getStaffContext } from '@/utilities/getStaffContext'
 
 import { NoAccess } from '../_records/NoAccess'
@@ -20,7 +21,7 @@ export default async function ProgramsPage() {
   const access = ctx.access('programs')
   if (!access.read) return <NoAccess what="programs" />
 
-  const [programs, destinations] = await Promise.all([
+  const [programs, destinations, universities] = await Promise.all([
     ctx.payload.find({
       collection: 'programs',
       depth: 1,
@@ -37,21 +38,33 @@ export default async function ProgramsPage() {
       sort: 'name',
       select: { name: true },
     }),
+    ctx.payload.find({
+      collection: 'universities',
+      depth: 0,
+      pagination: false,
+      sort: 'name',
+      select: { name: true, city: true, country: true },
+    }),
   ])
 
   const rows: ProgramRow[] = programs.docs.map((p) => ({
     id: p.id,
     program: p.program,
-    university: p.university,
-    city: p.city ?? null,
+    ...programUniversity(p),
     destination: typeof p.destination === 'object' && p.destination ? p.destination.name : null,
     level: p.level,
     field: p.field,
     durationMonths: p.durationMonths ?? null,
     tuitionUsd: p.tuitionUsd ?? null,
     intakes: p.intakes ?? [],
+    minCgpa: p.requirements?.minCgpa ?? null,
+    ielts: p.requirements?.ielts ?? null,
+    pte: p.requirements?.pte ?? null,
+    moiAccepted: Boolean(p.requirements?.moiAccepted),
+    applyUrl: p.applyUrl ?? '',
     active: p.active ?? true,
     updatedAt: p.updatedAt,
+    createdAt: p.createdAt,
   }))
 
   return (
@@ -61,6 +74,12 @@ export default async function ProgramsPage() {
       canUseAdmin={ctx.canAccessAdmin}
       options={{
         destinations: destinations.docs.map((d) => ({ value: String(d.id), label: d.name })),
+        universities: universities.docs.map((u) => ({
+          value: String(u.id),
+          label: u.name,
+          city: u.city || '',
+          destination: String(typeof u.country === 'object' ? u.country.id : u.country),
+        })),
         levels: programLevels,
         fields: programFields,
         intakes: intakeMonths,

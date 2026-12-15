@@ -6,7 +6,13 @@ import type { User } from '@/payload-types'
 import { getUserPermissions, type UserPermissions } from '@/rbac/getUserPermissions'
 
 /** Collections managed from the staff dashboard. */
-export const DASHBOARD_COLLECTIONS = ['destinations', 'programs', 'services', 'form-submissions'] as const
+export const DASHBOARD_COLLECTIONS = [
+  'destinations',
+  'universities',
+  'programs',
+  'services',
+  'form-submissions',
+] as const
 export type DashboardCollection = (typeof DASHBOARD_COLLECTIONS)[number]
 
 export type CollectionAccess = { read: boolean; create: boolean; update: boolean; delete: boolean }

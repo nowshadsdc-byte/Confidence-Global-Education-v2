@@ -65,6 +65,7 @@ const data: { teams: { name: string; logo: React.ElementType; plan: string }[]; 
       icon: BookOpen,
       items: [
         { title: "Destinations", url: "/dashboard/staff-dashboard/destinations", permission: "destinations" },
+        { title: "Universities", url: "/dashboard/staff-dashboard/universities", permission: "universities" },
         { title: "Programs", url: "/dashboard/staff-dashboard/programs", permission: "programs" },
         { title: "Services", url: "/dashboard/staff-dashboard/services", permission: "services" },
       ],

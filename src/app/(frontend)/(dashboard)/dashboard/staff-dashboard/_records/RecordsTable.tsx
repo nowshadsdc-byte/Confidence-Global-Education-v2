@@ -12,6 +12,7 @@ import {
   Inbox,
   Layers,
   MoreHorizontal,
+  Pencil,
   Plus,
   Search,
   Trash2,
@@ -38,6 +39,7 @@ import {
   Dialog,
   DialogContent,
   DialogDescription,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
@@ -96,6 +98,16 @@ type Props<T extends BaseRow> = {
   extraStats?: Stat[]
   /** The "Add" form, rendered inside a dialog. Call `done()` after a successful save. */
   renderCreateForm?: (done: () => void) => React.ReactNode
+  /** The "Edit" form for a row, rendered inside a dialog. Shown to users who may update. */
+  renderEditForm?: (row: T, done: () => void) => React.ReactNode
+  /** Whether the records have a "Show on website" (`active`) status. Default true. */
+  hasStatus?: boolean
+  /** Text under the "Add" dialog title. */
+  createDescription?: string
+  /** Everything about one record, shown in the "View" pop-up. */
+  renderDetails?: (row: T) => React.ReactNode
+  /** Extra buttons in the header, before "Add" (e.g. the bulk CSV menu). */
+  headerActions?: React.ReactNode
 }
 
 type StatusFilter = 'all' | 'active' | 'hidden'
@@ -115,6 +127,11 @@ export function RecordsTable<T extends BaseRow>({
   rowTitle,
   extraStats = [],
   renderCreateForm,
+  renderEditForm,
+  hasStatus = true,
+  createDescription,
+  renderDetails,
+  headerActions,
 }: Props<T>) {
   const router = useRouter()
   const [query, setQuery] = useState('')
@@ -125,6 +142,11 @@ export function RecordsTable<T extends BaseRow>({
   const [selected, setSelected] = useState<Set<number>>(new Set())
   const [confirm, setConfirm] = useState<number[] | null>(null)
   const [createOpen, setCreateOpen] = useState(false)
+  const [editing, setEditing] = useState<T | null>(null)
+  const [viewingId, setViewingId] = useState<number | null>(null)
+  // Looked up by ID so the pop-up shows fresh data after an edit.
+  const viewing = viewingId === null ? null : (rows.find((r) => r.id === viewingId) ?? null)
+  const canEdit = access.update && Boolean(renderEditForm)
   const [busyIds, setBusyIds] = useState<Set<number>>(new Set())
   const [pending, startTransition] = useTransition()
 
@@ -220,10 +242,15 @@ export function RecordsTable<T extends BaseRow>({
 
   const stats: Stat[] = [
     { label: `Total ${plural.toLowerCase()}`, value: rows.length },
-    { label: 'Visible on website', value: activeCount },
-    { label: 'Hidden', value: rows.length - activeCount },
+    ...(hasStatus
+      ? [
+          { label: 'Visible on website', value: activeCount },
+          { label: 'Hidden', value: rows.length - activeCount },
+        ]
+      : []),
     ...extraStats,
   ]
+  const columnCount = columns.length + (access.delete ? 1 : 0) + (hasStatus ? 1 : 0) + 1
 
   /* -------------------------------- render ------------------------------- */
   return (
@@ -239,7 +266,8 @@ export function RecordsTable<T extends BaseRow>({
             <p className="text-sm text-muted-foreground">{description}</p>
           </div>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          {headerActions}
           {canUseAdmin && (
             <Button variant="outline" asChild>
               <a href={adminBase}>
@@ -292,6 +320,7 @@ export function RecordsTable<T extends BaseRow>({
           )}
         </div>
 
+        {hasStatus && (
         <div className="inline-flex rounded-lg border bg-muted/40 p-0.5" role="group" aria-label="Filter by status">
           {(
             [
@@ -317,6 +346,7 @@ export function RecordsTable<T extends BaseRow>({
             </button>
           ))}
         </div>
+        )}
 
         {selected.size > 0 && access.delete && (
           <div className="ml-auto flex items-center gap-2 rounded-lg border bg-muted/40 px-2 py-1">
@@ -371,8 +401,8 @@ export function RecordsTable<T extends BaseRow>({
                   )}
                 </TableHead>
               ))}
-              <TableHead className="w-32">Status</TableHead>
-              <TableHead className="w-12 text-right">
+              {hasStatus && <TableHead className="w-32">Status</TableHead>}
+              <TableHead className="w-28 text-right">
                 <span className="sr-only">Actions</span>
               </TableHead>
             </TableRow>
@@ -396,6 +426,7 @@ export function RecordsTable<T extends BaseRow>({
                       {c.cell(row)}
                     </TableCell>
                   ))}
+                  {hasStatus && (
                   <TableCell>
                     {access.update ? (
                       <label className="inline-flex cursor-pointer items-center gap-2 text-sm">
@@ -413,7 +444,19 @@ export function RecordsTable<T extends BaseRow>({
                       <StatusBadge active={isActive} />
                     )}
                   </TableCell>
-                  <TableCell className="text-right">
+                  )}
+                  <TableCell className="text-right whitespace-nowrap">
+                    {renderDetails && (
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="h-8 px-2"
+                        onClick={() => setViewingId(row.id)}
+                        aria-label={`View ${rowTitle(row)}`}
+                      >
+                        <Eye /> View
+                      </Button>
+                    )}
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <Button variant="ghost" size="icon" className="size-8" aria-label="Row actions">
@@ -423,6 +466,16 @@ export function RecordsTable<T extends BaseRow>({
                       <DropdownMenuContent align="end" className="w-48">
                         <DropdownMenuLabel className="truncate">{rowTitle(row)}</DropdownMenuLabel>
                         <DropdownMenuSeparator />
+                        {renderDetails && (
+                          <DropdownMenuItem onSelect={() => setViewingId(row.id)}>
+                            <Eye /> View details
+                          </DropdownMenuItem>
+                        )}
+                        {canEdit && (
+                          <DropdownMenuItem onSelect={() => setEditing(row)}>
+                            <Pencil /> Edit
+                          </DropdownMenuItem>
+                        )}
                         {canUseAdmin && (
                           <DropdownMenuItem asChild>
                             <a href={`${adminBase}/${row.id}`}>
@@ -430,8 +483,8 @@ export function RecordsTable<T extends BaseRow>({
                             </a>
                           </DropdownMenuItem>
                         )}
-                        {canUseAdmin && access.delete && <DropdownMenuSeparator />}
-                        {!canUseAdmin && !access.delete && (
+                        {(canUseAdmin || canEdit) && access.delete && <DropdownMenuSeparator />}
+                        {!renderDetails && !canUseAdmin && !canEdit && !access.delete && (
                           <DropdownMenuItem disabled>No actions available</DropdownMenuItem>
                         )}
                         {access.delete && (
@@ -450,7 +503,7 @@ export function RecordsTable<T extends BaseRow>({
 
             {pageRows.length === 0 && (
               <TableRow className="hover:bg-transparent">
-                <TableCell colSpan={columns.length + 3} className="h-48">
+                <TableCell colSpan={columnCount} className="h-48">
                   <div className="flex flex-col items-center justify-center gap-2 text-center">
                     <div className="flex size-12 items-center justify-center rounded-full bg-muted">
                       {rows.length ? <Search className="size-5" /> : <Inbox className="size-5" />}
@@ -536,13 +589,68 @@ export function RecordsTable<T extends BaseRow>({
             <DialogHeader>
               <DialogTitle>Add {singular.toLowerCase()}</DialogTitle>
               <DialogDescription>
-                Fill in the main details.
-                {canUseAdmin && ' Photos and advanced fields can be added later in the admin panel.'}
+                {createDescription ?? (
+                  <>
+                    Fill in the main details.
+                    {canUseAdmin && ' Photos and advanced fields can be added later in the admin panel.'}
+                  </>
+                )}
               </DialogDescription>
             </DialogHeader>
             {createOpen &&
               renderCreateForm(() => {
                 setCreateOpen(false)
+                router.refresh()
+              })}
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* View (details) dialog */}
+      {renderDetails && (
+        <Dialog open={viewing !== null} onOpenChange={(o) => !o && setViewingId(null)}>
+          <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-2xl">
+            <DialogHeader>
+              <DialogTitle>{singular} details</DialogTitle>
+              <DialogDescription className="sr-only">{viewing ? rowTitle(viewing) : ''}</DialogDescription>
+            </DialogHeader>
+            {viewing && <div className="grid gap-5">{renderDetails(viewing)}</div>}
+            {viewing && (canEdit || canUseAdmin) && (
+              <DialogFooter className="border-t pt-4">
+                {canUseAdmin && (
+                  <Button variant="outline" asChild>
+                    <a href={`${adminBase}/${viewing.id}`}>
+                      <ExternalLink /> Admin panel
+                    </a>
+                  </Button>
+                )}
+                {canEdit && (
+                  <Button
+                    onClick={() => {
+                      setViewingId(null)
+                      setEditing(viewing)
+                    }}
+                  >
+                    <Pencil /> Edit
+                  </Button>
+                )}
+              </DialogFooter>
+            )}
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Edit dialog */}
+      {renderEditForm && (
+        <Dialog open={editing !== null} onOpenChange={(o) => !o && setEditing(null)}>
+          <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-2xl">
+            <DialogHeader>
+              <DialogTitle>Edit {singular.toLowerCase()}</DialogTitle>
+              <DialogDescription className="truncate">{editing ? rowTitle(editing) : ''}</DialogDescription>
+            </DialogHeader>
+            {editing &&
+              renderEditForm(editing, () => {
+                setEditing(null)
                 router.refresh()
               })}
           </DialogContent>

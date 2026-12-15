@@ -72,6 +72,7 @@ export interface Config {
     media: Media;
     categories: Category;
     destinations: Destination;
+    universities: University;
     programs: Program;
     services: Service;
     users: User;
@@ -89,6 +90,12 @@ export interface Config {
     'payload-migrations': PayloadMigration;
   };
   collectionsJoins: {
+    destinations: {
+      universities: 'universities';
+    };
+    universities: {
+      programs: 'programs';
+    };
     roles: {
       users: 'users';
     };
@@ -105,6 +112,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     destinations: DestinationsSelect<false> | DestinationsSelect<true>;
+    universities: UniversitiesSelect<false> | UniversitiesSelect<true>;
     programs: ProgramsSelect<false> | ProgramsSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -1620,6 +1628,11 @@ export interface Destination {
         id?: string | null;
       }[]
     | null;
+  universities?: {
+    docs?: (number | University)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
   /**
    * Optional flag image. If empty, the SVG flag code below is used.
    */
@@ -1674,13 +1687,63 @@ export interface Destination {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "universities".
+ */
+export interface University {
+  id: number;
+  name: string;
+  abbreviation?: string | null;
+  /**
+   * Choose from the Destinations.
+   */
+  country: number | Destination;
+  city?: string | null;
+  shortDescription?: string | null;
+  websiteUrl?: string | null;
+  /**
+   * Text of the website button.
+   */
+  websiteLabel?: string | null;
+  /**
+   * Shown next to the university on its destination page. Leave empty if there is no offer.
+   */
+  presentOffer?: string | null;
+  /**
+   * Shows this university in the animated "Featured offers" strip of its destination page and highlights its row.
+   */
+  featuredOffer?: boolean | null;
+  logo?: (number | null) | Media;
+  featuredImage?: (number | null) | Media;
+  gallery?: (number | Media)[] | null;
+  youtubeUrl?: string | null;
+  programs?: {
+    docs?: (number | Program)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "programs".
  */
 export interface Program {
   id: number;
   program: string;
-  university: string;
   destination: number | Destination;
+  /**
+   * Choose from the Universities collection.
+   */
+  university: number | University;
+  /**
+   * Leave empty to use the university’s city.
+   */
   city?: string | null;
   level: 'foundation' | 'diploma' | 'bachelors' | 'pre-masters' | 'masters' | 'phd';
   field:
@@ -1968,6 +2031,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'destinations';
         value: number | Destination;
+      } | null)
+    | ({
+        relationTo: 'universities';
+        value: number | University;
       } | null)
     | ({
         relationTo: 'programs';
@@ -2964,6 +3031,7 @@ export interface DestinationsSelect<T extends boolean = true> {
         point?: T;
         id?: T;
       };
+  universities?: T;
   flagImage?: T;
   flagSvg?: T;
   mapName?: T;
@@ -2992,12 +3060,36 @@ export interface DestinationsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "universities_select".
+ */
+export interface UniversitiesSelect<T extends boolean = true> {
+  name?: T;
+  abbreviation?: T;
+  country?: T;
+  city?: T;
+  shortDescription?: T;
+  websiteUrl?: T;
+  websiteLabel?: T;
+  presentOffer?: T;
+  featuredOffer?: T;
+  logo?: T;
+  featuredImage?: T;
+  gallery?: T;
+  youtubeUrl?: T;
+  programs?: T;
+  generateSlug?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "programs_select".
  */
 export interface ProgramsSelect<T extends boolean = true> {
   program?: T;
-  university?: T;
   destination?: T;
+  university?: T;
   city?: T;
   level?: T;
   field?: T;

@@ -4,6 +4,7 @@ import { slugField } from 'payload'
 
 import { anyone } from '../../access/anyone'
 import { authenticated } from '../../access/authenticated'
+import { bulkEndpoints } from '../../bulk/endpoints'
 import { revalidateDestination, revalidateDestinationDelete } from './hooks/revalidateDestination'
 
 export const Destinations: CollectionConfig<'destinations'> = {
@@ -24,9 +25,16 @@ export const Destinations: CollectionConfig<'destinations'> = {
   },
   defaultSort: 'displayOrder',
   admin: {
+    components: {
+      // Bulk CSV download / upload above the list.
+      beforeListTable: [
+        { path: '@/bulk/admin/BulkImportBar#BulkImportBar', clientProps: { slug: 'destinations' } },
+      ],
+    },
     useAsTitle: 'name',
     defaultColumns: ['name', 'region', 'capital', 'displayOrder', 'active'],
   },
+  endpoints: bulkEndpoints('destinations'),
   fields: [
     {
       name: 'name',
@@ -104,6 +112,20 @@ export const Destinations: CollectionConfig<'destinations'> = {
                   required: true,
                 },
               ],
+            },
+          ],
+        },
+        {
+          label: 'Universities',
+          fields: [
+            {
+              name: 'universities',
+              type: 'join',
+              collection: 'universities',
+              on: 'country',
+              admin: {
+                defaultColumns: ['name', 'city', 'updatedAt'],
+              },
             },
           ],
         },

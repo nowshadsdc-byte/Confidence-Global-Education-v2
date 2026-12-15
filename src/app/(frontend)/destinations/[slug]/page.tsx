@@ -5,7 +5,6 @@ import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 import React, { cache } from 'react'
 
-import { programFields, programLevels } from '@/collections/Programs'
 import { CountryMap } from '@/blocks/Home/shared/CountryMap'
 import { Flag } from '@/blocks/Home/shared/Flag'
 import { toHomeDestination } from '@/blocks/Home/shared/getHomeDestinations'
@@ -13,13 +12,14 @@ import { Reveal } from '@/blocks/Home/shared/Reveal'
 import shared from '@/blocks/Home/shared/styles.module.css'
 import { getCachedGlobal } from '@/utilities/getGlobals'
 
-import { ProgramsExplorer } from './ProgramsExplorer'
+import { getDestinationUniversities, getPrograms } from '../../universities/data'
 import styles from './styles.module.css'
-import { MONTHS, type DestinationProgram } from './types'
+import { MONTHS } from './types'
+import { UniversitiesExplorer } from './UniversitiesExplorer'
 
 type Args = { params: Promise<{ slug: string }> }
 
-// Data comes from the Destinations and Programs collections through Payload's Local API.
+// Data comes from the Destinations, Universities and Programs collections through Payload's Local API.
 const getDestination = cache(async (slug: string) => {
   const payload = await getPayload({ config: configPromise })
   const { docs } = await payload.find({
@@ -32,50 +32,14 @@ const getDestination = cache(async (slug: string) => {
   return docs[0] || null
 })
 
-const getPrograms = async (destinationID: number): Promise<DestinationProgram[]> => {
-  const payload = await getPayload({ config: configPromise })
-  const { docs } = await payload.find({
-    collection: 'programs',
-    depth: 0,
-    limit: 1000,
-    pagination: false,
-    sort: 'tuitionUsd',
-    where: {
-      and: [{ destination: { equals: destinationID } }, { active: { not_equals: false } }],
-    },
-  })
-
-  return docs.map((p) => {
-    const levelIndex = programLevels.findIndex((o) => o.value === p.level)
-    return {
-      id: p.id,
-      program: p.program,
-      university: p.university,
-      city: p.city || '',
-      level: programLevels[levelIndex]?.label || p.level,
-      levelRank: levelIndex,
-      field: programFields.find((o) => o.value === p.field)?.label || p.field,
-      months: p.durationMonths || 0,
-      tuitionUsd: p.tuitionUsd || 0,
-      intakes: (p.intakes || [])
-        .map((m) => m.charAt(0).toUpperCase() + m.slice(1))
-        .sort((a, b) => MONTHS.indexOf(a) - MONTHS.indexOf(b)),
-      minCgpa: p.requirements?.minCgpa ?? null,
-      ielts: p.requirements?.ielts ?? null,
-      pte: p.requirements?.pte ?? null,
-      moi: Boolean(p.requirements?.moiAccepted),
-      applyUrl: p.applyUrl || '',
-    }
-  })
-}
-
 export default async function DestinationPage({ params }: Args) {
   const { slug } = await params
   const doc = await getDestination(decodeURIComponent(slug))
   if (!doc) notFound()
 
   const destination = toHomeDestination(doc)
-  const programs = await getPrograms(doc.id)
+  const programs = await getPrograms({ destination: { equals: doc.id } })
+  const universities = await getDestinationUniversities(doc.id, programs)
   const why = (doc.whyStudy || []).map((w) => w.point).filter(Boolean)
   const intakes = MONTHS.filter((m) => programs.some((p) => p.intakes.includes(m)))
 
@@ -117,9 +81,9 @@ export default async function DestinationPage({ params }: Args) {
                 </span>
               </div>
               <div className={styles.row}>
-                {programs.length > 0 && (
-                  <a className={shared.btn} href="#match">
-                    Match courses yourself <i>→</i>
+                {universities.length > 0 && (
+                  <a className={shared.btn} href="#universities">
+                    Explore universities <i>→</i>
                   </a>
                 )}
                 <Link className={`${shared.btn} ${shared.btnOutline}`} href="/#contact">
@@ -154,7 +118,7 @@ export default async function DestinationPage({ params }: Args) {
             ))}
           </div>
         )}
-        <ProgramsExplorer destinationName={destination.name} programs={programs} />
+        <UniversitiesExplorer destinationName={destination.name} universities={universities} />
       </Reveal>
     </main>
   )

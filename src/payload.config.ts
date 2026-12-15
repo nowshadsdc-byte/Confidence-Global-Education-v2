@@ -14,6 +14,7 @@ import { Posts } from './collections/Posts'
 import { Programs } from './collections/Programs'
 import { Roles } from './collections/Roles'
 import { Services } from './collections/Services'
+import { Universities } from './collections/Universities'
 import { Users } from './collections/Users'
 import { Footer } from './Footer/config'
 import { Header } from './Header/config'
@@ -90,6 +91,7 @@ export default buildConfig({
     Media,
     Categories,
     Destinations,
+    Universities,
     Programs,
     Services,
     Users,

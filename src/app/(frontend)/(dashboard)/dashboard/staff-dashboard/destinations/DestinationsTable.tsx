@@ -8,7 +8,20 @@ import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import type { CollectionAccess } from '@/utilities/getStaffContext'
 
+import {
+  DetailGrid,
+  DetailHero,
+  DetailImages,
+  DetailLink,
+  DetailList,
+  DetailSection,
+  DetailText,
+  fmtDateTime,
+} from '../_records/details'
 import { ActiveSwitch, bool, CreateForm, F, FormSection, num, str } from '../_records/form'
+import type { ImageValue } from '../_records/image'
+import { StatusBadge } from '../_records/RecordsTable'
+import { BulkImportButton } from '../_records/BulkImportButton'
 import { type Column, RecordsTable } from '../_records/RecordsTable'
 import { timeAgo } from '../_records/format'
 
@@ -18,10 +31,18 @@ export type DestinationRow = {
   region: string | null
   capital: string | null
   language: string | null
+  slug: string | null
+  cardDescription: string
+  about: string
+  whyStudy: string[]
+  photo: ImageValue | null
+  flag: ImageValue | null
   displayOrder: number | null
   active: boolean
   updatedAt: string
+  createdAt: string
   programs: number
+  universities: number
 }
 
 const columns: Column<DestinationRow>[] = [
@@ -94,10 +115,12 @@ export function DestinationsTable({ rows, access, canUseAdmin }: { rows: Destina
       rows={rows}
       columns={columns}
       access={access}
+      headerActions={<BulkImportButton slug="destinations" plural="Destinations" access={access} />}
       canUseAdmin={canUseAdmin}
       searchText={(r) => [r.name, r.region, r.capital, r.language].join(' ')}
       rowTitle={(r) => r.name}
       extraStats={[{ label: 'Regions', value: regions }]}
+      renderDetails={(r) => <DestinationDetails row={r} />}
       renderCreateForm={(done) => (
         <CreateForm
           slug="destinations"
@@ -145,5 +168,51 @@ export function DestinationsTable({ rows, access, canUseAdmin }: { rows: Destina
         </CreateForm>
       )}
     />
+  )
+}
+
+function DestinationDetails({ row: r }: { row: DestinationRow }) {
+  return (
+    <>
+      <DetailHero
+        image={r.flag?.url}
+        title={r.name}
+        subtitle={[r.capital && `Capital: ${r.capital}`, r.region].filter(Boolean).join(' · ')}
+        badges={
+          <>
+            <StatusBadge active={r.active} />
+            <Badge variant="secondary">
+              {r.universities} {r.universities === 1 ? 'university' : 'universities'}
+            </Badge>
+            <Badge variant="secondary">
+              {r.programs} {r.programs === 1 ? 'program' : 'programs'}
+            </Badge>
+          </>
+        }
+      />
+      <DetailImages title="Card photo" images={[r.photo]} className="grid-cols-1" aspect="aspect-video" />
+      <DetailSection title="Details">
+        <DetailGrid
+          items={[
+            { label: 'Country', value: r.name },
+            { label: 'Region', value: r.region },
+            { label: 'Capital', value: r.capital },
+            { label: 'Language', value: r.language },
+            { label: 'Universities', value: r.universities },
+            { label: 'Programs', value: r.programs },
+            { label: 'Display order', value: r.displayOrder },
+            {
+              label: 'Website page',
+              value: r.slug && r.active && <DetailLink href={`/destinations/${r.slug}`}>/destinations/{r.slug}</DetailLink>,
+            },
+            { label: 'Added', value: fmtDateTime(r.createdAt) },
+            { label: 'Last updated', value: fmtDateTime(r.updatedAt) },
+          ]}
+        />
+      </DetailSection>
+      <DetailText title="Card description" text={r.cardDescription} />
+      <DetailText title="About" text={r.about} />
+      <DetailList title="Why study here" items={r.whyStudy} />
+    </>
   )
 }

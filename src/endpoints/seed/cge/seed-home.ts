@@ -110,6 +110,25 @@ if (programCount.totalDocs === 0) {
   const levelValue = (label: string) => programLevels.find((o) => o.label === label)?.value
   const fieldValue = (label: string) => programFields.find((o) => o.label === label)?.value
 
+  // Universities are their own collection: create each one once, by name and country.
+  const universityIDs = new Map<string, number>()
+  const universityID = async (name: string, country: number, city: string) => {
+    const key = `${country}:${name}`
+    const known = universityIDs.get(key)
+    if (known) return known
+    const { docs } = await payload.find({
+      collection: 'universities',
+      where: { and: [{ name: { equals: name } }, { country: { equals: country } }] },
+      limit: 1,
+      depth: 0,
+    })
+    const id =
+      docs[0]?.id ??
+      (await payload.create({ collection: 'universities', context, data: { name, slug: slugify(name), country, city } })).id
+    universityIDs.set(key, id)
+    return id
+  }
+
   for (const p of data.PROG) {
     const destination = destinationIDs.get(p.country)
     const level = levelValue(p.level)
@@ -123,7 +142,7 @@ if (programCount.totalDocs === 0) {
       context,
       data: {
         program: p.program,
-        university: p.university,
+        university: await universityID(p.university, destination as number, p.city),
         destination: destination as number,
         city: p.city,
         level: level as 'masters',
