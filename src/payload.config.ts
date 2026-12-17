@@ -23,7 +23,7 @@ import { plugins } from './plugins'
 import { rbacPlugin } from './rbac/plugin'
 import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
-import { migrations } from './migrations'
+// import { migrations } from './migrations'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -80,7 +80,7 @@ export default buildConfig({
         // Dev "push" would leave a marker that blocks the migrations Docker runs on start.
         push: false,
         // In production (the Docker image) pending migrations run on startup.
-        prodMigrations: migrations,
+        // prodMigrations: migrations,
       })
     : sqliteAdapter({
         client: { url: DATABASE_URL },
