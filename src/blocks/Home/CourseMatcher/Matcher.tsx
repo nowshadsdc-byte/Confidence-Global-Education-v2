@@ -20,6 +20,7 @@ type Props = {
 }
 
 type Sort = 't' | 'c' | 'd' | 'i'
+const PAGE_SIZE = 20
 
 const SORTS: Record<Sort, (a: DestinationProgram, b: DestinationProgram) => number> = {
   t: (a, b) => a.tuitionUsd - b.tuitionUsd,
@@ -59,6 +60,7 @@ export function Matcher({ programs, noMatchMessage }: Props) {
     sort: 't' as Sort,
   }
   const [st, setSt] = useState(initial)
+  const [page, setPage] = useState(1)
 
   const set = <K extends keyof typeof initial>(key: K, value: (typeof initial)[K]) =>
     setSt((prev) => {
@@ -70,6 +72,10 @@ export function Matcher({ programs, noMatchMessage }: Props) {
       if (key === 'city') next.uni = ''
       return next
     })
+  const setFilter = <K extends keyof typeof initial>(key: K, value: (typeof initial)[K]) => {
+    setPage(1)
+    set(key, value)
+  }
 
   const options = useMemo(() => {
     const scoped = programs.filter((p) => !st.country || p.country === st.country)
@@ -127,10 +133,14 @@ export function Matcher({ programs, noMatchMessage }: Props) {
       .sort(SORTS[st.sort])
   }, [programs, st, budgetMax])
 
+  useEffect(() => setPage(1), [st])
+  const pageCount = Math.max(1, Math.ceil(results.length / PAGE_SIZE))
+  const pageResults = results.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
+
   const select = (key: SelectKey, label: string, all: string) => (
     <label>
       <span>{label}</span>
-      <select value={st[key]} onChange={(e) => set(key, e.target.value)}>
+      <select value={st[key]} onChange={(e) => setFilter(key, e.target.value)}>
         <option value="">{all}</option>
         {options[key].map((v) => (
           <option key={v} value={v}>
@@ -160,7 +170,7 @@ export function Matcher({ programs, noMatchMessage }: Props) {
             max={budgetMax}
             step={500}
             value={st.budget}
-            onChange={(e) => set('budget', Number(e.target.value))}
+            onChange={(e) => setFilter('budget', Number(e.target.value))}
           />
         </label>
         <label>
@@ -172,7 +182,7 @@ export function Matcher({ programs, noMatchMessage }: Props) {
             step={0.01}
             placeholder="e.g. 3.40"
             value={st.cgpa}
-            onChange={(e) => set('cgpa', e.target.value)}
+            onChange={(e) => setFilter('cgpa', e.target.value)}
           />
         </label>
         <label>
@@ -184,7 +194,7 @@ export function Matcher({ programs, noMatchMessage }: Props) {
             step={0.5}
             placeholder="e.g. 6.5"
             value={st.ielts}
-            onChange={(e) => set('ielts', e.target.value)}
+            onChange={(e) => setFilter('ielts', e.target.value)}
           />
         </label>
         <label>
@@ -196,12 +206,12 @@ export function Matcher({ programs, noMatchMessage }: Props) {
             step={1}
             placeholder="e.g. 58"
             value={st.pte}
-            onChange={(e) => set('pte', e.target.value)}
+            onChange={(e) => setFilter('pte', e.target.value)}
           />
         </label>
         <label>
           <span>MOI certificate</span>
-          <select value={st.moi} onChange={(e) => set('moi', e.target.value)}>
+          <select value={st.moi} onChange={(e) => setFilter('moi', e.target.value)}>
             <option value="0">I don’t have one</option>
             <option value="1">I have an MOI certificate</option>
           </select>
@@ -221,11 +231,17 @@ export function Matcher({ programs, noMatchMessage }: Props) {
       <div className={styles.resultsHead}>
         <b aria-live="polite">
           {results.length} {results.length === 1 ? 'program matches' : 'programs match'}
+          {results.length > 0 && (
+            <span className={styles.range}>
+              {' '}
+              · Showing {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, results.length)}
+            </span>
+          )}
         </b>
         <select
           aria-label="Sort results"
           value={st.sort}
-          onChange={(e) => set('sort', e.target.value as Sort)}
+          onChange={(e) => setFilter('sort', e.target.value as Sort)}
         >
           <option value="t">Tuition: low to high</option>
           <option value="c">Min CGPA: low to high</option>
@@ -236,7 +252,7 @@ export function Matcher({ programs, noMatchMessage }: Props) {
 
       <div className={styles.results}>
         {results.length > 0 ? (
-          results.map((p) => (
+          pageResults.map((p) => (
             <article key={p.id} className={styles.result}>
               <div className={styles.resultTop}>
                 <div>
@@ -287,6 +303,25 @@ export function Matcher({ programs, noMatchMessage }: Props) {
           <div className={styles.empty}>{noMatchMessage}</div>
         )}
       </div>
+      {pageCount > 1 && (
+        <nav className={styles.pagination} aria-label="Course results pages">
+          <button
+            type="button"
+            onClick={() => setPage((current) => Math.max(1, current - 1))}
+            disabled={page === 1}
+          >
+            Previous
+          </button>
+          <span>Page <b>{page}</b> of {pageCount}</span>
+          <button
+            type="button"
+            onClick={() => setPage((current) => Math.min(pageCount, current + 1))}
+            disabled={page === pageCount}
+          >
+            Next
+          </button>
+        </nav>
+      )}
     </>
   )
 }

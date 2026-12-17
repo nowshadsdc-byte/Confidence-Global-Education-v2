@@ -87,6 +87,19 @@ export function Grid({
                   {String(number).padStart(2, '0')}
                 </span>
                 {!d.photoURL && <CountryMap destination={d} className={styles.map} />}
+                <div className={styles.photoStats}>
+                  <span className={styles.universityCount}>
+                    <b>{d.universityCount}</b> {d.universityCount === 1 ? 'Partner University' : 'Partner Universities'}
+                  </span>
+                  {d.offerCount > 0 ? (
+                    <span className={styles.offerBadge}>
+                      <span className={styles.offerPulse} aria-hidden="true" />
+                      {d.offerCount} {d.offerCount === 1 ? 'Offer' : 'Offers'}
+                    </span>
+                  ) : (
+                    <span className={styles.noOffer}>No current offers</span>
+                  )}
+                </div>
               </div>
               <div className={styles.body}>
                 <h2 className={styles.name}>

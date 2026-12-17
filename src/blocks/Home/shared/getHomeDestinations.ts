@@ -50,5 +50,27 @@ export const getHomeDestinations = cache(async (): Promise<HomeDestination[]> =>
     where: { active: { equals: true } },
   })
 
-  return docs.map(toHomeDestination)
+  const destinations = docs.map(toHomeDestination)
+  const { docs: universities } = await payload.find({
+    collection: 'universities',
+    depth: 0,
+    limit: 1000,
+    pagination: false,
+    select: { country: true, presentOffer: true },
+  })
+  const stats = new Map<string, { universities: number; offers: number }>()
+  for (const university of universities) {
+    const countryID = typeof university.country === 'object' ? university.country.id : university.country
+    const key = String(countryID)
+    const current = stats.get(key) || { universities: 0, offers: 0 }
+    current.universities += 1
+    if (university.presentOffer?.trim()) current.offers += 1
+    stats.set(key, current)
+  }
+
+  return destinations.map((destination) => ({
+    ...destination,
+    universityCount: stats.get(String(destination.id))?.universities || 0,
+    offerCount: stats.get(String(destination.id))?.offers || 0,
+  }))
 })

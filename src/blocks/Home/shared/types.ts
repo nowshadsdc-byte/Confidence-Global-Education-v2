@@ -17,6 +17,8 @@ export type HomeDestination = {
   bounds: [number, number, number, number] | null
   colorStart: string
   colorEnd: string
+  universityCount: number
+  offerCount: number
 }
 
 export const destinationURL = (slug: string) => `/destinations/${slug}`

@@ -71,7 +71,12 @@ export function UniversityPrograms({ programs }: { programs: DestinationProgram[
           return (
             <li key={p.id} className={styles.prog}>
               <div className={styles.progMain}>
-                <span className={styles.levelTag}>{p.level}</span>
+                <div className={styles.progTags}>
+                  <span className={styles.levelTag}>{p.level}</span>
+                  <span className={styles.progAvailable}>
+                    <span aria-hidden="true" /> Currently available
+                  </span>
+                </div>
                 <h3>
                   <Link href={href}>{p.program}</Link>
                 </h3>

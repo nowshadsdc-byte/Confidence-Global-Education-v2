@@ -147,6 +147,19 @@ a.card:hover .map {
   color: #ffffffcc;
 }
 
+.photoStats {
+  position: absolute;
+  z-index: 3;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+}
+
 .body {
   display: flex;
   flex-direction: column;
@@ -195,6 +208,45 @@ a.card:hover .map {
   margin-bottom: 22px;
 }
 
+.universityCount,
+.offerBadge,
+.noOffer {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 7px 12px;
+  border: 1px solid #ffffff55;
+  border-radius: 999px;
+  background: #14163acc;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 16px #0003;
+}
+
+.universityCount { max-width: 68%; }
+.universityCount b { font-size: 16px; }
+
+.offerBadge { flex: none; background: #eaf8ef; color: #176b39; border-color: #fff; }
+
+.noOffer { flex: none; font-weight: 500; }
+
+.offerPulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #20a653;
+  box-shadow: 0 0 0 0 #20a65366;
+  animation: offerPulse 1.8s ease-out infinite;
+}
+
+@keyframes offerPulse {
+  70%, 100% { box-shadow: 0 0 0 7px #20a65300; }
+}
+
 a.card:hover .explore {
   background: var(--red);
   border-color: var(--red);
@@ -237,10 +289,14 @@ a.card:hover .explore i {
   .scene {
     height: 190px;
   }
+
+  .photoStats { left: 12px; right: 12px; bottom: 12px; gap: 6px; }
+  .universityCount, .offerBadge, .noOffer { min-height: 32px; padding: 6px 9px; font-size: 11px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .card,
+  .offerPulse,
   .filters button {
     transition: none;
   }
