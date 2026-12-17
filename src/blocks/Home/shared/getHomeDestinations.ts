@@ -4,7 +4,7 @@ import { cache } from 'react'
 
 import type { Destination, Media } from '@/payload-types'
 
-import type { HomeDestination } from './types'
+import type { HomeDestination, HomeDestinationBase } from './types'
 
 const mediaURL = (value: unknown): string | null =>
   value && typeof value === 'object' && 'url' in value ? ((value as Media).url ?? null) : null
@@ -13,7 +13,7 @@ const num = (value: unknown): number | null =>
   typeof value === 'number' && Number.isFinite(value) ? value : null
 
 /** Converts a Destinations document into the shape used by the site sections. */
-export const toHomeDestination = (doc: Destination): HomeDestination => {
+export const toHomeDestination = (doc: Destination): HomeDestinationBase => {
   const b = doc.mapBounds
   const bounds = [num(b?.west), num(b?.south), num(b?.east), num(b?.north)]
 
@@ -31,7 +31,7 @@ export const toHomeDestination = (doc: Destination): HomeDestination => {
     mapName: doc.mapName || doc.name,
     lon: num(doc.longitude),
     lat: num(doc.latitude),
-    bounds: bounds.every((v) => v !== null) ? (bounds as HomeDestination['bounds']) : null,
+    bounds: bounds.every((v) => v !== null) ? (bounds as HomeDestinationBase['bounds']) : null,
     colorStart: doc.cardColors?.start || '#14163a',
     colorEnd: doc.cardColors?.end || '#5276af',
   }

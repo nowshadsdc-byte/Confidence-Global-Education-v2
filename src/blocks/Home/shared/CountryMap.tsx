@@ -3,14 +3,14 @@
 import React, { useEffect, useRef } from 'react'
 
 import { drawCountryMap, findFeature, loadWorld } from './geo'
-import type { HomeDestination } from './types'
+import type { HomeDestinationBase } from './types'
 
 /** Draws the country outline on a card, the same map style as the home page cards. */
 export function CountryMap({
   destination: d,
   className,
 }: {
-  destination: HomeDestination
+  destination: HomeDestinationBase
   className?: string
 }) {
   const ref = useRef<HTMLCanvasElement>(null)

@@ -1,4 +1,4 @@
-import type { HomeDestination } from './types'
+import type { HomeDestinationBase } from './types'
 
 /** A program with its labels resolved, as shown on the program details page. */
 export type ProgramView = {
@@ -18,7 +18,7 @@ export type ProgramView = {
   pte: number | null
   moi: boolean
   applyUrl: string
-  destination: HomeDestination | null
+  destination: HomeDestinationBase | null
 }
 
 /** Context that page templates pass to their sections (e.g. the program being shown). */

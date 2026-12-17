@@ -1,5 +1,5 @@
 /** The destination data the home page sections need (plain, serialisable). */
-export type HomeDestination = {
+export type HomeDestinationBase = {
   id: number | string
   name: string
   slug: string
@@ -17,6 +17,9 @@ export type HomeDestination = {
   bounds: [number, number, number, number] | null
   colorStart: string
   colorEnd: string
+}
+
+export type HomeDestination = HomeDestinationBase & {
   universityCount: number
   offerCount: number
 }

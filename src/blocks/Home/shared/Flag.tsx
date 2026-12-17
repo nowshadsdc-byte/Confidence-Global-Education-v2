@@ -1,11 +1,11 @@
 import React from 'react'
 
-import type { HomeDestination } from './types'
+import type { HomeDestinationBase } from './types'
 
 import shared from './styles.module.css'
 
 type Props = {
-  destination: Pick<HomeDestination, 'name' | 'flagURL' | 'flagSvg'>
+  destination: Pick<HomeDestinationBase, 'name' | 'flagURL' | 'flagSvg'>
   className?: string
 }
 
@@ -33,7 +33,7 @@ export function Flag({ destination, className }: Props) {
 }
 
 /** Image source of a flag for drawing on a canvas. */
-export const flagImageSource = (d: Pick<HomeDestination, 'flagURL' | 'flagSvg'>) =>
+export const flagImageSource = (d: Pick<HomeDestinationBase, 'flagURL' | 'flagSvg'>) =>
   d.flagURL ||
   (d.flagSvg
     ? 'data:image/svg+xml;charset=utf-8,' +
